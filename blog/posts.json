@@ -1,5 +1,24 @@
 [
   {
+    "slug": "same-looking-korean-text-can-have-different-keys",
+    "file": "_built/same-looking-korean-text-can-have-different-keys.md",
+    "title": "AI가 읽는 한글은 같아 보여도 다른 문자열일 수 있다",
+    "description": "같아 보이는 한글도 코드 포인트 배열이 다르면 검색 키와 중복 판정에서 갈라질 수 있다. Unicode 정규화의 범위와 NFC·NFKC의 차이를 Python 예제로 확인하고, 원문을 보존하는 AI 문서 처리 기준을 살핀다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "knowledge-management",
+      "unicode",
+      "data-quality"
+    ],
+    "date": "2026-11-29",
+    "modified": "2026-11-29",
+    "thumbnail": "images/same-looking-korean-text-can-have-different-keys-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "late-events-must-not-rewind-ai-workflows",
     "file": "_built/late-events-must-not-rewind-ai-workflows.md",
     "title": "늦게 도착한 이벤트가 AI 자동화를 과거로 되돌리지 않게 하려면",
