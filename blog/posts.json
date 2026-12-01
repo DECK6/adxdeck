@@ -1,5 +1,34 @@
 [
   {
+    "slug": "painting-sphere-bands-with-ai-and-threejs-shaders",
+    "file": "_built/painting-sphere-bands-with-ai-and-threejs-shaders.md",
+    "title": "형태는 그대로, AI와 Three.js 셰이더로 바꾸는 색의 리듬",
+    "description": "Three.js ShaderMaterial로 구 표면에 색 띠를 그린다. AI 제작 명세와 실행 코드, 반복 수·위상 비교, 색 공간 처리와 PNG 저장으로 형태를 바꾸지 않고 표면의 리듬을 설계한다.",
+    "category": "Article",
+    "track": "media-art",
+    "trackLabel": "Media Art",
+    "tags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ],
+    "date": "2026-12-02",
+    "modified": "2026-12-02",
+    "thumbnail": "images/shader-bands-cover.png",
+    "author": "육대근",
+    "mediaArtCategory": "기술·제작",
+    "mediaArtCategorySlug": "technology-making",
+    "mediaArtTags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ]
+  },
+  {
     "slug": "giving-a-curve-volume-with-ai-and-threejs",
     "file": "_built/giving-a-curve-volume-with-ai-and-threejs.md",
     "title": "선에 두께가 생길 때, AI와 Three.js로 만드는 나선 조형",

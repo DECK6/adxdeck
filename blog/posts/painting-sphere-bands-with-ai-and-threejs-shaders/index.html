@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>형태는 그대로, AI와 Three.js 셰이더로 바꾸는 색의 리듬 | DEXA Blog</title>
+    <meta name="description" content="Three.js ShaderMaterial로 구 표면에 색 띠를 그린다. AI 제작 명세와 실행 코드, 반복 수·위상 비교, 색 공간 처리와 PNG 저장으로 형태를 바꾸지 않고 표면의 리듬을 설계한다." />
+    <link rel="canonical" href="https://dexa.art/blog/posts/painting-sphere-bands-with-ai-and-threejs-shaders/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="형태는 그대로, AI와 Three.js 셰이더로 바꾸는 색의 리듬" />
+    <meta property="og:description" content="Three.js ShaderMaterial로 구 표면에 색 띠를 그린다. AI 제작 명세와 실행 코드, 반복 수·위상 비교, 색 공간 처리와 PNG 저장으로 형태를 바꾸지 않고 표면의 리듬을 설계한다." />
+    <meta property="og:url" content="https://dexa.art/blog/posts/painting-sphere-bands-with-ai-and-threejs-shaders/" />
+    <meta property="og:image" content="https://dexa.art/blog/images/shader-bands-cover.png" />
+    <meta property="og:site_name" content="DEXA" />
+    <meta property="article:published_time" content="2026-12-02" />
+    <meta property="article:modified_time" content="2026-12-02" />
+    <meta property="article:author" content="육대근" />
+    <meta property="article:tag" content="media-art" />
+    <meta property="article:tag" content="generative-art" />
+    <meta property="article:tag" content="creative-coding" />
+    <meta property="article:tag" content="threejs" />
+    <meta property="article:tag" content="AI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="형태는 그대로, AI와 Three.js 셰이더로 바꾸는 색의 리듬" />
+    <meta name="twitter:description" content="Three.js ShaderMaterial로 구 표면에 색 띠를 그린다. AI 제작 명세와 실행 코드, 반복 수·위상 비교, 색 공간 처리와 PNG 저장으로 형태를 바꾸지 않고 표면의 리듬을 설계한다." />
+    <meta name="twitter:image" content="https://dexa.art/blog/images/shader-bands-cover.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ko-KR","headline":"형태는 그대로, AI와 Three.js 셰이더로 바꾸는 색의 리듬","description":"Three.js ShaderMaterial로 구 표면에 색 띠를 그린다. AI 제작 명세와 실행 코드, 반복 수·위상 비교, 색 공간 처리와 PNG 저장으로 형태를 바꾸지 않고 표면의 리듬을 설계한다.","image":"https://dexa.art/blog/images/shader-bands-cover.png","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","name":"육대근"},"publisher":{"@type":"Organization","name":"DEXA","logo":{"@type":"ImageObject","url":"https://dexa.art/dexa_logo.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dexa.art/blog/posts/painting-sphere-bands-with-ai-and-threejs-shaders/"},"articleSection":"Media Art","keywords":"media-art, generative-art, creative-coding, threejs, AI"}</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/dexa-theme.css" />
+</head>
+<body>
+    <!-- SHARED_NAV_START -->
+<nav class="dx-nav">
+        <a href="/" class="dx-nav-brand">
+            <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
+                <g stroke-linejoin="round">
+                    <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
+                    <path d="M60 20 79 53H41Z" fill="#17181B"></path>
+                    <path d="M36 57 55 90H17Z" fill="#17181B"></path>
+                    <path d="M84 57 103 90H65Z" fill="#FF5A1F"></path>
+                    <path d="M60 51 79 84H41Z" fill="#F5F1E6" stroke="#17181B" stroke-width="3.5"></path>
+                </g>
+            </svg>
+            <span class="wordmark">DEXA<span class="dot">.</span></span>
+            <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
+        </a>
+        <div class="dx-nav-links">
+            <a href="/">HOME</a>
+            <a href="/#studio">STUDIO</a>
+            <a href="/#solutions">SOLUTIONS</a>
+            <a href="/blog/" class="active" aria-current="page">BLOG</a>
+            <a href="/about-deck.html">ABOUT</a>
+            <a href="/#contact">CONTACT</a>
+        </div>
+        <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+    <!-- Mobile Navigation -->
+    <nav id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/">HOME</a>
+        <a href="/#studio">STUDIO</a>
+        <a href="/#solutions">SOLUTIONS</a>
+        <a href="/blog/" class="active" aria-current="page">BLOG</a>
+        <a href="/about-deck.html">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+    </nav>
+    <!-- SHARED_NAV_END -->
+    <main style="padding:128px 24px 96px;">
+        <article style="max-width:720px;margin:0 auto;">
+            <div style="margin-bottom:40px;">
+                <a href="/blog/" class="btn-ghost" style="padding-left:0;">← Back to Blog</a>
+                <div class="dx-meta" style="margin-top:20px;">
+                    <span class="dx-badge">Media Art</span>
+                    <span class="dx-date">Article · 2026.12.02</span>
+                </div>
+            </div>
+            <div class="prose">
+                <h1>형태는 그대로, AI와 Three.js 셰이더로 바꾸는 색의 리듬</h1>
+                <p style="color:var(--muted);font-size:17px;">Three.js ShaderMaterial로 구 표면에 색 띠를 그린다. AI 제작 명세와 실행 코드, 반복 수·위상 비교, 색 공간 처리와 PNG 저장으로 형태를 바꾸지 않고 표면의 리듬을 설계한다.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;"><span class="dx-tag-chip">media-art</span><span class="dx-tag-chip">generative-art</span><span class="dx-tag-chip">creative-coding</span><span class="dx-tag-chip">threejs</span><span class="dx-tag-chip">AI</span></div>
+<p><img src="/blog/images/shader-bands-cover.png" alt="청록과 주황의 색 띠가 감긴 구를 표현한 개념 표지" loading="lazy"></p>
+<p><em>GPT Image 2로 생성한 개념 표지다. 표지의 질감과 조명은 실행 결과와 다르다. 아래 두 예제 이미지는 실제 코드에서 저장했다.</em></p>
+<p>입체의 인상을 바꾸려면 반드시 정점을 움직여야 할까. 같은 구라도 넓고 부드러운 색 띠를 두르면 느긋한 덩어리처럼 보이고, 띠를 촘촘하게 나누면 표면을 따라 시선이 빠르게 이동한다. 형태가 고정되어 있을 때 오히려 색의 반복과 배치가 하는 일이 더 잘 드러난다.</p>
+<p>이번에는 Three.js의 구 하나에 청록과 주황이 번갈아 나타나는 표면을 만든다. 반복 수와 위상을 조절하되 구의 기하와 카메라는 그대로 둔다. 제작 질문은 단순하다. 같은 입체 위에서 색의 리듬을 얼마나 바꿀 수 있을까.</p>
+<p>AI는 셰이더의 수식을 코드로 옮기고, 입력 UI와 검증 함수를 연결하는 일을 도울 수 있다. 화면의 색을 매번 생성형 AI가 그리는 것은 아니다. 실제 이미지는 GPU에서 실행되는 짧은 수식으로 만들어진다. 생성형 AI를 구현 보조로 쓰는 일과 알고리즘으로 이미지를 생성하는 일을 구별하면, 무엇을 수정해야 결과가 달라지는지 찾기 쉽다.</p>
+<h2>색을 놓을 좌표와 규칙을 정하기</h2>
+<p><a href="https://threejs.org/docs/#SphereGeometry">SphereGeometry</a>는 구의 정점과 함께 표면 좌표인 UV를 제공한다. 이 예제는 그중 세로 방향인 v만 사용한다. v가 0에서 1로 바뀌는 동안 다음 혼합값이 두 색 사이를 오간다.</p>
+<p>w = 0.5 + 0.5 × sin(2π × (f × v + p))</p>
+<p>f는 반복 수, p는 한 주기를 기준으로 한 위상이다. w가 0이면 청록, 1이면 주황이며 그 사이는 연속적으로 섞인다. f가 6이면 전체 v 구간에 여섯 번의 색 주기가 놓인다. 이는 화면에서 항상 주황 띠 여섯 개를 셀 수 있다는 뜻은 아니다. 카메라에 보이는 면과 구의 곡률, 위상에 따라 보이는 부분이 달라진다.</p>
+<p>위상을 0.25 올리면 파형이 4분의 1주기 진행한다. 반복 수는 유지되지만 어느 위치에 주황이 놓이는지가 바뀐다. 위상 0과 1은 수학적으로 같은 패턴이다. 반대로 반복 수를 늘리면 UV 좌표 안의 간격이 좁아진다. 화면의 픽셀 간격이나 표면적당 띠의 면적이 일정해지는 것은 아니다. 구의 극점과 투영으로 인한 압축을 함께 보아야 한다.</p>
+<p><a href="https://threejs.org/docs/#ShaderMaterial">ShaderMaterial 공식 문서</a>는 사용자 정의 GLSL 셰이더와 uniform 전달 방식을 설명한다. vertex shader에서는 표면 좌표와 법선을 넘기고, fragment shader에서는 혼합값과 최종 색을 계산한다. 슬라이더의 값은 <code>uniform.value</code>로 전달한다. 이 값만 바꿀 때 구의 geometry를 새로 만들 필요는 없다.</p>
+<h2>AI에 요청할 범위와 실행 파일</h2>
+<p>다음은 제작을 시작할 때 사용할 수 있는 요청문이다. 특정 AI의 실제 답변을 인용한 것이 아니라, 작은 결과물을 재현하기 위한 명세다.</p>
+<pre><code class="language-text">Three.js 0.187.0과 WebGLRenderer로 구 표면의 색 띠를 만들어 줘.
+SphereGeometry(1.5, 64, 48)와 ShaderMaterial을 사용해.
+혼합값은 0.5 + 0.5 * sin(2*pi*(frequency*v+phase))로 정해.
+반복 수는 정수 2~16, 위상은 0~100% 슬라이더로 조절하게 해.
+색은 청록과 주황이고, uniform 값만 바꾸며 geometry는 재사용해.
+법선과 고정 방향의 내적으로 간단한 명암을 주되 물리 조명이라고 설명하지 마.
+색 공간 변환을 포함하고, 초기화와 960×540 PNG 저장을 지원해.
+CPU에서 같은 혼합식을 검사하는 함수를 UI의 표본값 표시에도 사용해.</code></pre>
+<p>실행에는 ES 모듈과 WebGL2를 지원하는 브라우저, Python 3의 로컬 HTTP 서버가 필요하다. Three.js를 버전이 고정된 CDN에서 가져오므로 인터넷 연결도 필요하다. 빈 폴더에 아래 세 파일을 저장한다. 먼저 <code>index.html</code>에 입력과 캔버스 자리를 둔다.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;구 표면의 색 띠&lt;/title&gt;
+&lt;style&gt;body{background:#101522;color:#edf2ff;font:16px sans-serif;margin:24px}canvas{display:block;max-width:100%;height:auto}label{margin-right:20px}button{margin:12px;padding:8px}output{display:block;margin:12px 0}&lt;/style&gt;
+&lt;label&gt;반복 수 &lt;input id=&quot;frequency&quot; type=&quot;range&quot; min=&quot;2&quot; max=&quot;16&quot; value=&quot;6&quot;&gt;&lt;/label&gt;
+&lt;label&gt;위상 (%) &lt;input id=&quot;phase&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;0&quot;&gt;&lt;/label&gt;
+&lt;button id=&quot;reset&quot;&gt;초기화&lt;/button&gt;&lt;button id=&quot;save&quot;&gt;PNG 저장&lt;/button&gt;
+&lt;output id=&quot;readout&quot;&gt;&lt;/output&gt;&lt;div id=&quot;view&quot;&gt;&lt;/div&gt;
+&lt;script type=&quot;importmap&quot;&gt;{&quot;imports&quot;:{&quot;three&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js&quot;}}&lt;/script&gt;
+&lt;script type=&quot;module&quot; src=&quot;app.mjs&quot;&gt;&lt;/script&gt;&lt;/html&gt;</code></pre>
+<p><code>bands.mjs</code>는 혼합값을 계산하고 허용된 입력 범위를 검사한다. 이 함수는 화면 위에 표시하는 v=0.25의 표본값에도 쓰인다. CPU 계산을 통과했다고 GPU의 모든 픽셀이 검증되는 것은 아니다. 실제 화면은 뒤의 GLSL 코드가 별도로 그린다.</p>
+<pre><code class="language-javascript">export function bandWeight(v, frequency, phase) {
+  if (!Number.isFinite(v) || v &lt; 0 || v &gt; 1 ||
+      !Number.isInteger(frequency) || frequency &lt; 2 || frequency &gt; 16 ||
+      !Number.isFinite(phase) || phase &lt; 0 || phase &gt; 1) {
+    throw new RangeError('v: 0..1, frequency: integer 2..16, phase: 0..1');
+  }
+  return 0.5 + 0.5 * Math.sin(2 * Math.PI * (frequency * v + phase));
+}</code></pre>
+<p><code>app.mjs</code>는 구와 재질을 한 번 만들고, 입력 이벤트가 발생할 때만 렌더링한다. <code>vNormal</code>은 카메라 공간의 법선이다. 고정 방향과의 내적으로 만든 명암은 입체감을 읽기 쉽게 하는 단순한 표현이며, 장면의 조명이나 그림자·반사를 계산하는 물리 기반 재질은 아니다.</p>
+<p>색도 수식의 일부다. <code>THREE.Color</code>에 넣은 CSS 색은 기본 색 관리에 따라 Linear-sRGB 작업 공간으로 변환된다. 그 공간에서 색을 섞고 명암을 곱한 뒤, <code>colorspace_fragment</code>로 화면 출력 색 공간에 맞춘다. <a href="https://threejs.org/manual/en/color-management.html">공식 색 관리 문서</a>가 구분하는 입력·작업·출력 공간을 지키기 위한 처리다. 화면이 어둡다고 명암 계수부터 바꾸면 색 공간 오류를 가릴 수 있다.</p>
+<pre><code class="language-javascript">import * as THREE from 'three';
+import { bandWeight } from './bands.mjs';
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#101522');
+const camera = new THREE.PerspectiveCamera(42, 960 / 540, 0.1, 50);
+camera.position.set(0, 0, 5.5);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(960, 540);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.querySelector('#view').appendChild(renderer.domElement);
+const frequency = document.querySelector('#frequency');
+const phase = document.querySelector('#phase');
+const material = new THREE.ShaderMaterial({
+  uniforms: {
+    uFrequency: { value: 6 }, uPhase: { value: 0 },
+    uA: { value: new THREE.Color('#18b5ce') },
+    uB: { value: new THREE.Color('#ff8b54') }
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    varying vec3 vNormal;
+    void main() {
+      vUv = uv;
+      vNormal = normalMatrix * normal;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }`,
+  fragmentShader: `
+    uniform float uFrequency;
+    uniform float uPhase;
+    uniform vec3 uA;
+    uniform vec3 uB;
+    varying vec2 vUv;
+    varying vec3 vNormal;
+    void main() {
+      float w = 0.5 + 0.5 * sin(6.28318530718 * (uFrequency * vUv.y + uPhase));
+      float shade = 0.35 + 0.65 * max(dot(normalize(vNormal), normalize(vec3(0.4, 0.7, 1.0))), 0.0);
+      gl_FragColor = vec4(mix(uA, uB, w) * shade, 1.0);
+      #include &lt;colorspace_fragment&gt;
+    }`
+});
+const mesh = new THREE.Mesh(new THREE.SphereGeometry(1.5, 64, 48), material);
+mesh.rotation.z = -0.35;
+scene.add(mesh);
+function render() {
+  const f = Number(frequency.value), p = Number(phase.value) / 100;
+  const sample = bandWeight(0.25, f, p);
+  material.uniforms.uFrequency.value = f;
+  material.uniforms.uPhase.value = p;
+  document.querySelector('#readout').textContent =
+    `반복 ${f} / 위상 ${phase.value}% / v=0.25의 혼합값 ${sample.toFixed(3)}`;
+  renderer.render(scene, camera);
+}
+frequency.addEventListener('input', render);
+phase.addEventListener('input', render);
+document.querySelector('#reset').addEventListener('click', () =&gt; {
+  frequency.value = '6'; phase.value = '0'; render();
+});
+document.querySelector('#save').addEventListener('click', () =&gt; {
+  render();
+  const link = document.createElement('a');
+  link.download = 'shader-bands.png';
+  link.href = renderer.domElement.toDataURL('image/png');
+  link.click();
+});
+render();
+window.demo = { renderer, scene, camera, mesh, material, revision: THREE.REVISION };</code></pre>
+<p>세 파일이 있는 폴더에서 아래 명령을 실행하고 <code>http://localhost:8000/</code>을 연다.</p>
+<pre><code class="language-bash">python3 -m http.server 8000</code></pre>
+<h2>반복 수와 위상을 따로 움직여 보기</h2>
+<p><img src="/blog/images/shader-bands-frame.png" alt="반복 수 6과 위상 0퍼센트로 실행한 색 띠 구" loading="lazy"></p>
+<p><em>실제 960×540 PNG 출력. 반복 수 6, 위상 0%. 구를 약간 기울여 띠의 흐름이 화면을 비스듬히 가로지르게 했다.</em></p>
+<p>먼저 위상을 그대로 둔 채 반복 수만 올려 본다. 넓은 색면이 잘게 나뉘면서 구 전체의 덩어리보다 표면의 촘촘한 리듬이 강조된다. 화면이 복잡해졌다는 이유로 곧바로 분할 수를 늘릴 필요는 없다. 이 변화는 정점 수가 아니라 fragment shader의 혼합식에서 생긴다.</p>
+<p>다음에는 반복 수를 고정하고 위상을 움직인다. 새로운 띠가 추가되는 대신 기존 색의 위치가 이동한다. 위상은 구를 회전시키는 값도 아니다. 실루엣과 법선 기반 명암은 유지되고, 그 위에 놓인 색의 위치가 달라진다. 둘을 번갈아 조작해야 밀도를 바꾼 효과와 위치를 바꾼 효과가 구별된다.</p>
+<p><img src="/blog/images/shader-bands-dense.png" alt="반복 수 12와 위상 25퍼센트로 바꾼 색 띠 구" loading="lazy"></p>
+<p><em>실제 비교 출력. 반복 수 12, 위상 25%. 같은 구와 카메라에 두 uniform 값만 바꾸었다.</em></p>
+<p>지나치게 촘촘한 띠는 작은 화면에서 거칠게 보이거나 움직일 때 깜박일 수 있다. 현재 범위가 모든 해상도에서 안전하다는 뜻은 아니다. 최종 설치 화면의 크기와 관람 거리를 기준으로 밀도를 고르는 편이 좋다. 이 예제는 정지 이미지 비교이며, 시간에 따른 위상 애니메이션과 그에 필요한 안티앨리어싱은 따로 구현하지 않았다.</p>
+<h2>확인한 범위에서 작품의 변수를 넓히기</h2>
+<p>혼합값의 기준점·위상·주기·범위·잘못된 입력을 검사하는 테스트 6개를 통과했다. 실제 브라우저에서도 Three.js r187 실행, 두 슬라이더 변경, 초기화와 PNG 저장을 확인했다. 구의 정점은 3,185개, 인덱스는 18,048개였고 입력을 바꾸어도 geometry의 식별자와 추적 개수 1개가 유지됐다. 초기화한 PNG와 저장 버튼으로 받은 PNG는 최초 기본 출력과 바이트가 같았다.</p>
+<p>이 검증은 사용한 브라우저의 한 실행에 대한 것이다. CPU와 GPU는 수의 정밀도와 계산 경로가 다르므로 모든 장치에서 같은 픽셀을 얻는다고 말할 수 없다. 특히 극점 주변의 밀도와 작은 화면의 색 구분은 최종 출력에서 다시 살펴야 한다.</p>
+<p>확장할 때는 한 번에 한 관계만 바꾸는 편이 좋다. 색 두 개를 바꾸면 띠의 대비를, 구의 기울기를 바꾸면 화면을 가로지르는 방향을 살필 수 있다. 이후 소리의 크기를 반복 수에 연결할지, 시간의 흐름을 위상에 연결할지는 다른 제작 질문이다. 각각의 입력이 관객에게 어떤 변화로 읽혀야 하는지 먼저 정하면 AI에도 더 구체적인 구현을 요청할 수 있다.</p>
+<p>셰이더를 쓴다는 사실만으로 작품이 복잡해질 필요는 없다. 형태를 고정하고 색의 규칙만 움직이는 작은 실험에서도 제작자의 선택은 분명하게 드러난다. 넓은 색면을 남길지, 촘촘한 흐름을 만들지 결정하는 순간 수식은 표면의 리듬이 된다.</p>
+            </div>
+            <nav class="spec-list" style="margin-top:64px;" aria-label="Post navigation">
+                <a id="prev-post" href="/blog/posts/giving-a-curve-volume-with-ai-and-threejs/" class="spec-row" style="text-decoration:none;"><span class="k">← PREV</span><span>선에 두께가 생길 때, AI와 Three.js로 만드는 나선 조형</span></a>
+                <span></span>
+            </nav>
+        </article>
+    </main>
+    <!-- SHARED_FOOTER_START -->
+<footer class="dx-footer">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px;">
+            <img src="/dexa_logo_light.svg" alt="DEXA" style="height:48px;width:auto;">
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;border-top:1px solid var(--line);padding-top:32px;margin-bottom:32px;">
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Sitemap</h4>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted);">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/#studio">Studio</a></li>
+                    <li><a href="/#solutions">Solutions</a></li>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Legal</h4>
+                <ul style="list-style:none;margin:0;padding:0;">
+                    <!-- Placeholders -->
+                </ul>
+            </div>
+        </div>
+        <p class="dx-footer-note" style="margin:0;">
+            Where AI Meets Art.<br />
+            © 2025 DEXA. All rights reserved.<br />
+            (formerly ADX Worklab)
+        </p>
+    </footer>
+    <!-- SHARED_FOOTER_END -->
+    <script src="/blog/blog.js"></script>
+</body>
+</html>
