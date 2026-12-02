@@ -1,5 +1,24 @@
 [
   {
+    "slug": "missing-values-are-not-zero-in-ai-written-sql",
+    "file": "_built/missing-values-are-not-zero-in-ai-written-sql.md",
+    "title": "AI 보고서에서 빈값을 0으로 채우기 전에",
+    "description": "AI가 작성한 SQL 보고서에서 NULL을 0으로 바꾸면 평균의 분모와 결과의 의미가 달라질 수 있다. SQLite의 집계 함수와 가상 예제로 관측된 0, 값이 없는 행, 행 자체가 없는 상태를 구분한다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "SQL",
+      "data-quality",
+      "knowledge-management"
+    ],
+    "date": "2026-12-02",
+    "modified": "2026-12-02",
+    "thumbnail": "images/missing-values-are-not-zero-in-ai-written-sql-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "painting-sphere-bands-with-ai-and-threejs-shaders",
     "file": "_built/painting-sphere-bands-with-ai-and-threejs-shaders.md",
     "title": "형태는 그대로, AI와 Three.js 셰이더로 바꾸는 색의 리듬",

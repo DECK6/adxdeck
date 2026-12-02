@@ -71,6 +71,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dexa.art/blog/posts/missing-values-are-not-zero-in-ai-written-sql/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dexa.art/blog/posts/painting-sphere-bands-with-ai-and-threejs-shaders/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
