@@ -1,5 +1,24 @@
 [
   {
+    "slug": "a-model-file-hash-does-not-prove-its-origin",
+    "file": "_built/a-model-file-hash-does-not-prove-its-origin.md",
+    "title": "AI 모델 파일의 해시가 같아도 출처는 따로 확인해야 한다",
+    "description": "모델과 설정 파일의 SHA-256 일치는 무엇을 확인할까. 가상 JSON 예제로 바이트 무결성과 의미의 차이를 살피고, 기준 해시의 출처·파일을 읽는 방식·업무 평가를 분리하는 배포 기준을 제안한다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "deployment",
+      "provenance",
+      "verification"
+    ],
+    "date": "2026-12-04",
+    "modified": "2026-12-04",
+    "thumbnail": "images/a-model-file-hash-does-not-prove-its-origin-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "composing-clickable-colors-with-ai-and-threejs",
     "file": "_built/composing-clickable-colors-with-ai-and-threejs.md",
     "title": "누른 곳에 색이 남는다, AI와 Three.js로 만드는 반응형 배열",
