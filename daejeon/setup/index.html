@@ -12,24 +12,12 @@
 <main>
 
 <div class="kicker">준비</div>
-<h1>도구 확인과 실습 폴더</h1>
-<p class="lead">Claude Code와 Codex는 이미 설치돼 있습니다. 아래 순서대로 확인만 하면 됩니다.</p>
-<div class="toc"><a href="#s1">1 도구 확인</a><a href="#s2">2 실습 폴더</a><a href="#s3">3 폴더에서 실행</a><a href="#s4">4 Aside (오후)</a><a href="#s5">도구별 차이</a><a href="#s6">막혔을 때</a></div>
+<h1>Orca에서 실습 폴더 열기</h1>
+<p class="lead">어제 쓴 Orca를 그대로 씁니다. 실습 폴더를 받아 Orca에 프로젝트로 추가하고, 그 안에서 Claude Code 또는 Codex를 시작합니다.</p>
+<div class="toc"><a href="#s1">1 실습 폴더</a><a href="#s2">2 Orca에 추가</a><a href="#s3">3 에이전트 시작</a><a href="#s35">파일 열어 보기</a><a href="#s4">4 Aside (오후)</a><a href="#s5">도구별 차이</a><a href="#s6">막혔을 때</a></div>
+<div class="note">화면의 이름은 한국어 화면 기준으로 적고 괄호 안에 영어 이름을 붙였습니다. Orca 버전에 따라 버튼 위치가 조금 다를 수 있습니다.</div>
 
-<h2 id="s1">1 · 도구 확인</h2>
-<p>터미널을 열고 내가 쓰는 도구의 버전이 나오는지 봅니다. 둘 중 하나만 되면 됩니다.</p>
-<div class="copy"><button type="button">복사</button><span class="lab">Claude Code</span><pre>claude --version</pre></div>
-<div class="copy"><button type="button">복사</button><span class="lab">Codex</span><pre>codex --version</pre></div>
-<details><summary>명령을 찾을 수 없다고 나올 때 (다시 설치)</summary>
-<p><b>Claude Code</b>: <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">공식 설치 안내</a></p>
-<div class="copy"><button type="button">복사</button><span class="lab">macOS 터미널</span><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
-<div class="copy"><button type="button">복사</button><span class="lab">Windows PowerShell</span><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
-<p><b>Codex</b>: <a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">공식 설치 안내</a></p>
-<div class="copy"><button type="button">복사</button><span class="lab">Node.js가 있을 때</span><pre>npm install -g @openai/codex</pre></div>
-<p class="muted">설치한 뒤 터미널을 닫았다가 다시 열고, <code>claude</code> 또는 <code>codex</code>를 실행해 본인 계정으로 로그인합니다.</p>
-</details>
-
-<h2 id="s2">2 · 실습 폴더 받기</h2>
+<h2 id="s1">1 · 실습 폴더 받기</h2>
 <ul class="dl"><li><a class="big" href="../files/sports-briefing-bot.zip" download>실습 폴더 받기 <small>sports-briefing-bot.zip</small></a></li></ul>
 <ol><li>받은 zip의 압축을 풉니다. Windows는 파일을 오른쪽 클릭해 <b>압축 풀기</b>를 누릅니다. 더블클릭으로 들여다보기만 하면 풀린 것이 아닙니다.</li><li><code>sports-briefing-bot</code> 폴더를 <b>바탕화면</b>에 둡니다.</li><li>폴더를 열었을 때 바로 <code>my-business.md</code>가 보이면 맞습니다. 같은 이름의 폴더가 한 번 더 들어 있으면 안쪽 폴더를 바탕화면으로 꺼냅니다.</li></ol>
 <div class="copy"><button type="button">복사</button><pre>sports-briefing-bot/
@@ -43,28 +31,65 @@
   samples/                기준 결과물 3개
   (CLAUDE.md는 없습니다. 03에서 만듭니다)</pre></div>
 
-<h2 id="s3">3 · 폴더에서 실행</h2>
-<p>터미널에서 실습 폴더로 들어간 뒤 도구를 실행합니다.</p>
-<div class="copy"><button type="button">복사</button><span class="lab">macOS</span><pre>cd ~/Desktop/sports-briefing-bot</pre></div>
-<div class="copy"><button type="button">복사</button><span class="lab">Windows PowerShell</span><pre>cd $HOME\Desktop\sports-briefing-bot</pre></div>
-<p class="muted">위 명령이 안 되면 <code>cd </code>(한 칸 띄움)까지 입력하고, 바탕화면의 실습 폴더를 터미널 창으로 끌어다 놓은 뒤 엔터를 누릅니다. Windows에서 바탕화면이 OneDrive 아래에 있으면 이 방법이 가장 확실합니다.</p>
+<h2 id="s2">2 · Orca에 프로젝트로 추가</h2>
+<ol>
+<li>Orca를 엽니다.</li>
+<li>왼쪽 사이드바의 <b>프로젝트 추가</b>(Add project)를 누릅니다.</li>
+<li><b>폴더 찾아보기</b>(Browse folder)를 누르고 바탕화면의 <code>sports-briefing-bot</code> 폴더를 고릅니다.</li>
+<li>"이 폴더는 Git 저장소가 아닙니다"라는 창이 뜹니다. 정상입니다. <b>폴더로 열기</b>(Open as Folder)를 누릅니다.</li>
+<li>왼쪽 사이드바에 <code>sports-briefing-bot</code>이 생기면 됩니다.</li>
+</ol>
+<div class="note"><b>어제 만든 프로젝트와 헷갈리지 않게.</b> 사이드바에서 <code>sports-briefing-bot</code>을 눌러 선택한 상태에서 다음 단계로 갑니다. 어제의 상세페이지 프로젝트에서 시작하면 에이전트가 다른 폴더를 읽습니다.</div>
+
+<h2 id="s3">3 · 에이전트 시작</h2>
+<ol>
+<li><code>sports-briefing-bot</code> 프로젝트에서 새 탭을 엽니다. 에이전트를 고르는 목록에서 <b>Claude Code</b> 또는 <b>Codex</b>를 고릅니다. 어제 쓴 것을 그대로 고르면 됩니다.</li>
+<li>목록이 보이지 않으면 <b>새로운 터미널</b>(New Terminal) 또는 <b>빈 터미널</b>(Blank Terminal)을 열고 아래 한 단어를 입력합니다.</li>
+</ol>
 <div class="copy"><button type="button">복사</button><span class="lab">Claude Code</span><pre>claude</pre></div>
 <div class="copy"><button type="button">복사</button><span class="lab">Codex</span><pre>codex</pre></div>
-<p>"이 폴더를 신뢰합니까?"라고 물으면 폴더 이름이 <code>sports-briefing-bot</code>인지 읽고 승인합니다. 그다음 아래 한 줄을 보냅니다.</p>
+<p>Orca의 터미널은 실습 폴더 안에서 열리므로 폴더를 옮겨 다니는 명령은 필요 없습니다. "이 폴더를 신뢰합니까?"라고 물으면 폴더 이름이 <code>sports-briefing-bot</code>인지 읽고 승인합니다. 그다음 아래 한 줄을 보냅니다.</p>
 <div class="copy"><button type="button">복사</button><span class="lab">확인용 요청</span><pre>이 폴더에 어떤 파일이 있는지 알려 줘. 아직 아무것도 고치지 마.</pre></div>
 <ul class="check"><li><code>my-business.md</code>, <code>info/</code>, <code>inbox/</code>, <code>outputs/</code>가 답에 나왔다</li></ul>
+<details><summary>에이전트 목록에 Claude Code·Codex가 없거나 명령을 찾을 수 없다고 나올 때</summary>
+<p>Orca의 <b>설정 → 에이전트</b>(Settings → Agents)에서 도구가 잡혀 있는지 봅니다. 없으면 Orca의 터미널에서 다시 설치합니다.</p>
+<p><b>Claude Code</b>: <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">공식 설치 안내</a></p>
+<div class="copy"><button type="button">복사</button><span class="lab">macOS</span><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+<div class="copy"><button type="button">복사</button><span class="lab">Windows PowerShell</span><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+<p><b>Codex</b>: <a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">공식 설치 안내</a></p>
+<div class="copy"><button type="button">복사</button><span class="lab">Node.js가 있을 때</span><pre>npm install -g @openai/codex</pre></div>
+<p class="muted">설치한 뒤 Orca를 껐다가 다시 켜고, 터미널에서 <code>claude</code> 또는 <code>codex</code>를 실행해 본인 계정으로 로그인합니다.</p>
+</details>
+<details><summary>Orca가 열리지 않거나 폴더 추가가 안 될 때 (일반 터미널로 진행)</summary>
+<p>Orca 없이도 같은 실습을 할 수 있습니다. 터미널(Windows는 PowerShell)을 열어 실습 폴더로 들어간 뒤 도구를 실행합니다.</p>
+<div class="copy"><button type="button">복사</button><span class="lab">macOS</span><pre>cd ~/Desktop/sports-briefing-bot</pre></div>
+<div class="copy"><button type="button">복사</button><span class="lab">Windows PowerShell</span><pre>cd $HOME\Desktop\sports-briefing-bot</pre></div>
+<p class="muted">위 명령이 안 되면 <code>cd </code>(한 칸 띄움)까지 입력하고, 바탕화면의 실습 폴더를 터미널 창으로 끌어다 놓은 뒤 엔터를 누릅니다. 그다음 <code>claude</code> 또는 <code>codex</code>를 입력합니다.</p>
+</details>
+
+<h2 id="s35">파일 열어 보기</h2>
+<p>오늘은 에이전트가 만든 파일을 <b>직접 열어 확인</b>하는 일이 많습니다. Orca의 <b>탐색기</b>(Explorer)에서 파일을 누르면 열립니다.</p>
+<div class="tw"><table>
+<tr><th>언제</th><th>여는 파일</th></tr>
+<tr><td>02</td><td><code>outputs/브리핑-월요일.md</code>가 생겼는지, 문의 10건이 들어 있는지</td></tr>
+<tr><td>03</td><td><code>my-business.md</code>를 직접 고치고, 새로 생긴 <code>CLAUDE.md</code>에 규칙이 들어갔는지</td></tr>
+<tr><td>04</td><td><code>inbox/문의-월요일.md</code>, <code>info/운영안내.md</code>를 브리핑과 나란히</td></tr>
+<tr><td>05</td><td><code>skills/morning-briefing/SKILL.md</code></td></tr>
+</table></div>
+<p class="muted">탐색기에 새 파일이 바로 안 보이면 폴더를 접었다 펴거나 새로 고칩니다. 파일을 직접 고쳤으면 저장합니다(<code>Ctrl+S</code>, Mac은 <code>Cmd+S</code>).</p>
 
 <h2 id="s4">4 · Aside (오후 06 구간)</h2>
 <p>Aside는 내가 로그인해 둔 브라우저를 에이전트가 대신 조작하게 해 주는 도구입니다. 06에서 내 메일함의 문의를 읽어 오는 데 씁니다. Windows와 Mac 모두 됩니다.</p>
 <ul class="dl"><li><a href="https://aside.com/download" target="_blank" rel="noopener">Aside 받기 <small>aside.com/download</small></a></li></ul>
-<ol><li>설치 파일을 받아 설치하고 Aside를 엽니다.</li><li>Aside 안에서 문의가 들어오는 메일(Gmail, 네이버 메일 등)에 로그인합니다. 비밀번호는 내가 직접 입력합니다.</li><li>터미널에서 연결을 등록하고 확인합니다. 방법은 <a href="../prompts/#m06">요청문 06</a>에 있습니다.</li></ol>
+<ol><li>설치 파일을 받아 설치하고 Aside를 엽니다. Orca와는 별개의 프로그램입니다.</li><li>Aside 안에서 문의가 들어오는 메일(Gmail, 네이버 메일 등)에 로그인합니다. 비밀번호는 내가 직접 입력합니다.</li><li>터미널에서 연결을 등록하고 확인합니다. 방법은 <a href="../prompts/#m06">요청문 06</a>에 있습니다.</li></ol>
 <div class="note"><b>설치하지 않아도 실습은 끝까지 갑니다.</b> Aside가 없거나 연결이 안 되는 자리는 내 문의 3건을 직접 적는 경로 B로 같은 결과물을 만듭니다. 회사 노트북이라 설치가 막혀 있으면 경로 B로 갑니다.</div>
 
 <h2 id="s5">도구별 차이</h2>
 <p>화면 시연은 Claude Code로 합니다. Codex를 쓰는 분은 오른쪽 열로 바꿔 읽습니다. 요청문과 폴더는 같습니다.</p>
 <div class="tw"><table>
 <tr><th>하는 일</th><th>Claude Code</th><th>Codex</th></tr>
-<tr><td>실습 폴더에서 실행</td><td><code>claude</code></td><td><code>codex</code></td></tr>
+<tr><td>Orca에서 고르는 에이전트</td><td>Claude Code</td><td>Codex</td></tr>
+<tr><td>터미널에서 직접 실행할 때</td><td><code>claude</code></td><td><code>codex</code></td></tr>
 <tr><td>새 대화</td><td><code>/clear</code></td><td><code>/new</code></td></tr>
 <tr><td>규칙을 쓰는 파일</td><td><code>CLAUDE.md</code></td><td><code>AGENTS.md</code></td></tr>
 <tr><td>Aside 연결 등록</td><td><code>claude mcp add aside -- aside mcp</code></td><td><code>codex mcp add aside -- aside mcp</code></td></tr>
@@ -74,7 +99,9 @@
 <h2 id="s6">막혔을 때</h2>
 <div class="tw"><table>
 <tr><th>증상</th><th>할 일</th></tr>
-<tr><td>파일 목록에 실습 파일이 안 나온다</td><td>다른 폴더에서 실행한 것입니다. 도구를 끄고(<code>Ctrl+C</code> 두 번) 3번의 <code>cd</code>부터 다시 합니다.</td></tr>
+<tr><td>파일 목록에 실습 파일이 안 나온다</td><td>다른 프로젝트에서 시작한 것입니다. 사이드바에서 <code>sports-briefing-bot</code>을 고르고 3번부터 다시 합니다.</td></tr>
+<tr><td>"Git 저장소가 아닙니다" 창이 떴다</td><td>정상입니다. <b>폴더로 열기</b>(Open as Folder)를 누릅니다.</td></tr>
+<tr><td>프로젝트를 추가했는데 폴더 안에 파일이 안 보인다</td><td>바깥쪽 폴더를 고른 경우입니다. <code>my-business.md</code>가 바로 들어 있는 폴더를 다시 추가합니다.</td></tr>
 <tr><td>파일 이름의 한글이 깨져 보인다</td><td>압축을 다시 풉니다. 그래도 깨지면 보조강사에게 USB 사본을 받습니다.</td></tr>
 <tr><td>파일을 고쳐도 되는지 계속 묻는다</td><td>정상입니다. 어느 파일을 고치려는지 읽고 승인합니다.</td></tr>
 <tr><td>로그인하라고 나온다</td><td>본인 계정으로 로그인합니다. 안 되면 손을 들어 주세요.</td></tr>
