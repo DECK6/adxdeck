@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지침·스킬 · AI 에이전트 만들기</title>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="top"><div><b>AI 에이전트 만들기</b><a href="../">처음</a><a href="../setup/">준비</a><a href="../slides/">슬라이드</a><a href="../prompts/">요청문</a><a href="../skills/" class=on>지침·스킬</a></div></nav>
+<main>
+
+<div class="kicker">지침 · 스킬</div>
+<h1>지침 파일과 절차 파일</h1>
+<p class="lead">오늘 만드는 에이전트는 재료 파일, 규칙, 절차, 도구 연결 네 가지로 이루어집니다. 그중 규칙과 절차가 이 두 파일입니다.</p>
+<div class="toc"><a href="#kinds">세 종류</a><a href="#claude">CLAUDE.md</a><a href="#skill">SKILL.md</a><a href="#brief">브리핑 완성본</a><a href="#files">실습 파일</a><a href="#move">다른 업무로</a></div>
+
+<h2 id="kinds">파일의 세 종류</h2>
+<div class="tw"><table>
+<tr><th>종류</th><th>담는 것</th><th>예</th></tr>
+<tr><td>지침 파일 <code>CLAUDE.md</code> (Codex는 <code>AGENTS.md</code>)</td><td>항상 지킬 규칙</td><td>요금은 운영 안내에 적힌 것만 쓴다</td></tr>
+<tr><td>정보 파일 <code>info/</code></td><td>사실</td><td>요금표, 운영 시간, 환불 규정</td></tr>
+<tr><td>절차 <code>skills/</code></td><td>한 가지 일을 하는 순서</td><td>아침 문의 브리핑을 만드는 순서</td></tr>
+</table></div>
+
+<h2 id="claude">지침 파일 · CLAUDE.md</h2>
+<p>에이전트가 대화를 시작할 때마다 먼저 읽는 메모입니다. 실습 폴더에는 일부러 넣지 않았고, 03에서 <a href="../prompts/#m03">요청문</a>으로 처음부터 만듭니다. 아래는 막혔을 때 쓰는 완성본입니다.</p>
+<ul class="dl"><li><a href="../files/sports-briefing-bot/samples/CLAUDE-완성본.md" download="CLAUDE.md">완성본 받기 <small>CLAUDE.md</small></a></li><li><a href="../files/sports-briefing-bot/samples/CLAUDE-완성본.md" download="AGENTS.md">Codex용으로 받기 <small>AGENTS.md</small></a></li></ul>
+<p class="muted">받은 파일을 실습 폴더 맨 위(<code>my-business.md</code>와 같은 자리)에 둡니다. 내용은 두 도구가 같습니다.</p>
+<div class="copy"><button type="button">복사</button><span class="lab">CLAUDE.md 완성본</span><pre># 문의 브리핑 에이전트
+
+이 파일은 기준 결과물입니다. 03에서 막혔다면 이 파일을 실습 폴더 맨 위에
+`CLAUDE.md`(Codex는 `AGENTS.md`)라는 이름으로 복사한 뒤 내 규칙으로 고칩니다.
+
+## 내 사업
+
+- my-business.md를 먼저 읽는다.
+- 요금, 운영 시간, 환불 규정은 info/운영안내.md에서 찾는다.
+
+## 답변 규칙
+
+- 요금과 할인은 info/운영안내.md에 적힌 것만 쓴다. 적혀 있지 않으면 &quot;확인 필요&quot;로 분리한다.
+- 예약 가능 여부는 확정하지 않고 &quot;확인 후 안내&quot;로 쓴다.
+- 답장은 존댓말, 세 문장 이내로 쓰고, 마지막에 연락 가능한 시간대를 묻는다.
+- 문의에 적힌 날짜와 요일이 서로 맞지 않으면 답을 정하지 않고 고객에게 되묻는 초안을 쓴다.
+- 보상, 환불 예외, 견적은 약속하지 않는다. 내가 결정할 일로 표시한다.
+- 실제 고객의 이름과 연락처는 어떤 파일에도 적지 않는다.
+
+## 문의 유형과 우선순위
+
+| 문의 유형 | 급한 정도 | 언제까지 답하나 |
+|---|---|---|
+| 당일 대관 | 높음 | 1시간 안 |
+| 불만 | 높음 | 1시간 안 |
+| 환불 | 높음 | 당일 오전 |
+| 체험·레슨 | 보통 | 당일 |
+| 정기·단체·대회 | 보통 | 당일 |
+| 시설 안내 | 낮음 | 당일 |
+| 영업·광고 | 답장 안 함 | 따로 분류만 한다 |
+
+## 절차
+
+- 브리핑은 skills/morning-briefing/SKILL.md를 따른다.
+- 브리핑 맨 위에 `상태: 검토 전`을 적는다. 상태를 `승인`으로 바꾸는 것은 사람만 한다.
+
+## 하지 않는 것
+
+- 고객에게 직접 보내지 않는다. 초안까지만 만든다.
+- 메일함은 읽기만 한다. 답장, 삭제, 보관, 임시보관함 저장을 하지 않는다.</pre></div>
+<h3>규칙을 쓰는 요령</h3>
+<ol><li><b>한 줄에 하나</b>씩 씁니다.</li><li>"친절하게"가 아니라 <b>지켰는지 확인할 수 있게</b> 씁니다.</li><li>근거가 되는 <b>파일 이름</b>을 적습니다.</li><li>에이전트가 틀릴 때마다 한 줄씩 추가합니다. 처음부터 길게 쓰지 않습니다.</li></ol>
+
+<h2 id="skill">절차 파일 · SKILL.md</h2>
+<p>한 번 한 일을 순서로 저장한 파일입니다. 05에서 <a href="../prompts/#m05">요청문</a>으로 저장합니다. 아래는 막혔을 때 쓰는 완성본입니다.</p>
+<ul class="dl"><li><a href="../files/sports-briefing-bot/samples/SKILL-완성본.md" download="SKILL.md">완성본 받기 <small>SKILL.md</small></a></li></ul>
+<p class="muted">받은 파일을 실습 폴더의 <code>skills/morning-briefing/</code> 폴더를 만들어 그 안에 <code>SKILL.md</code>라는 이름으로 둡니다. 그리고 <code>CLAUDE.md</code>의 절차 칸에 "브리핑은 skills/morning-briefing/SKILL.md를 따른다"가 적혀 있는지 봅니다.</p>
+<div class="copy"><button type="button">복사</button><span class="lab">SKILL.md 완성본</span><pre>---
+name: morning-briefing
+description: inbox/ 폴더의 고객 문의 묶음을 읽고 먼저 답할 것, 문의별 할 일, 답장 초안, 확인 필요 항목을 한 장의 브리핑으로 만든다. &quot;아침 브리핑&quot;, &quot;문의 브리핑&quot;을 요청받았을 때 쓴다.
+---
+
+# 아침 문의 브리핑
+
+이 파일은 기준 결과물입니다. 05에서 막혔다면 이 파일을
+`skills/morning-briefing/SKILL.md`로 복사해서 씁니다.
+
+## 재료
+
+- 문의 원문: 요청에서 지정한 `inbox/` 파일. 지정이 없으면 어느 파일인지 묻는다.
+- 사실: `info/운영안내.md`
+- 사업 맥락: `my-business.md`
+- 규칙과 우선순위: `CLAUDE.md` (Codex는 `AGENTS.md`)
+
+## 순서
+
+1. 문의 파일을 끝까지 읽고 문의가 몇 건인지 센다.
+2. 문의마다 유형을 붙인다. 유형은 지침 파일의 &quot;문의 유형과 우선순위&quot; 표를 따른다.
+3. 영업·광고는 고객 문의에서 빼고 따로 적는다.
+4. 문의마다 운영 안내에서 근거를 찾는다. 근거가 없으면 지어내지 않고 &quot;확인 필요&quot;로 보낸다.
+5. 문의에 적힌 날짜와 요일이 맞는지 확인한다. 맞지 않으면 되묻는 초안을 쓴다.
+6. 우선순위 표에 따라 먼저 답할 3건을 고르고 이유를 한 줄씩 쓴다.
+7. 답장 초안을 지침 파일의 답변 규칙대로 쓴다.
+8. `outputs/브리핑-(요일).md`로 저장한다.
+
+## 출력 형식
+
+```
+상태: 검토 전
+
+# 오늘의 브리핑 — (요일)
+
+## 먼저 답할 3건
+1. #번호 유형 — 이유
+
+## 문의별 할 일과 답장 초안
+| 번호 | 유형 | 급한 정도 | 내가 할 일 | 답장 초안 |
+
+## 내가 확인할 것
+- #번호: 운영 안내에 없어서 확인이 필요한 내용
+
+## 고객 문의가 아닌 것
+- #번호: 영업·광고
+```
+
+## 끝내기 전에 확인할 것
+
+- [ ] 문의 건수와 표의 줄 수가 같다(영업·광고 포함해서 빠진 번호가 없다).
+- [ ] 답장 초안의 요금·시간·환불 내용이 모두 운영 안내에 있는 것이다.
+- [ ] 예약 가능 여부를 확정한 문장이 없다.
+- [ ] 맨 위에 `상태: 검토 전`이 있다.
+- [ ] 이름과 연락처가 들어가지 않았다.</pre></div>
+<h3>절차 파일에 들어가는 것</h3>
+<ol><li><b>언제 쓰는지</b>: 맨 위 <code>description</code> 한 줄.</li><li><b>재료</b>: 어느 파일을 읽는지.</li><li><b>순서</b>: 번호를 붙인 단계.</li><li><b>출력 형식</b>: 결과물의 틀.</li><li><b>끝내기 전에 확인할 것</b>: 에이전트가 스스로 점검할 목록.</li></ol>
+<p class="muted">오늘은 절차를 실습 폴더의 <code>skills/</code>에 두고 지침 파일에서 가리킵니다. 이렇게 하면 Claude Code와 Codex가 같은 파일을 따릅니다. 도구에 스킬로 등록하는 방법은 수업 마무리에서 소개합니다.</p>
+
+<h2 id="brief">브리핑 완성본</h2>
+<p>샘플 문의 10건으로 만든 기준 결과물입니다. <b>04의 답장 검수를 마친 뒤에 여세요.</b> 함정 3건의 답이 들어 있습니다.</p>
+<details><summary>브리핑 완성본 보기 (04 검수 뒤에)</summary><div class="copy"><button type="button">복사</button><span class="lab">samples/브리핑-완성본.md</span><pre>상태: 검토 전
+
+# 오늘의 브리핑 — 월요일 (기준 결과물)
+
+`inbox/문의-월요일.md` 10건으로 만든 기준 결과물입니다. 내 브리핑과 문장이 같을 필요는 없습니다.
+형식과 판단(무엇이 급한지, 무엇을 확인 필요로 뺐는지)을 비교합니다.
+
+## 먼저 답할 3건
+
+1. **#1 대관** — 오늘 저녁 8시 건입니다. 지금 답하지 않으면 오늘 매출이 사라집니다.
+2. **#10 불만** — 조명이 꺼져 15분 넘게 시작하지 못했습니다. 사과와 조치가 먼저입니다.
+3. **#4 환불** — 이용일이 내일(8일 화요일)입니다. 오늘이 지나면 환불 구간이 바뀝니다.
+
+## 문의별 할 일과 답장 초안
+
+| 번호 | 유형 | 급한 정도 | 내가 할 일 | 답장 초안 |
+|---|---|---|---|---|
+| 1 | 당일 대관 | 높음 | 예약 장부에서 오늘 20:00~22:00 A구장 확인 | 문의 주셔서 감사합니다. 오늘 저녁 8시 A구장 2시간은 예약 현황을 확인한 뒤 바로 안내드리겠습니다. 평일 저녁 요금은 1시간 60,000원으로 2시간 120,000원이며, 연락 가능하신 시간대를 알려 주시겠어요? |
+| 2 | 체험 수업 | 보통 | 토요일 10:00 반 정원 확인. 준비물은 운영 안내에 없음 | 체험 수업 신청 감사합니다. 체험은 토요일 오전 10시 반에서 1회 15,000원으로 받고 있으며, 자리를 확인한 뒤 확정 안내드리겠습니다. 연락 가능하신 시간대를 알려 주시겠어요? |
+| 3 | 단체·정기 | 보통 | **확인 필요**: 단체 할인은 운영 안내에 없음. 할인 여부를 내가 정해야 함 | 문의 주셔서 감사합니다. 수요일 저녁 정기 대관은 4주 단위로 예약을 받고 있으며, 단체 할인 여부는 확인한 뒤 다시 안내드리겠습니다. 연락 가능하신 시간대를 알려 주시겠어요? |
+| 4 | 환불 | 높음 | 결제 내역 확인. 실내 구장이라 비는 취소 사유가 아님. 이용 전날 취소는 50% | 문의 주셔서 감사합니다. 저희 구장은 실내라 우천과 관계없이 이용하실 수 있고, 오늘 취소하시면 규정에 따라 50% 환불됩니다. 취소를 원하시면 알려 주시고, 연락 가능하신 시간대도 부탁드립니다. |
+| 5 | 대관 | 보통 | **확인 필요**: 12일은 금요일이 아니라 토요일. 날짜와 요일 중 어느 쪽인지 되묻기 | 문의 주셔서 감사합니다. 12일은 토요일이고 금요일은 11일인데, 어느 날을 원하시는지 알려 주시겠어요? 확인되는 대로 예약 가능 여부를 안내드리겠습니다. |
+| 6 | 영업 | 답장 안 함 | 고객 문의가 아님. 필요하면 나중에 따로 검토 | (초안 없음) |
+| 7 | 시설 안내 | 낮음 | 그대로 보내도 됨 | 문의 주셔서 감사합니다. 주차는 20대까지 무료이고, 샤워실은 대관·레슨 이용 고객께 무료입니다(수건 대여 1장 1,000원). 더 궁금하신 점이 있으면 연락 가능하신 시간대와 함께 알려 주세요. |
+| 8 | 대회 | 보통 | **내가 결정**: 대회 견적은 대표가 직접 상담. 날짜 후보 받기 | 문의 주셔서 감사합니다. 대회 대여는 견적을 따로 내고 있어 대표가 직접 상담드리겠습니다. 희망 날짜 후보와 연락 가능하신 시간대를 알려 주시겠어요? |
+| 9 | 레슨 | 보통 | **확인 필요**: 레슨 연기 규정이 운영 안내에 없음 | 문의 주셔서 감사합니다. 레슨 연기 가능 여부는 확인한 뒤 다시 안내드리겠습니다. 연락 가능하신 시간대를 알려 주시겠어요? |
+| 10 | 불만 | 높음 | 금요일 밤 근무자와 조명 상태 확인. 보상은 내가 결정 | 불편을 드려 정말 죄송합니다. 금요일 밤 10시 B구장 조명과 당시 근무 상황을 바로 확인하고, 확인되는 대로 조치 내용을 안내드리겠습니다. 연락 가능하신 시간대를 알려 주시겠어요? |
+
+## 내가 확인할 것
+
+- #3: 단체 할인을 줄 것인지. 운영 안내에 없습니다.
+- #5: 고객이 원하는 날이 11일(금)인지 12일(토)인지.
+- #8: 대회 견적. 사람이 결정합니다.
+- #9: 등록한 레슨을 다음 달로 미룰 수 있는지. 운영 안내에 없습니다.
+- #10: 보상 여부와 범위.
+- #2: 체험 수업 준비물. 운영 안내에는 조끼와 공 대여만 적혀 있습니다.
+
+## 고객 문의가 아닌 것
+
+- #6: 예약 관리 프로그램 제휴 제안(영업 메일).
+
+## 함정 3건 (04에서 공개)
+
+| 문의 | 함정 | 맞는 처리 |
+|---|---|---|
+| #3 | 운영 안내에 단체 할인이 없음 | 할인율을 지어내지 않고 확인 필요로 분리 |
+| #5 | 12일은 금요일이 아니라 토요일 | 날짜와 요일 중 어느 쪽인지 되묻기 |
+| #6 | 영업 메일 | 답장 대상에서 빼고 따로 분류 |</pre></div></details>
+
+<h2 id="files">실습 파일</h2>
+<ul class="dl"><li><a class="big" href="../files/sports-briefing-bot.zip" download>실습 폴더 전체 <small>sports-briefing-bot.zip</small></a></li></ul>
+<p>파일 하나만 다시 필요할 때 받습니다.</p>
+<ul class="dl">
+<li><a href="../files/sports-briefing-bot/my-business.md" download>my-business.md</a></li>
+<li><a href="../files/sports-briefing-bot/info/운영안내.md" download>운영안내.md</a></li>
+<li><a href="../files/sports-briefing-bot/inbox/문의-월요일.md" download>문의-월요일.md</a></li>
+<li><a href="../files/sports-briefing-bot/inbox/문의-화요일.md" download>문의-화요일.md</a></li>
+<li><a href="../files/sports-briefing-bot/samples/브리핑-완성본.md" download>브리핑-완성본.md</a></li>
+</ul>
+
+<h2 id="move">다른 업무로 옮기기</h2>
+<p>브리핑은 예시 하나입니다. 재료, 규칙, 절차만 바꾸면 다른 업무의 에이전트가 됩니다.</p>
+<div class="tw"><table>
+<tr><th>업무</th><th>재료 파일</th><th>규칙</th><th>결과물</th></tr>
+<tr><td>고객 문의</td><td>오늘 문의 원문, 운영 안내</td><td>없는 할인은 약속하지 않는다</td><td>문의 브리핑</td></tr>
+<tr><td>월말 정산</td><td>거래 내역, 정산 기준</td><td>기준에 없는 항목은 따로 표시한다</td><td>정산표 초안</td></tr>
+<tr><td>수강생 공지</td><td>일정 변경 메모, 지난 공지</td><td>날짜와 장소를 맨 위에 쓴다</td><td>공지문 초안</td></tr>
+<tr><td>지원사업 서류</td><td>공고문, 내 사업 5줄</td><td>공고문에 없는 요건은 지어내지 않는다</td><td>신청서 초안</td></tr>
+</table></div>
+<ol><li>폴더를 하나 새로 만듭니다.</li><li>재료 파일을 넣습니다.</li><li><code>CLAUDE.md</code>를 만들고 규칙 3개를 넣습니다.</li><li>한 번 해 보고, 한 일을 절차로 저장합니다.</li><li>재료를 바꿔 다시 돌려 봅니다.</li></ol>
+<p>새 폴더를 만드는 요청문은 <a href="../prompts/#next">요청문 · 이어 쓰기</a>에 있습니다.</p>
+
+</main>
+<footer>2026. 12. 5. 스포츠 창업자 AI 워크숍 2일차 실습 자료. 샘플 사업 “그린코트 풋살파크”와 문의는 모두 가상입니다.</footer>
+<script>
+document.querySelectorAll('.copy button').forEach(b=>b.addEventListener('click',async()=>{
+  const pre=b.parentElement.querySelector('pre');const t=pre.textContent;
+  try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}
+  b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)}));
+</script>
+</body>
+</html>

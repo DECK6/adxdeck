@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 에이전트 만들기 · 스포츠 창업자 AI 워크숍 2일차</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="top"><div><b>AI 에이전트 만들기</b><a href="" class=on>처음</a><a href="setup/">준비</a><a href="slides/">슬라이드</a><a href="prompts/">요청문</a><a href="skills/">지침·스킬</a></div></nav>
+<main>
+
+<div class="hero">
+<div class="kicker">스포츠 창업자 AI 워크숍 2일차 · 2026. 12. 5. 대전</div>
+<h1>AI 에이전트 만들기<br><span>내 업무를 대신 해 주는 에이전트 하나</span></h1>
+<p class="lead">09:00 – 14:00 | Claude Code 기준, Codex 대응 | 예시 과제는 고객 문의 브리핑입니다.</p>
+</div>
+<ul class="dl"><li><a class="big" href="files/sports-briefing-bot.zip" download>실습 폴더 받기 <small>sports-briefing-bot.zip</small></a></li></ul>
+<div class="menus">
+<a class="menu" href="setup/"><span class="n">1</span><b>준비</b><span>도구 확인, 실습 폴더 받기, 폴더에서 실행하기, Aside 설치</span></a>
+<a class="menu" href="slides/"><span class="n">2</span><b>슬라이드</b><span>강의 화면 48장. 화살표 키로 넘깁니다.</span></a>
+<a class="menu" href="prompts/"><span class="n">3</span><b>요청문</b><span>01~06 구간에서 보내는 요청문 전부. 누르면 복사됩니다.</span></a>
+<a class="menu" href="skills/"><span class="n">4</span><b>지침·스킬</b><span>CLAUDE.md와 절차 파일(SKILL.md) 완성본, 다른 업무로 옮기는 법</span></a>
+</div>
+<h2>시간표</h2>
+<div class="tw"><table>
+<tr><th>시각</th><th>구간</th><th>남는 것</th></tr>
+<tr><td>09:00</td><td>환경 점검</td><td>실습 폴더에서 한 줄 보내 답 받기</td></tr>
+<tr><td>09:10</td><td>01 완성본부터 보기</td><td>내 불편 한 줄</td></tr>
+<tr><td>09:25</td><td>02 첫 브리핑 만들기</td><td>브리핑 1차본</td></tr>
+<tr><td>10:00</td><td>03 내 사업으로 바꾸기</td><td>지침 파일</td></tr>
+<tr><td>10:50</td><td>04 우선순위와 답장 초안 검수</td><td>검수한 브리핑</td></tr>
+<tr><td>11:35</td><td>05 절차로 저장하고 다시 돌리기</td><td>브리핑 절차</td></tr>
+<tr><td>12:00</td><td>점심</td><td></td></tr>
+<tr><td>13:00</td><td>06 Aside로 진짜 문의 가져오기</td><td>내 문의 브리핑</td></tr>
+<tr><td>13:30</td><td>마무리</td><td>실행 카드</td></tr>
+</table></div>
+<div class="note"><b>오늘의 약속</b> 오전은 가상 문의로 연습합니다. 실제 고객의 이름과 연락처는 파일에 넣지 않습니다. 에이전트는 초안까지 만들고, 고객에게 보내는 것은 사람이 합니다.</div>
+
+</main>
+<footer>2026. 12. 5. 스포츠 창업자 AI 워크숍 2일차 실습 자료. 샘플 사업 “그린코트 풋살파크”와 문의는 모두 가상입니다.</footer>
+<script>
+document.querySelectorAll('.copy button').forEach(b=>b.addEventListener('click',async()=>{
+  const pre=b.parentElement.querySelector('pre');const t=pre.textContent;
+  try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}
+  b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)}));
+</script>
+</body>
+</html>

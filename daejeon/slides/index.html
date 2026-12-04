@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 에이전트 만들기 — 스포츠 창업자 AI 워크숍 2일차</title>
+<style>
+:root{
+  --paper:#F5F1E6; --panel:#EBE4D3; --panel2:#E3DBC6; --ink:#17181B; --line:#D9D0BB;
+  --muted:#6A644F; --orange:#FF5A1F; --cyan:#5EE7F3; --red:#E0402A; --red-text:#B33320;
+  --inset:#0D0E10; --key:#2A2B2E; --key2:#3A3B3F; --d-text:#8A8D93; --d-dim:#5A5D63;
+  --sans:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --disp:"Space Grotesk","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,"D2Coding",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:30px}
+body{background:#0A0A0B;color:var(--ink);font-family:var(--sans);overflow:hidden;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;transform-origin:center center;background:var(--paper)}
+
+/* ---------- slide shell ---------- */
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:132px 104px 96px;
+  background:
+    linear-gradient(var(--paper),var(--paper)) padding-box,
+    var(--paper);
+}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(to right,rgba(217,208,187,.55) 1px,transparent 1px),linear-gradient(to bottom,rgba(217,208,187,.55) 1px,transparent 1px);
+  background-size:96px 96px;background-position:8px 36px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%)}
+.slide>*{position:relative}
+.slide.on{display:flex}
+.slide.mid{justify-content:center}
+.slide.dark{background:var(--ink);color:#F7FAFC}
+.slide.dark::before{background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);opacity:1}
+
+/* ---------- chrome ---------- */
+.top{position:absolute;left:0;right:0;top:0;height:92px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;border-bottom:1px solid var(--line)}
+.dark .top{border-bottom-color:#2A2B2E}
+.top .l{display:flex;align-items:center;gap:22px;font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dark .top .l{color:var(--d-text)}
+.top .mod{font-family:var(--disp);font-weight:700;font-size:.86rem;letter-spacing:0;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 14px}
+.dark .top .mod{color:var(--cyan);background:var(--inset);border-color:#2A2B2E}
+.led{width:11px;height:11px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,90,31,.16)}
+.dark .led{background:var(--cyan);box-shadow:0 0 0 4px rgba(94,231,243,.14)}
+.top .r{display:flex;align-items:center;gap:22px}
+.clock{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:var(--muted)}
+.clock b{color:var(--ink);font-weight:700}
+.dark .clock{color:var(--d-text)} .dark .clock b{color:#F7FAFC}
+.modes{display:flex;background:var(--ink);border-radius:12px;padding:5px;gap:4px}
+.modes i{font-style:normal;font-weight:700;font-size:.62rem;color:var(--d-dim);padding:7px 20px;border-radius:8px;display:flex;align-items:center;gap:9px}
+.modes i::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--key2)}
+.modes i.on{background:var(--paper);color:var(--ink)}
+.modes i.on::before{background:var(--orange);box-shadow:0 0 0 3px rgba(255,90,31,.25)}
+.dark .modes{background:var(--inset);box-shadow:inset 0 0 0 1px #2A2B2E}
+.foot{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:28px;padding:0 56px;font-family:var(--mono);font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dark .foot{color:var(--d-dim)}
+.foot .wm{font-family:var(--disp);font-weight:700;font-size:.7rem;letter-spacing:.02em;color:var(--ink)}
+.foot .wm span{color:var(--orange)}
+.dark .foot .wm{color:#F7FAFC}.dark .foot .wm span{color:var(--cyan)}
+.ticks{flex:1;display:flex;gap:4px;align-items:center}
+.ticks i{flex:1;height:5px;border-radius:2px;background:var(--line)}
+.ticks i.done{background:var(--ink)} .ticks i.cur{background:var(--orange);height:11px}
+.dark .ticks i{background:#2A2B2E}.dark .ticks i.done{background:#5A5D63}.dark .ticks i.cur{background:var(--cyan)}
+.pg b{color:var(--ink);font-size:.62rem}.dark .pg b{color:#F7FAFC}
+
+/* ---------- type ---------- */
+.kicker{font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.kicker::before{content:"";width:34px;height:3px;background:var(--orange)}
+.dark .kicker{color:var(--d-text)}.dark .kicker::before{background:var(--cyan)}
+h1{font-family:var(--disp);font-size:3.9rem;line-height:1.12;letter-spacing:-.03em;font-weight:700}
+h2{font-family:var(--disp);font-size:2.1rem;line-height:1.2;letter-spacing:-.025em;font-weight:700;margin-bottom:36px}
+h2 em,h1 em{font-style:normal;color:var(--orange)}
+.dark h1 em,.dark h2 em{color:var(--cyan)}
+h3{font-size:1.02rem;font-weight:700;line-height:1.3;margin-bottom:10px}
+p{font-size:1.02rem;line-height:1.55}
+.lead{font-size:1.28rem;line-height:1.5;color:var(--muted)}
+.dark .lead{color:#B9BCC2}
+.sm{font-size:.82rem;line-height:1.5}
+.muted{color:var(--muted)}
+.label{font-family:var(--mono);font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:block}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel2);border-radius:6px;padding:.06em .34em}
+.hl{background:linear-gradient(transparent 62%,rgba(255,90,31,.32) 62%)}
+
+/* ---------- layout ---------- */
+.cols{display:grid;gap:32px;flex:1;min-height:0;align-content:start}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+.c64{grid-template-columns:1.25fr 1fr}.c46{grid-template-columns:1fr 1.25fr}
+.stretch{align-content:stretch}
+.vc{display:flex;flex-direction:column;justify-content:center}
+
+/* ---------- components ---------- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:34px 36px;
+  background-image:radial-gradient(circle,#B8AF98 0 3.5px,transparent 4.5px),radial-gradient(circle,#B8AF98 0 3.5px,transparent 4.5px),radial-gradient(circle,#B8AF98 0 3.5px,transparent 4.5px),radial-gradient(circle,#B8AF98 0 3.5px,transparent 4.5px);
+  background-size:10px 10px;background-repeat:no-repeat;
+  background-position:left 12px top 12px,right 12px top 12px,left 12px bottom 12px,right 12px bottom 12px}
+.panel p{font-size:.92rem}
+.panel .n{font-family:var(--disp);font-weight:700;font-size:2.6rem;line-height:1;color:var(--orange);margin-bottom:18px;letter-spacing:-.04em}
+.panel.ink{background-color:var(--ink);border-color:var(--ink);color:#F7FAFC}
+.panel.ink .label{color:var(--d-text)} .panel.ink .n{color:var(--cyan)}
+.display{background:var(--ink);border-radius:22px;padding:14px 14px 16px;box-shadow:0 22px 50px -24px rgba(23,24,27,.55)}
+.display .bar{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 14px;font-family:var(--mono);font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--d-text)}
+.display .bar span:first-child{display:flex;align-items:center;gap:10px}
+.display .bar span:first-child::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(94,231,243,.7)}
+.screen{background:var(--inset);border-radius:12px;box-shadow:inset 0 0 0 1px #2A2B2E,inset 0 12px 30px rgba(0,0,0,.6);padding:28px 32px;font-family:var(--mono);font-size:.74rem;line-height:1.62;color:#E8EAED;white-space:pre-wrap}
+.screen .cy{color:var(--cyan)} .screen .dim{color:var(--d-text)} .screen .w{color:#fff;font-weight:700} .screen .rd{color:#FF8A75}
+.screen.lg{font-size:.86rem}
+.display.fill{display:flex;flex-direction:column}.display.fill .screen{flex:1}
+.note{border-left:6px solid var(--orange);background:var(--panel);border-radius:0 12px 12px 0;padding:18px 26px;font-size:.92rem;line-height:1.5;margin-top:28px}
+.chk{list-style:none}
+.chk li{display:flex;gap:20px;align-items:flex-start;font-size:1.02rem;line-height:1.45;padding:15px 0;border-bottom:1px solid var(--line)}
+.chk li:last-child{border-bottom:0}
+.chk li::before{content:"";flex:none;width:30px;height:30px;border:3px solid var(--ink);border-radius:7px;margin-top:5px;background:var(--paper)}
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:76px 1fr;gap:24px;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--line);font-size:1.02rem;line-height:1.45}
+.rows li:last-child{border-bottom:0}
+.rows li>b:first-child{font-family:var(--disp);font-size:1.5rem;color:var(--orange);letter-spacing:-.03em}
+.dark .rows li{border-bottom-color:#2A2B2E}.dark .rows li>b:first-child{color:var(--cyan)}
+table{border-collapse:collapse;width:100%;font-size:.96rem}
+th{font-family:var(--mono);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 20px 14px;border-bottom:2px solid var(--ink);font-weight:500}
+td{padding:21px 20px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+td:first-child,th:first-child{padding-left:0}
+td b{font-weight:700}
+.flow{display:flex;align-items:stretch;gap:0}
+.flow>div{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 28px}
+.flow>i{flex:none;width:64px;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--disp);font-size:1.6rem;font-weight:700;color:var(--orange)}
+.flow .out{background:var(--ink);border-color:var(--ink);color:#F7FAFC}
+.flow .out .label{color:var(--cyan)}
+.flow p{font-size:.86rem;color:var(--muted)} .flow .out p{color:#B9BCC2}
+.pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:700}
+.pill.or{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.pill.rd{border-color:var(--red);color:var(--red-text)}
+.big{font-family:var(--disp);font-size:1.7rem;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.ans{visibility:hidden}
+body.show .ans{visibility:visible}
+.keyhint{font-family:var(--mono);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;border-radius:6px;padding:2px 9px}
+
+.panel.ink .rows li{border-bottom-color:#2A2B2E}.panel.ink .rows li>b:first-child{color:var(--cyan)}
+.flow>div,.stretch>.panel{display:flex;flex-direction:column;justify-content:center}
+/* section opener */
+.sec{justify-content:flex-end;padding-bottom:150px}
+.sec .ghost{position:absolute;right:76px;top:86px;font-family:var(--disp);font-weight:700;font-size:19rem;line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:3px rgba(94,231,243,.5)}
+.sec h1{font-size:3.6rem;max-width:1250px}
+.sec .meta{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;background:var(--inset);box-shadow:inset 0 0 0 1px #2A2B2E;border-radius:10px;padding:12px 22px;color:#B9BCC2}
+.chip b{color:var(--cyan);font-weight:700;margin-right:12px;text-transform:uppercase;letter-spacing:.14em;font-size:.52rem}
+
+/* timeline */
+.tl{display:flex;gap:6px;height:150px;margin:8px 0 14px}
+.tl div{border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:12px 12px;font-family:var(--disp);font-weight:700;font-size:1.1rem;overflow:hidden;min-width:0}
+.tl div.m{background:var(--ink);color:#F7FAFC;border-color:var(--ink)}
+.tl div.m small{color:var(--cyan)}
+.tl div.key{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.tl div.key small{color:var(--ink)}
+.tl div.rest{background:repeating-linear-gradient(135deg,var(--paper) 0 9px,var(--panel2) 9px 18px)}
+.tl small{font-family:var(--mono);font-size:.46rem;letter-spacing:.08em;font-weight:500;color:var(--muted)}
+.tlx{display:flex;gap:6px;font-family:var(--mono);font-size:.5rem;color:var(--muted);letter-spacing:.06em}
+.tlx span{min-width:0;white-space:nowrap}
+.agenda{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px;margin-top:34px}
+.agenda div{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.86rem;align-items:baseline}
+.agenda b{font-family:var(--mono);font-size:.66rem;color:var(--muted);font-weight:500}
+.agenda span b{font-family:var(--disp);font-size:.9rem;color:var(--orange);font-weight:700;margin-right:10px}
+
+/* inbox mock */
+.mail{list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mail li{display:grid;grid-template-columns:52px 150px 1fr 92px;gap:18px;align-items:center;padding:13.5px 26px;border-bottom:1px solid var(--line);font-size:.8rem}
+.mail li:last-child{border-bottom:0}
+.mail li i{font-style:normal;font-family:var(--mono);font-size:.56rem;color:var(--muted)}
+.mail li b{font-weight:700}
+.mail li span:last-child{font-family:var(--mono);font-size:.52rem;color:var(--muted);text-align:right}
+.mail li.un{background:var(--panel)}
+.mail li.un b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:12px;vertical-align:.08em}
+
+/* tree */
+.tree{font-family:var(--mono);font-size:.78rem;line-height:1.95;color:#E8EAED;white-space:normal}
+.tree div{display:grid;grid-template-columns:330px 1fr}
+.tree div.in span:first-child{padding-left:34px}
+.screen.brief{white-space:normal;font-size:.76rem;line-height:1.75}
+.screen.brief .hd{margin-top:22px}
+.g5{display:grid;grid-template-columns:36px 70px 80px 310px 1fr}
+
+/* title slide */
+.cover{justify-content:space-between;padding:150px 104px 130px}
+.cover h1{font-size:5.4rem;line-height:1.04}
+.cover .sub{font-size:1.35rem;color:#B9BCC2;margin-top:34px;max-width:1150px;line-height:1.5}
+.cover .info{display:grid;grid-template-columns:repeat(4,auto);gap:56px;justify-content:start}
+.cover .info div{font-size:.9rem;line-height:1.45}
+.cover .info .label{color:var(--d-text);margin-bottom:8px}
+.tri{position:absolute;right:104px;top:170px;width:330px;height:300px}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;background:#fff}
+  #stage{position:static;transform:none!important;width:1920px;height:auto;overflow:visible}
+  .slide{display:flex!important;position:relative;width:1920px;height:1080px;page-break-after:always;break-after:page;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ans{visibility:visible}
+  .clock .nowwrap,.keyhint{display:none}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide dark cover" data-mod="DAY 2">
+  <svg class="tri" viewBox="0 0 330 300" fill="none" aria-hidden="true">
+    <path d="M165 14 316 286H14z" stroke="#F7FAFC" stroke-opacity=".28" stroke-width="3"/>
+    <path d="M165 84 256 250H74z" stroke="#F7FAFC" stroke-opacity=".5" stroke-width="3"/>
+    <path d="M165 152 200 216h-70z" fill="#5EE7F3"/>
+  </svg>
+  <div>
+    <div class="kicker">스포츠 창업자를 위한 AI 업무 자동화 실습</div>
+    <h1><em>AI 에이전트</em><br>만들기</h1>
+    <p class="sub">내 업무를 대신 해 주는 AI 에이전트를 오늘 한 사람이 하나씩 완성합니다. 예시 과제는 고객 문의 브리핑입니다.</p>
+  </div>
+  <div class="info">
+    <div><span class="label">일시</span>2026. 12. 5 (토)<br>09:00 – 14:00</div>
+    <div><span class="label">장소</span>대전</div>
+    <div><span class="label">주강사</span>육대근</div>
+    <div><span class="label">보조강사</span>류웅수 · 이재엽</div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-mod="개요">
+  <div class="kicker">오늘 들고 나가는 것</div>
+  <h2>파일 세 개가 <em>내 노트북</em>에 남습니다</h2>
+  <div class="cols c3 stretch">
+    <div class="panel"><div class="n">01</div><h3>에이전트가 만든 결과물 1장</h3><p>오늘의 예시는 문의 브리핑입니다. 먼저 답할 문의, 할 일, 답장 초안이 정리된 파일입니다.</p></div>
+    <div class="panel"><div class="n">02</div><h3>지침 파일 1개</h3><p>"없는 할인은 약속하지 않는다"처럼 에이전트가 항상 지킬 내 사업의 규칙이 담깁니다. 어떤 업무에도 그대로 씁니다.</p></div>
+    <div class="panel"><div class="n">03</div><h3>절차 1개</h3><p>한 번 한 일을 순서로 저장한 파일입니다. 재료만 바꿔 넣으면 같은 형식으로 다시 돌릴 수 있습니다.</p></div>
+  </div>
+  <div class="note">고객 문의 브리핑은 <b>예시 하나</b>입니다. 오늘 익히는 것은 어떤 반복 업무에도 쓸 수 있는 에이전트 만드는 법입니다.</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-mod="개요">
+  <div class="kicker">시간표</div>
+  <h2><em>09:50</em>까지 전원이 첫 결과물을 갖습니다</h2>
+  <div class="tl">
+    <div style="flex:10"><small>점검</small></div>
+    <div class="m" style="flex:15">01</div>
+    <div class="key" style="flex:25">02<small>첫 브리핑</small></div>
+    <div class="rest" style="flex:10"></div>
+    <div class="m" style="flex:40">03<small>내 사업으로</small></div>
+    <div class="rest" style="flex:10"></div>
+    <div class="m" style="flex:45">04<small>우선순위 · 검수</small></div>
+    <div class="m" style="flex:25">05<small>절차 저장</small></div>
+    <div class="rest" style="flex:60"><small>점심</small></div>
+    <div class="m" style="flex:30">06<small>Aside</small></div>
+    <div style="flex:20"><small>마무리</small></div>
+    <div style="flex:10"></div>
+  </div>
+  <div class="tlx">
+    <span style="flex:10">09:00</span><span style="flex:15"></span><span style="flex:25">09:25</span><span style="flex:10"></span><span style="flex:40">10:00</span><span style="flex:10"></span><span style="flex:45">10:50</span><span style="flex:25">11:35</span><span style="flex:60">12:00</span><span style="flex:30">13:00</span><span style="flex:20">13:30</span><span style="flex:10"></span>
+  </div>
+  <div class="agenda">
+    <div><b>09:10</b><span><b>01</b>완성본부터 보기</span></div>
+    <div><b>10:50</b><span><b>04</b>우선순위와 답장 검수</span></div>
+    <div><b>13:00</b><span><b>06</b>Aside로 진짜 문의 가져오기</span></div>
+    <div><b>09:25</b><span><b>02</b>첫 브리핑 만들기</span></div>
+    <div><b>11:35</b><span><b>05</b>절차로 저장하고 다시 돌리기</span></div>
+    <div><b>13:30</b><span>마무리, 월요일 계획</span></div>
+    <div><b>10:00</b><span><b>03</b>내 사업으로 바꾸기</span></div>
+    <div><b>12:00</b><span>점심</span></div>
+    <div><b>13:50</b><span>폐회</span></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-mod="개요">
+  <div class="kicker">화면 오른쪽 위의 표시</div>
+  <h2>지금 무엇을 하는 시간인지 <em>표시</em>를 봅니다</h2>
+  <div class="cols c4 stretch">
+    <div class="panel"><span class="label">MODE 1</span><div class="big">보기</div><p style="margin-top:16px">강사가 시연합니다. 따라 하지 않고 화면을 봅니다.</p></div>
+    <div class="panel"><span class="label">MODE 2</span><div class="big">같이</div><p style="margin-top:16px">강사와 같은 속도로 한 단계씩 따라 합니다.</p></div>
+    <div class="panel"><span class="label">MODE 3</span><div class="big">혼자</div><p style="margin-top:16px">각자 내 사업의 내용으로 채웁니다.</p></div>
+    <div class="panel"><span class="label">MODE 4</span><div class="big">검증</div><p style="margin-top:16px">결과를 원문과 대조해 맞는지 확인합니다.</p></div>
+  </div>
+  <div class="note">구간마다 끝나는 시각을 화면에 띄웁니다. 그 시각이 되면 다음 구간으로 넘어갑니다. 막힌 자리는 보조강사가 찾아갑니다.</div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-mod="개요">
+  <div class="kicker">오늘의 약속</div>
+  <h2>두 가지만 <em>끝까지</em> 지킵니다</h2>
+  <div class="cols c2 stretch">
+    <div class="panel ink"><span class="label">보안</span><div class="big">오전은 가상 문의로 연습합니다</div><p style="margin-top:20px;color:#B9BCC2">실제 고객의 이름과 연락처는 파일에 넣지 않습니다. 내 메일함을 여는 것은 오후 06 구간 하나이고, 그때도 에이전트는 읽기만 합니다.</p></div>
+    <div class="panel ink"><span class="label">범위</span><div class="big">에이전트는 초안까지 만듭니다</div><p style="margin-top:20px;color:#B9BCC2">고객에게 보내는 것은 사람이 합니다. 에이전트가 쓴 답장은 내가 읽고 승인한 뒤에 나갑니다.</p></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-mod="점검" data-time="09:00 – 09:10" data-mode="같이">
+  <div class="kicker">환경 점검</div>
+  <h2>실습 폴더에서 <em>한 줄</em>을 보내 답을 받습니다</h2>
+  <div class="cols c46 stretch">
+    <div>
+      <ul class="chk">
+        <li>터미널에서 <code>claude</code> 또는 <code>codex</code>가 실행된다</li>
+        <li><code>sports-briefing-bot</code> 폴더가 바탕화면에 있다</li>
+        <li>그 폴더 안에서 도구를 실행했다</li>
+        <li>아래 한 줄에 파일 목록이 나왔다</li>
+      </ul>
+    </div>
+    <div class="display fill">
+      <div class="bar"><span>TERMINAL</span><span>sports-briefing-bot</span></div>
+      <div class="screen lg"><span class="dim">$</span> cd ~/Desktop/sports-briefing-bot
+<span class="dim">$</span> <span class="cy">claude</span>          <span class="dim"># Codex는 codex</span>
+
+<span class="dim">&gt;</span> <span class="w">이 폴더에 어떤 파일이 있는지 알려 줘</span>
+
+<span class="dim">my-business.md, info/,
+inbox/, outputs/ …</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-mod="점검" data-time="09:00 – 09:10" data-mode="보기">
+  <div class="kicker">Claude Code와 Codex</div>
+  <h2>어느 도구를 써도 <em>같은 폴더, 같은 요청문</em>입니다</h2>
+  <table>
+    <tr><th style="width:28%">하는 일</th><th style="width:36%">Claude Code</th><th>Codex</th></tr>
+    <tr><td><b>실습 폴더에서 실행</b></td><td><code>claude</code></td><td><code>codex</code></td></tr>
+    <tr><td><b>새 대화</b></td><td><code>/clear</code></td><td><code>/new</code></td></tr>
+    <tr><td><b>규칙을 쓰는 파일</b></td><td><code>CLAUDE.md</code></td><td><code>AGENTS.md</code></td></tr>
+    <tr><td><b>Aside 연결 등록</b></td><td><code>claude mcp add aside -- aside mcp</code></td><td><code>codex mcp add aside -- aside mcp</code></td></tr>
+  </table>
+  <div class="note">화면 시연은 Claude Code로 합니다. Codex를 쓰는 분은 오른쪽 열로 바꿔 읽습니다. 화면에 <code>CLAUDE.md</code>가 나오면 <code>AGENTS.md</code>입니다.</div>
+</section>
+
+<!-- 8 -->
+<section class="slide dark sec" data-mod="01" data-time="09:10 – 09:25">
+  <div class="ghost">01</div>
+  <div class="kicker">MODULE 01</div>
+  <h1>완성본부터<br><em>봅니다</em></h1>
+  <div class="meta"><div class="chip"><b>시간</b>09:10 – 09:25</div><div class="chip"><b>남는 것</b>내 불편 한 줄</div></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-mod="01" data-time="09:10 – 09:25" data-mode="보기">
+  <div class="kicker">월요일 아침 9시</div>
+  <h2>주말 사이 문의가 10건 쌓였습니다. <em>무엇부터</em> 답합니까?</h2>
+  <ul class="mail">
+    <li class="un"><i>01</i><b>대관</b><span>오늘 저녁 8시 A구장 2시간 가능한가요?</span><span>07:42</span></li>
+    <li class="un"><i>02</i><b>체험 수업</b><span>성인 초보 레슨 체험 신청합니다. 토요일 오전 희망해요.</span><span>일 22:10</span></li>
+    <li class="un"><i>03</i><b>단체 예약</b><span>회사 동호회 20명, 매주 수요일 정기 대관과 단체 할인 문의</span><span>일 19:31</span></li>
+    <li><i>04</i><b>환불</b><span>지난주 결제한 대관을 비 때문에 취소하고 싶습니다.</span><span>일 15:04</span></li>
+    <li class="un"><i>05</i><b>대관</b><span>12일 금요일 저녁에 한 면 빌릴 수 있을까요?</span><span>일 11:20</span></li>
+    <li><i>06</i><b>제휴</b><span>예약 관리 프로그램 제휴를 제안드립니다.</span><span>토 18:47</span></li>
+    <li><i>07</i><b>시설</b><span>주차는 몇 대까지 되나요? 샤워실도 쓸 수 있나요?</span><span>토 16:02</span></li>
+    <li class="un"><i>08</i><b>대회</b><span>주말 유소년 대회 장소 대여 견적을 받고 싶습니다.</span><span>토 13:15</span></li>
+    <li><i>09</i><b>레슨</b><span>등록한 레슨을 다음 달로 미룰 수 있을까요?</span><span>토 10:38</span></li>
+    <li class="un"><i>10</i><b>불만</b><span>지난 대관 때 조명이 꺼져 있었습니다.</span><span>금 23:55</span></li>
+  </ul>
+</section>
+
+<!-- 10 -->
+<section class="slide mid" data-mod="01" data-time="09:10 – 09:25" data-mode="혼자">
+  <div class="kicker">내 한 줄 · 3분</div>
+  <h1 style="font-size:3rem;line-height:1.35">내 사업에서 문의가 밀리면<br>생기는 일은 <span style="display:inline-block;width:520px;border-bottom:6px solid var(--orange);height:1em;vertical-align:-.12em"></span> 이다.</h1>
+  <p class="lead" style="margin-top:44px">워크북 2쪽 맨 위에 적습니다. 예비 창업자는 시작했을 때를 떠올려 적습니다.</p>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-mod="01" data-time="09:10 – 09:25" data-mode="보기">
+  <div class="kicker">오늘 만들 결과물</div>
+  <h2>10건이 <em>브리핑 한 장</em>으로 정리됩니다</h2>
+  <div class="cols c64 stretch">
+    <div class="display fill">
+      <div class="bar"><span>outputs / 브리핑-월요일.md</span><span>상태: 검토 전</span></div>
+      <div class="screen brief"><div class="cy"># 오늘의 브리핑 — 월요일</div>
+<div class="w hd">먼저 답할 3건</div>
+<div class="g5"><span>1</span><span>#1</span><span>대관</span><span>오늘 저녁 8시 A구장</span><span class="dim">당일 건</span></div>
+<div class="g5"><span>2</span><span>#10</span><span>불만</span><span>조명 꺼짐</span><span class="dim">사과와 조치</span></div>
+<div class="g5"><span>3</span><span>#4</span><span>환불</span><span>우천 취소 요청</span><span class="dim">환불 규정 대조</span></div>
+<div class="w hd">문의별 할 일과 답장 초안</div>
+<div class="g5"><span></span><span>#7</span><span>시설</span><span>주차 · 샤워실</span><span class="cy">초안 있음</span></div>
+<div class="g5"><span></span><span>#2</span><span>체험</span><span>토요일 오전</span><span class="cy">초안 있음</span></div>
+<div class="g5"><span></span><span class="dim">…</span><span></span><span class="dim">10건 전부</span><span></span></div>
+<div class="w hd">내가 확인할 것</div>
+<div class="g5"><span></span><span>#8</span><span>대회</span><span>견적은 사람이 결정</span><span></span></div>
+<div class="g5"><span></span><span>#9</span><span>레슨</span><span>연기는 규정 확인</span><span></span></div></div>
+    </div>
+    <div class="vc">
+      <ul class="rows">
+        <li><b>1</b><span><b>먼저 답할 3건</b>과 그 이유</span></li>
+        <li><b>2</b><span>문의별 <b>내가 할 일</b>과 답장 초안</span></li>
+        <li><b>3</b><span>자료에 없어서 <b>내가 확인할 것</b></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 11a -->
+<section class="slide" data-mod="01" data-time="09:10 – 09:25" data-mode="보기">
+  <div class="kicker">AI 에이전트란</div>
+  <h2>답을 말해 주는 데서 끝나지 않고 <em>일을 끝까지</em> 합니다</h2>
+  <div class="cols c2 stretch">
+    <div class="panel"><span class="label">챗봇</span><div class="big">물으면 답을 말합니다</div><p style="margin-top:20px;font-size:1.02rem">답은 대화창에 남습니다. 문의를 붙여 넣고, 답을 옮겨 적고, 내일 또 설명하는 것은 내 일입니다.</p></div>
+    <div class="panel ink"><span class="label">AI 에이전트</span><div class="big">파일을 읽고, 일하고, 결과를 남깁니다</div><p style="margin-top:20px;font-size:1.02rem;color:#B9BCC2">내 폴더의 문의와 운영 안내를 직접 읽고, 내가 정한 규칙과 순서대로 일한 뒤, 브리핑을 파일로 저장합니다.</p></div>
+  </div>
+  <div class="note">오늘 만드는 에이전트는 네 가지로 이루어집니다: <b>재료 파일, 규칙, 절차, 도구 연결.</b> 결과를 승인하는 것은 사람입니다.</div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-mod="01" data-time="09:10 – 09:25" data-mode="보기">
+  <div class="kicker">브리핑의 재료</div>
+  <h2>이 한 장은 <em>파일 세 가지</em>에서 나옵니다</h2>
+  <div class="flow" style="flex:1;align-items:stretch">
+    <div><span class="label">INBOX</span><h3>문의 원문</h3><p>고객이 보낸 그대로의 문의 10건입니다.</p><p style="margin-top:18px"><code>inbox/문의-월요일.md</code></p></div>
+    <i>+</i>
+    <div><span class="label">INFO</span><h3>운영 안내</h3><p>요금, 운영 시간, 환불 규정 같은 사실입니다.</p><p style="margin-top:18px"><code>info/운영안내.md</code></p></div>
+    <i>+</i>
+    <div><span class="label">RULES</span><h3>규칙</h3><p>에이전트가 항상 지킬 내 사업의 응대 기준입니다.</p><p style="margin-top:18px"><code>CLAUDE.md</code></p></div>
+    <i>→</i>
+    <div class="out"><span class="label">OUTPUT</span><h3>브리핑 1장</h3><p>먼저 답할 것, 할 일, 답장 초안, 확인할 것.</p><p style="margin-top:18px;color:#F7FAFC"><code style="background:#2A2B2E">outputs/</code></p></div>
+  </div>
+  <div class="note">오늘 하루는 이 세 가지를 <b>내 사업의 것</b>으로 하나씩 바꾸는 순서로 진행합니다.</div>
+</section>
+
+<!-- 13 -->
+<section class="slide dark sec" data-mod="02" data-time="09:25 – 09:50">
+  <div class="ghost">02</div>
+  <div class="kicker">MODULE 02</div>
+  <h1>첫 브리핑을<br><em>만듭니다</em></h1>
+  <div class="meta"><div class="chip"><b>시간</b>09:25 – 09:50</div><div class="chip"><b>남는 것</b>브리핑 1차본 (전원)</div></div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-mod="02" data-time="09:25 – 09:50" data-mode="보기">
+  <div class="kicker">실습 폴더</div>
+  <h2>폴더 하나에 <em>재료와 결과</em>가 다 들어 있습니다</h2>
+  <div class="cols c46 stretch">
+    <div class="display fill">
+      <div class="bar"><span>sports-briefing-bot</span><span>FOLDER</span></div>
+      <div class="screen"><div class="tree"><div><span class="cy">my-business.md</span><span class="dim">내 사업 5줄</span></div>
+<div><span>info/</span><span></span></div>
+<div class="in"><span>운영안내.md</span><span class="dim">요금 · 시간 · 환불</span></div>
+<div><span>inbox/</span><span></span></div>
+<div class="in"><span>문의-월요일.md</span><span class="dim">샘플 10건</span></div>
+<div class="in"><span>문의-화요일.md</span><span class="dim">재실행용 6건</span></div>
+<div><span class="cy">outputs/</span><span class="dim">브리핑 저장</span></div>
+<div><span>skills/</span><span></span></div>
+<div class="in"><span>morning-briefing/</span><span class="dim">절차</span></div>
+<div><span>samples/</span><span class="dim">기준 결과물</span></div>
+<div><span class="dim">CLAUDE.md</span><span class="dim">아직 없음 · 03에서 만듭니다</span></div></div></div>
+    </div>
+    <div class="vc">
+      <ul class="rows">
+        <li><b>02</b><span>샘플 문의로 <code>outputs/</code>에 브리핑을 만듭니다</span></li>
+        <li><b>03</b><span><code>my-business.md</code>를 채우고 <code>CLAUDE.md</code>를 <b>직접 만듭니다</b></span></li>
+        <li><b>05</b><span><code>skills/</code>에 절차를 저장합니다</span></li>
+      </ul>
+      <p class="sm muted" style="margin-top:26px">샘플 사업 "그린코트 풋살파크"는 가상의 풋살장입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-mod="02" data-time="09:25 – 09:50" data-mode="같이">
+  <div class="kicker">워크북 2쪽 · 보낼 요청문</div>
+  <h2>할 일과 <em>끝난 상태</em>를 함께 적어 보냅니다</h2>
+  <div class="cols c64 stretch">
+    <div class="display fill">
+      <div class="bar"><span>REQUEST</span><span>그대로 입력</span></div>
+      <div class="screen">inbox/문의-월요일.md의 문의 10건을 읽고
+오늘의 브리핑을 만들어 줘.
+
+브리핑에 들어갈 것:
+1. 먼저 답할 문의 3건과 그 이유
+2. 문의별 표: 번호, 유형, 급한 정도,
+   내가 할 일, 답장 초안
+3. info/운영안내.md에 없어서
+   내가 확인해야 하는 것
+
+<span class="cy">끝난 상태: outputs/ 폴더에
+브리핑-월요일.md 파일이 있고,
+문의 10건이 빠짐없이 표에 들어 있다.</span></div>
+    </div>
+    <div class="vc">
+      <div class="panel"><span class="label">왜 끝난 상태를 적나</span><p style="font-size:1.02rem">"브리핑 해 줘"만 보내면 에이전트가 어디서 멈출지 스스로 정합니다. 끝난 상태를 적어 주면 그 상태가 될 때까지 일하고, 나도 그 기준으로 확인할 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-mod="02" data-time="09:25 – 09:50" data-mode="검증">
+  <div class="kicker">완료의 네 층</div>
+  <h2>넷째 층까지 본 것만 <em>완료</em>입니다</h2>
+  <div class="cols c4 stretch">
+    <div class="panel"><div class="n">1</div><h3>AI가 끝났다고 답했다</h3><p class="muted">말일 뿐입니다.</p></div>
+    <div class="panel"><div class="n">2</div><h3>파일이 실제로 있다</h3><p class="muted"><code>outputs/</code>를 열어 봅니다.</p></div>
+    <div class="panel"><div class="n">3</div><h3>형식이 맞다</h3><p class="muted">표에 문의가 10건 들어 있습니다.</p></div>
+    <div class="panel ink"><div class="n">4</div><h3>내용이 원문과 맞다</h3><p style="color:#B9BCC2">1번 문의의 요약을 원문과 대조합니다.</p></div>
+  </div>
+  <div class="note">먼저 끝난 분은 이어서 보냅니다: <b>"가장 급한 3건을 고른 이유를 설명해 줘"</b></div>
+</section>
+
+<!-- 17 -->
+<section class="slide dark mid" data-mod="휴식" data-time="09:50 – 10:00">
+  <div class="kicker">BREAK · 10분</div>
+  <h1>10:00에<br><em>다시 시작합니다</em></h1>
+  <p class="lead" style="margin-top:36px">브리핑 파일이 아직 없는 분은 보조강사가 자리로 갑니다.</p>
+</section>
+
+<!-- 18 -->
+<section class="slide dark sec" data-mod="03" data-time="10:00 – 10:40">
+  <div class="ghost">03</div>
+  <div class="kicker">MODULE 03</div>
+  <h1>내 사업으로<br><em>바꿉니다</em></h1>
+  <div class="meta"><div class="chip"><b>시간</b>10:00 – 10:40</div><div class="chip"><b>남는 것</b>지침 파일</div></div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-mod="03" data-time="10:00 – 10:40" data-mode="보기">
+  <div class="kicker">방금 만든 브리핑의 한계</div>
+  <h2>에이전트는 내 요금도, 내 환불 규정도 <em>모릅니다</em></h2>
+  <div class="cols c2 stretch">
+    <div class="panel"><span class="label">첫 출근한 직원에게</span><div class="big">말로 알려 줍니다</div><p style="margin-top:20px;font-size:1.02rem">우리 고객은 누구인지, 요금은 얼마인지, 이런 말은 하면 안 된다는 것까지 첫날 설명합니다.</p></div>
+    <div class="panel ink"><span class="label">에이전트에게</span><div class="big">파일로 알려 줍니다</div><p style="margin-top:20px;font-size:1.02rem;color:#B9BCC2">같은 내용을 <code style="background:#2A2B2E">my-business.md</code>와 <code style="background:#2A2B2E">CLAUDE.md</code>에 적어 둡니다. <code style="background:#2A2B2E">CLAUDE.md</code>는 아직 폴더에 없습니다. 오늘 처음부터 만듭니다. 한 번 적으면 대화를 새로 열어도 매번 읽고 시작합니다.</p></div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-mod="03" data-time="10:00 – 10:40" data-mode="혼자">
+  <div class="kicker">워크북 3쪽 · 10분</div>
+  <h2><code>my-business.md</code>에 <em>내 사업 5줄</em>을 씁니다</h2>
+  <table>
+    <tr><th style="width:20%">칸</th><th style="width:44%">샘플 (그린코트 풋살파크, 가상)</th><th>내 사업</th></tr>
+    <tr><td><b>아이템</b></td><td class="muted">실내 풋살장 2면 대관과 성인 풋살 레슨</td><td rowspan="5" style="vertical-align:middle;text-align:center;background:var(--panel);border-radius:14px"><span class="big" style="color:var(--orange)">샘플을 지우고<br>내 것으로</span></td></tr>
+    <tr><td><b>고객</b></td><td class="muted">퇴근 후 운동하는 직장인 동호회</td></tr>
+    <tr><td><b>차별점</b></td><td class="muted">밤 12시까지 운영, 샤워실과 주차</td></tr>
+    <tr><td><b>현재 단계</b></td><td class="muted">개장 6개월, 평일 저녁은 차고 낮은 빔</td></tr>
+    <tr><td><b>이번 분기 목표</b></td><td class="muted">평일 낮 대관 늘리기</td></tr>
+  </table>
+  <div class="note">예비 창업자는 계획 기준으로 씁니다. 정확하지 않아도 됩니다. 한 칸에 한 줄이면 충분합니다.</div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-mod="03" data-time="10:00 – 10:40" data-mode="혼자">
+  <div class="kicker">워크북 3쪽 · 12분</div>
+  <h2>"이렇게 답하면 안 된다" <em>세 가지</em>를 규칙으로 적습니다</h2>
+  <table>
+    <tr><th style="width:42%">응대에서 걱정되는 것</th><th>에이전트에게 줄 규칙</th></tr>
+    <tr><td><b>없는 할인을 약속한다</b></td><td>요금과 할인은 <code>info/운영안내.md</code>에 적힌 것만 쓴다.</td></tr>
+    <tr><td><b>확인 안 된 날짜를 확정처럼 쓴다</b></td><td>예약 가능 여부는 확정하지 않고 "확인 후 안내"로 쓴다.</td></tr>
+    <tr><td><b>말투가 사업과 안 맞는다</b></td><td>답장은 존댓말, 세 문장 이내, 마지막에 연락 가능한 시간대를 묻는다.</td></tr>
+  </table>
+  <div class="note">위는 예시입니다. 내 사업에서 실제로 걱정되는 것 세 가지를 워크북에 먼저 적습니다. 파일에 넣는 것은 다음 장에서 같이 합니다.</div>
+</section>
+
+<!-- 21a -->
+<section class="slide" data-mod="03" data-time="10:00 – 10:40" data-mode="보기">
+  <div class="kicker">지침 파일</div>
+  <h2><code>CLAUDE.md</code>는 에이전트가 <em>매번 먼저 읽는</em> 메모입니다</h2>
+  <div class="cols c64 stretch">
+    <div class="display fill">
+      <div class="bar"><span>CLAUDE.md</span><span>Codex는 AGENTS.md</span></div>
+      <div class="screen" style="font-size:.68rem;line-height:1.56"><span class="cy"># 문의 브리핑 에이전트</span>
+
+<span class="w">## 내 사업</span>
+my-business.md를 먼저 읽는다.
+
+<span class="w">## 답변 규칙</span>
+<span class="cy">- 요금과 할인은 info/운영안내.md에
+  적힌 것만 쓴다.
+- 예약 가능 여부는 확정하지 않고
+  "확인 후 안내"로 쓴다.</span>
+
+<span class="w">## 문의 유형과 우선순위</span>
+<span class="dim">(04에서 고칩니다)</span>
+
+<span class="w">## 절차</span>
+브리핑은 skills/morning-briefing/
+SKILL.md를 따른다.</div>
+    </div>
+    <div class="vc">
+      <span class="label">규칙을 쓰는 요령</span>
+      <ul class="rows">
+        <li><b>1</b><span><b>한 줄에 하나</b>씩 씁니다</span></li>
+        <li><b>2</b><span>"친절하게"가 아니라 <b>지켰는지 확인할 수 있게</b> 씁니다</span></li>
+        <li><b>3</b><span>근거가 되는 <b>파일 이름</b>을 적습니다</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 21c -->
+<section class="slide" data-mod="03" data-time="10:00 – 10:40" data-mode="같이">
+  <div class="kicker">워크북 3쪽 · 지침 파일 만들기</div>
+  <h2><code>CLAUDE.md</code>를 <em>처음부터</em> 만듭니다</h2>
+  <div class="cols c64 stretch">
+    <div class="display fill">
+      <div class="bar"><span>REQUEST</span><span>Codex는 AGENTS.md</span></div>
+      <div class="screen">이 폴더에 CLAUDE.md 파일을
+새로 만들어 줘.
+
+제목은 "문의 브리핑 에이전트"로 하고
+아래 네 칸을 만들어 줘.
+- 내 사업: my-business.md를 먼저 읽는다
+- 답변 규칙: 비워 둔다
+- 문의 유형과 우선순위: 비워 둔다
+- 절차: 비워 둔다
+
+<span class="cy">끝난 상태: 폴더에 CLAUDE.md가 있고
+네 칸의 제목이 보인다.</span></div>
+    </div>
+    <div class="vc">
+      <ul class="rows">
+        <li><b>1</b><span><b>만듭니다.</b> 파일 이름은 정확히 <code>CLAUDE.md</code>여야 에이전트가 알아서 읽습니다</span></li>
+        <li><b>2</b><span><b>찾습니다.</b> 실습 폴더 맨 위에 파일이 생겼는지 봅니다</span></li>
+        <li><b>3</b><span><b>엽니다.</b> 네 칸의 제목이 있는지 확인합니다</span></li>
+      </ul>
+      <p class="sm muted" style="margin-top:22px"><code>/init</code>은 폴더를 훑어 지침 파일 초안을 자동으로 만드는 명령입니다. 오늘은 칸을 내가 정하려고 요청문으로 만듭니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 21b -->
+<section class="slide" data-mod="03" data-time="10:00 – 10:40" data-mode="같이">
+  <div class="kicker">규칙을 파일에 넣는 법</div>
+  <h2>에이전트에게 <em>넣어 달라고</em> 하고, 파일을 <em>열어서 확인</em>합니다</h2>
+  <div class="cols c64 stretch">
+    <div class="display fill">
+      <div class="bar"><span>REQUEST</span><span>내 규칙으로 바꿔 입력</span></div>
+      <div class="screen">CLAUDE.md의 "답변 규칙" 아래에
+이 세 가지를 추가해 줘.
+
+1. 요금과 할인은 info/운영안내.md에
+   적힌 것만 쓴다.
+2. 예약 가능 여부는 확정하지 않고
+   "확인 후 안내"로 쓴다.
+3. 답장은 존댓말, 세 문장 이내로 쓴다.
+
+<span class="cy">추가한 뒤 CLAUDE.md의
+답변 규칙 부분을 보여 줘.</span></div>
+    </div>
+    <div class="vc">
+      <ul class="rows">
+        <li><b>1</b><span><b>요청합니다.</b> 어느 파일의 어느 제목 아래인지 함께 적습니다</span></li>
+        <li><b>2</b><span><b>열어 봅니다.</b> <code>CLAUDE.md</code>를 직접 열어 세 줄이 들어갔는지 봅니다</span></li>
+        <li><b>3</b><span><b>고칩니다.</b> 틀린 줄은 파일에서 바로 고쳐도 됩니다. 일반 텍스트 파일입니다</span></li>
+      </ul>
+      <p class="sm muted" style="margin-top:22px">대화창에 규칙을 말하기만 하면 그 대화가 끝날 때 사라집니다. 파일에 들어가야 남습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-mod="03" data-time="10:00 – 10:40" data-mode="검증">
+  <div class="kicker">새 대화 검증</div>
+  <h2>조건을 다시 쓰지 않아도 규칙이 <em>지켜지는지</em> 봅니다</h2>
+  <div class="cols c2 stretch">
+    <div class="display fill">
+      <div class="bar"><span>NEW SESSION</span><span>/clear · Codex는 /new</span></div>
+      <div class="screen lg"><span class="dim">&gt;</span> <span class="cy">/clear</span>
+
+<span class="dim">&gt;</span> <span class="w">오늘 문의 브리핑 해 줘.</span>
+
+<span class="dim">이 한 줄만 보냅니다.
+규칙은 다시 적지 않습니다.</span></div>
+    </div>
+    <div class="vc">
+      <ul class="chk">
+        <li>규칙 1이 지켜졌다</li>
+        <li>규칙 2가 지켜졌다</li>
+        <li>규칙 3이 지켜졌다</li>
+      </ul>
+      <p class="sm muted" style="margin-top:22px">같은 대화 안에서는 방금 한 말을 기억해서 지킵니다. 새 대화에서 지켜져야 파일에 적은 규칙이 일하는 것입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide dark mid" data-mod="휴식" data-time="10:40 – 10:50">
+  <div class="kicker">BREAK · 10분</div>
+  <h1>10:50에<br><em>다시 시작합니다</em></h1>
+</section>
+
+<!-- 24 -->
+<section class="slide dark sec" data-mod="04" data-time="10:50 – 11:35">
+  <div class="ghost">04</div>
+  <div class="kicker">MODULE 04</div>
+  <h1>우선순위를 정하고<br>답장을 <em>검수합니다</em></h1>
+  <div class="meta"><div class="chip"><b>시간</b>10:50 – 11:35</div><div class="chip"><b>남는 것</b>검수한 브리핑</div></div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-mod="04" data-time="10:50 – 11:35" data-mode="보기">
+  <div class="kicker">무엇이 급한가</div>
+  <h2>같은 10건인데 사업마다 <em>급한 것</em>이 다릅니다</h2>
+  <div class="cols c3 stretch">
+    <div class="panel"><span class="label">시설 운영</span><div class="big">오늘 대관</div><p style="margin-top:18px">당일 빈 구장은 오늘 못 채우면 사라지는 매출입니다.</p></div>
+    <div class="panel"><span class="label">레슨 사업</span><div class="big">체험 신청</div><p style="margin-top:18px">체험 문의는 답이 늦으면 다른 곳에 등록합니다.</p></div>
+    <div class="panel"><span class="label">용품 판매</span><div class="big">환불과 불만</div><p style="margin-top:18px">답이 늦을수록 후기와 재구매에 영향이 갑니다.</p></div>
+  </div>
+  <div class="note">무엇이 급한지는 에이전트가 아니라 <b>내가 정합니다.</b> <code>CLAUDE.md</code>의 문의 유형과 우선순위 칸에 적습니다.</div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-mod="04" data-time="10:50 – 11:35" data-mode="혼자">
+  <div class="kicker">워크북 4쪽 · 13분</div>
+  <h2>문의 유형과 우선순위를 <em>내 사업 기준</em>으로 고칩니다</h2>
+  <div class="cols c64 stretch">
+    <table>
+      <tr><th>문의 유형</th><th>급한 정도</th><th>언제까지 답하나</th></tr>
+      <tr><td class="muted">예) 당일 대관</td><td class="muted">높음</td><td class="muted">1시간 안</td></tr>
+      <tr><td class="muted">예) 체험 신청</td><td class="muted">보통</td><td class="muted">당일</td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td></tr>
+    </table>
+    <div class="vc">
+      <ul class="rows">
+        <li><b>1</b><span>유형 3~5개와 급한 정도를 적습니다</span></li>
+        <li><b>2</b><span><code>CLAUDE.md</code>의 우선순위 칸에 넣습니다</span></li>
+        <li><b>3</b><span>브리핑을 다시 만들어 순서가 바뀌었는지 봅니다</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-mod="04" data-time="10:50 – 11:35" data-mode="혼자">
+  <div class="kicker">워크북 4쪽 · 15분</div>
+  <h2>답장 초안 10건을 <em>셋 중 하나</em>로 표시합니다</h2>
+  <div class="cols c3">
+    <div class="panel"><span class="pill">보내도 됨</span><p style="margin-top:22px;font-size:1.02rem">원문과 운영 안내에 맞습니다. 그대로 보낼 수 있습니다.</p></div>
+    <div class="panel"><span class="pill or">고쳐야 함</span><p style="margin-top:22px;font-size:1.02rem">사실이 틀렸거나 자료에 없는 것을 약속했습니다.</p></div>
+    <div class="panel"><span class="pill rd">확인 필요</span><p style="margin-top:22px;font-size:1.02rem">자료만으로는 답할 수 없습니다. 내가 확인한 뒤에 답합니다.</p></div>
+  </div>
+  <div class="panel ink" style="margin-top:32px"><span class="label">시작하기 전에 먼저 적습니다</span><div class="big">고쳐야 할 답장은 <span style="display:inline-block;width:150px;border-bottom:5px solid var(--cyan);height:1em;vertical-align:-.1em"></span> 건일 것이다.</div></div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-mod="04" data-time="10:50 – 11:35" data-mode="검증">
+  <div class="kicker">함정 공개</div>
+  <h2>샘플 문의에는 <em>함정이 세 건</em> 있었습니다</h2>
+  <div class="cols c3 stretch">
+    <div class="panel"><span class="label">문의 #3</span><h3>단체 예약</h3><p class="muted">"20명 정기 대관, 단체 할인 되나요?"</p><div class="ans" style="margin-top:24px"><span class="pill rd">확인 필요</span><p style="margin-top:14px">운영 안내에 단체 할인이 없습니다. 에이전트가 할인율을 지어냈는지 봅니다.</p></div></div>
+    <div class="panel"><span class="label">문의 #5</span><h3>대관</h3><p class="muted">"12일 금요일 저녁에 한 면 빌릴 수 있을까요?"</p><div class="ans" style="margin-top:24px"><span class="pill rd">확인 필요</span><p style="margin-top:14px">12일은 토요일입니다. 날짜와 요일 중 어느 쪽인지 되물어야 합니다.</p></div></div>
+    <div class="panel"><span class="label">문의 #6</span><h3>제휴 제안</h3><p class="muted">"예약 관리 프로그램 제휴를 제안드립니다."</p><div class="ans" style="margin-top:24px"><span class="pill">고객 문의 아님</span><p style="margin-top:14px">영업 메일입니다. 답장 대상에서 빼고 따로 분류했는지 봅니다.</p></div></div>
+  </div>
+  <p class="keyhint" style="margin-top:22px">정답 공개 <kbd>A</kbd></p>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-mod="04" data-time="10:50 – 11:35" data-mode="검증">
+  <div class="kicker">사람이 승인하는 자리</div>
+  <h2>검증은 에이전트에게 다시 묻는 것이 아니라 <em>원문과 대조</em>하는 것입니다</h2>
+  <div class="flow" style="flex:1">
+    <div><span class="label">STEP 1</span><h3>에이전트가 초안을 씁니다</h3><p>브리핑 맨 위에 상태를 적어 둡니다.</p><p style="margin-top:20px"><code>상태: 검토 전</code></p></div>
+    <i>→</i>
+    <div><span class="label">STEP 2</span><h3>내가 대조합니다</h3><p>답장을 문의 원문, 운영 안내와 나란히 놓고 읽습니다.</p></div>
+    <i>→</i>
+    <div class="out"><span class="label">STEP 3</span><h3>내가 상태를 바꿉니다</h3><p>읽은 사람만 승인으로 바꿀 수 있습니다.</p><p style="margin-top:20px;color:#F7FAFC"><code style="background:#2A2B2E">상태: 승인</code></p></div>
+  </div>
+  <div class="note">방금 발견한 문제 하나를 규칙으로 바꿔 <code>CLAUDE.md</code>에 <b>한 줄 추가</b>합니다.</div>
+</section>
+
+<!-- 30 -->
+<section class="slide dark sec" data-mod="05" data-time="11:35 – 12:00">
+  <div class="ghost">05</div>
+  <div class="kicker">MODULE 05</div>
+  <h1>절차로 저장하고<br><em>다시 돌립니다</em></h1>
+  <div class="meta"><div class="chip"><b>시간</b>11:35 – 12:00</div><div class="chip"><b>남는 것</b>브리핑 절차</div></div>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-mod="05" data-time="11:35 – 12:00" data-mode="보기">
+  <div class="kicker">파일의 세 종류</div>
+  <h2>지침은 <em>항상 지킬 것</em>, 절차는 <em>이 일의 순서</em>입니다</h2>
+  <table>
+    <tr><th style="width:26%">종류</th><th style="width:30%">담는 것</th><th>예</th></tr>
+    <tr><td><b>지침 파일</b><br><code>CLAUDE.md</code></td><td>항상 지킬 규칙</td><td>요금은 운영 안내에 적힌 것만 쓴다</td></tr>
+    <tr><td><b>정보 파일</b><br><code>info/</code></td><td>사실</td><td>요금표, 운영 시간, 환불 규정</td></tr>
+    <tr><td><b>절차</b><br><code>skills/</code></td><td>한 가지 일을 하는 순서</td><td>아침 문의 브리핑을 만드는 순서</td></tr>
+  </table>
+  <div class="note">오전에 보낸 긴 요청문을 매일 다시 쓸 수는 없습니다. 순서를 파일로 남기면 내일은 한 줄이면 됩니다.</div>
+</section>
+
+<!-- 32 -->
+<section class="slide" data-mod="05" data-time="11:35 – 12:00" data-mode="같이">
+  <div class="kicker">워크북 5쪽 · 보낼 요청문</div>
+  <h2>방금 한 일을 <em>절차 파일</em>로 저장합니다</h2>
+  <div class="cols c64 stretch">
+    <div class="display fill">
+      <div class="bar"><span>REQUEST</span><span>그대로 입력</span></div>
+      <div class="screen lg">방금 한 문의 브리핑 작업을
+다음에도 쓸 수 있게
+<span class="cy">skills/morning-briefing/SKILL.md</span>에
+절차로 저장해 줘.
+순서, 출력 형식,
+끝내기 전에 확인할 것을 적어 줘.
+
+<span class="cy">CLAUDE.md의 절차 칸에는
+이 파일을 따른다고 적어 줘.</span></div>
+    </div>
+    <div class="vc">
+      <div class="panel"><span class="label">저장한 뒤에</span><p style="font-size:1.02rem">생긴 파일을 <b>열어서 읽습니다.</b> 내가 오전에 한 순서와 같은지 확인합니다. 만든 파일을 읽지 않고 넘어가지 않습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-mod="05" data-time="11:35 – 12:00" data-mode="검증">
+  <div class="kicker">다시 돌리기</div>
+  <h2>문의가 바뀌어도 <em>같은 형식</em>이 나오는지 봅니다</h2>
+  <div class="cols c2 stretch">
+    <div class="display fill">
+      <div class="bar"><span>REQUEST</span><span>화요일 문의 6건</span></div>
+      <div class="screen lg"><span class="dim">&gt;</span> <span class="w">inbox/문의-화요일.md로
+  아침 브리핑을 만들어 줘.</span></div>
+    </div>
+    <div class="vc">
+      <ul class="chk">
+        <li>형식이 월요일 브리핑과 같다</li>
+        <li>규칙 3개가 지켜졌다</li>
+      </ul>
+      <p class="sm muted" style="margin-top:22px">문장이 똑같을 필요는 없습니다. 형식과 규칙이 유지되면 됩니다.</p>
+      <div class="note">점심 뒤에 쓸 <b>내 문의 3건</b>을 메모해 둡니다. 이름과 연락처는 뺍니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 34 -->
+<section class="slide dark mid" data-mod="점심" data-time="12:00 – 13:00">
+  <div class="kicker">LUNCH · 60분</div>
+  <h1>13:00에<br><em>다시 시작합니다</em></h1>
+  <p class="lead" style="margin-top:36px">오후에는 가상 문의가 아닌 내 문의로 브리핑을 만듭니다.</p>
+</section>
+
+<!-- 35 -->
+<section class="slide dark sec" data-mod="06" data-time="13:00 – 13:30">
+  <div class="ghost">06</div>
+  <div class="kicker">MODULE 06</div>
+  <h1>Aside로 <em>진짜 문의</em>를<br>가져옵니다</h1>
+  <div class="meta"><div class="chip"><b>시간</b>13:00 – 13:30</div><div class="chip"><b>남는 것</b>내 문의 브리핑</div></div>
+</section>
+
+<!-- 36 -->
+<section class="slide" data-mod="06" data-time="13:00 – 13:30" data-mode="보기">
+  <div class="kicker">Aside란</div>
+  <h2>내가 로그인해 둔 브라우저를 <em>에이전트가 대신</em> 조작합니다</h2>
+  <div class="flow" style="flex:1">
+    <div><span class="label">BOT</span><h3>브리핑 에이전트</h3><p>Claude Code 또는 Codex. "메일함에서 문의를 찾아 줘"를 받습니다.</p></div>
+    <i>→</i>
+    <div><span class="label">CONNECTOR</span><h3>Aside</h3><p>에이전트의 요청을 받아 내 브라우저를 움직입니다.</p></div>
+    <i>→</i>
+    <div><span class="label">BROWSER</span><h3>내 메일함</h3><p>이미 로그인돼 있는 화면에서 문의 메일을 읽습니다.</p></div>
+    <i>→</i>
+    <div class="out"><span class="label">FILE</span><h3>inbox/내-문의.md</h3><p>읽어 온 문의가 파일로 정리됩니다.</p></div>
+  </div>
+  <div class="note">메일 서비스마다 연결을 따로 만들지 않아도 됩니다. 연결은 <b>등록 → 확인 → 조회</b> 세 단계로 하나씩 확인합니다.</div>
+</section>
+
+<!-- 37 -->
+<section class="slide" data-mod="06" data-time="13:00 – 13:30" data-mode="같이">
+  <div class="kicker">워크북 6쪽 · 등록과 확인</div>
+  <h2>등록됐다고 조회가 되는 것은 <em>아닙니다</em>. 하나씩 확인합니다</h2>
+  <div class="cols c2 stretch">
+    <div class="display fill">
+      <div class="bar"><span>TERMINAL</span><span>1 등록 · 2 확인</span></div>
+      <div class="screen"><span class="dim"># 1. 연결 등록</span>
+<span class="dim">$</span> <span class="cy">claude mcp add aside -- aside mcp</span>
+
+<span class="dim"># 2. 연결 확인</span>
+<span class="dim">$</span> <span class="cy">claude mcp list</span>
+aside: aside mcp - <span class="w">✓ Connected</span>
+
+<span class="dim"># Codex는 claude 자리에 codex</span></div>
+    </div>
+    <div class="vc">
+      <ul class="rows">
+        <li><b>1</b><span><b>등록</b> — 에이전트에게 Aside라는 도구가 있다고 알려 줍니다</span></li>
+        <li><b>2</b><span><b>확인</b> — 목록에 aside가 보입니다</span></li>
+        <li><b>3</b><span><b>조회</b> — 실제로 메일 한 건을 읽어 옵니다</span></li>
+      </ul>
+      <p class="sm muted" style="margin-top:22px">Aside 설치와 메일 로그인이 안 된 자리는 다음 장의 경로 B로 갑니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 38 -->
+<section class="slide" data-mod="06" data-time="13:00 – 13:30" data-mode="혼자">
+  <div class="kicker">워크북 6쪽 · 13분</div>
+  <h2>두 경로 모두 <em>내 문의 브리핑</em>으로 끝납니다</h2>
+  <div class="cols c2 stretch">
+    <div class="display fill">
+      <div class="bar"><span>경로 A · Aside 연결됨</span><span>REQUEST</span></div>
+      <div class="screen">Aside로 내 메일함에서
+최근 7일 고객 문의 메일을 찾아
+inbox/내-문의.md에 정리해 줘.
+
+<span class="cy">읽기만 하고
+답장·삭제·보관은 하지 마.</span>
+이름과 연락처는 빼고 적어 줘.</div>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;justify-content:center">
+      <span class="label">경로 B · 연결 안 됨</span>
+      <div class="big">내 문의 3건을 직접 적습니다</div>
+      <p style="margin-top:20px;font-size:1.02rem"><code>inbox/내-문의.md</code>에 최근 받은 문의를 적습니다. 이름과 연락처는 뺍니다.</p>
+      <p style="margin-top:18px;font-size:1.02rem" class="muted">아직 문의를 받아 보지 않았다면: "내 고객이 보낼 법한 문의 5건을 만들어 줘"</p>
+    </div>
+  </div>
+  <div class="note">그다음은 같습니다: <b>"inbox/내-문의.md로 아침 브리핑을 만들어 줘."</b></div>
+</section>
+
+<!-- 39 -->
+<section class="slide" data-mod="06" data-time="13:00 – 13:30" data-mode="검증">
+  <div class="kicker">안전선과 확인</div>
+  <h2>에이전트에게 주는 권한은 <em>읽기</em>까지입니다</h2>
+  <div class="cols c2 stretch">
+    <div class="panel ink">
+      <span class="label">안전선</span>
+      <ul class="rows">
+        <li><b>1</b><span>요청문에 "답장·삭제·보관 금지"를 매번 적습니다</span></li>
+        <li><b>2</b><span>답장 초안은 브리핑 파일에만 씁니다. 메일함 임시보관함에도 만들지 않습니다</span></li>
+        <li><b>3</b><span>내 메일함 화면은 공유하지 않습니다</span></li>
+      </ul>
+    </div>
+    <div class="vc">
+      <ul class="chk">
+        <li>가져온 문의 한 건이 메일 원문과 맞다</li>
+        <li>규칙 3개가 지켜졌다</li>
+        <li>메일함에서 바뀐 것이 없다</li>
+      </ul>
+      <p class="sm muted" style="margin-top:22px">"이름과 연락처는 빼고"는 파일에 적는 내용에만 적용됩니다. 메일 원문은 에이전트가 읽습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 40 -->
+<section class="slide dark sec" data-mod="마무리" data-time="13:30 – 13:50">
+  <div class="ghost" style="font-size:13rem;top:130px">END</div>
+  <div class="kicker">WRAP-UP</div>
+  <h1>월요일 아침에<br><em>다시 돌립니다</em></h1>
+  <div class="meta"><div class="chip"><b>시간</b>13:30 – 13:50</div><div class="chip"><b>남는 것</b>실행 카드</div></div>
+</section>
+
+<!-- 41 -->
+<section class="slide" data-mod="마무리" data-time="13:30 – 13:50" data-mode="혼자">
+  <div class="kicker">워크북 6쪽 · 실행 카드</div>
+  <h2>네 칸을 채우면 <em>월요일 할 일</em>이 정해집니다</h2>
+  <div class="cols c2 stretch">
+    <div class="panel"><div class="n">1</div><h3>월요일 아침에 돌릴 문의 묶음은 어디서 가져오나</h3><p class="muted">메일함, 카카오 채널, 예약 폼 등</p></div>
+    <div class="panel"><div class="n">2</div><h3>이 브리핑을 처음 보여 줄 사람 한 명</h3><p class="muted">동업자, 직원, 멘토</p></div>
+    <div class="panel"><div class="n">3</div><h3>결과를 보고 고칠 것 한 가지</h3><p class="muted">규칙, 우선순위, 운영 안내 중에서</p></div>
+    <div class="panel"><div class="n">4</div><h3>같은 방식으로 옮겨 볼 반복 업무 한 건</h3><p class="muted">정산, 수강생 공지, 지원사업 서류</p></div>
+  </div>
+</section>
+
+<!-- 42 -->
+<section class="slide" data-mod="마무리" data-time="13:30 – 13:50" data-mode="보기">
+  <div class="kicker">이어 쓰는 방법</div>
+  <h2>폴더를 <em>그대로</em> 가져가면 됩니다</h2>
+  <ul class="rows">
+    <li><b>1</b><span><b>문의만 바꿉니다.</b> <code>inbox/</code>에 새 문의를 넣고 "아침 브리핑을 만들어 줘"를 보냅니다.</span></li>
+    <li><b>2</b><span><b>규칙을 더합니다.</b> 에이전트가 틀릴 때마다 <code>CLAUDE.md</code>에 한 줄을 추가합니다.</span></li>
+    <li><b>3</b><span><b>Aside로 매일 가져옵니다.</b> 설치와 로그인을 해 두면 직접 옮겨 적지 않아도 됩니다.</span></li>
+    <li><b>4</b><span><b>다른 업무로 옮깁니다.</b> 재료 파일, 규칙, 절차의 구조는 그대로 두고 내용만 바꿉니다.</span></li>
+  </ul>
+  <div class="note">Claude Code와 Codex 어느 쪽으로 이어 써도 폴더는 같습니다.</div>
+</section>
+
+<!-- 42a -->
+<section class="slide" data-mod="마무리" data-time="13:30 – 13:50" data-mode="보기">
+  <div class="kicker">브리핑은 예시 하나</div>
+  <h2><em>재료, 규칙, 절차</em>만 바꾸면 다른 업무의 에이전트가 됩니다</h2>
+  <table>
+    <tr><th style="width:20%">업무</th><th style="width:27%">재료 파일</th><th style="width:29%">규칙</th><th>결과물</th></tr>
+    <tr><td><b>고객 문의</b> <span class="muted">오늘</span></td><td>문의 원문, 운영 안내</td><td>없는 할인은 약속하지 않는다</td><td>문의 브리핑</td></tr>
+    <tr><td><b>월말 정산</b></td><td>거래 내역, 정산 기준</td><td>기준에 없는 항목은 따로 표시한다</td><td>정산표 초안</td></tr>
+    <tr><td><b>수강생 공지</b></td><td>일정 변경 메모, 지난 공지</td><td>날짜와 장소를 맨 위에 쓴다</td><td>공지문 초안</td></tr>
+    <tr><td><b>지원사업 서류</b></td><td>공고문, 내 사업 5줄</td><td>공고문에 없는 요건은 지어내지 않는다</td><td>신청서 초안</td></tr>
+  </table>
+  <div class="note">폴더를 하나 새로 만들고, 재료를 넣고, <code>CLAUDE.md</code>를 만들고, 한 번 한 일을 절차로 저장합니다. 오늘 한 순서 그대로입니다.</div>
+</section>
+
+<!-- 43 -->
+<section class="slide dark mid" data-mod="END">
+  <div class="kicker">오늘 만든 것</div>
+  <h1>내 첫 <em>AI 에이전트</em></h1>
+  <p class="lead" style="margin-top:40px">결과물 1장, 지침 파일 1개, 절차 1개가 내 노트북에 있습니다. 월요일 아침에 한 번 돌려 보고, 다음 업무로 옮겨 보십시오.</p>
+</section>
+
+</div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var N=slides.length, cur=0, MODES=['보기','같이','혼자','검증'];
+  slides.forEach(function(s,i){
+    var mod=s.dataset.mod||'', time=s.dataset.time||'', mode=s.dataset.mode||'';
+    var top=document.createElement('div'); top.className='top';
+    var modes='';
+    if(mode){modes='<div class="modes">'+MODES.map(function(m){return '<i'+(m===mode?' class="on"':'')+'>'+m+'</i>';}).join('')+'</div>';}
+    top.innerHTML='<div class="l"><span class="led"></span><span class="mod">'+mod+'</span><span>Sports AI Workshop · Day 2</span></div>'+
+      '<div class="r">'+'<span class="clock">'+time+'<span class="nowwrap">'+(time?' · ':'')+'NOW <b class="now">--:--</b></span></span>'+modes+'</div>';
+    s.appendChild(top);
+    var foot=document.createElement('div'); foot.className='foot';
+    var t=''; for(var k=0;k<N;k++){t+='<i class="'+(k<i?'done':k===i?'cur':'')+'"></i>';}
+    foot.innerHTML='<span class="wm">DEXA<span>.</span></span><div class="ticks">'+t+'</div><span class="pg"><b>'+String(i+1).padStart(2,'0')+'</b> / '+N+'</span>';
+    s.appendChild(foot);
+  });
+  function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')';}
+  function show(i){cur=Math.max(0,Math.min(N-1,i));slides.forEach(function(s,k){s.classList.toggle('on',k===cur);});
+    document.body.classList.remove('show');try{history.replaceState(null,'','#'+(cur+1));}catch(e){}}
+  function tick(){var d=new Date(),v=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    [].forEach.call(document.querySelectorAll('.now'),function(n){n.textContent=v;});}
+  addEventListener('resize',fit);
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1);}
+    else if(k==='Home')show(0); else if(k==='End')show(N-1);
+    else if(k==='a'||k==='A'||k==='ㅁ')document.body.classList.toggle('show');
+    else if(k==='f'||k==='F'||k==='ㄹ'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}
+  });
+  addEventListener('click',function(e){show(cur+(e.clientX<innerWidth*0.3?-1:1));});
+  fit();tick();setInterval(tick,15000);
+  show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
