@@ -1,2 +1,0 @@
-05에서 이 폴더 아래 morning-briefing/SKILL.md 로 절차를 저장합니다.
-막히면 samples/SKILL-완성본.md 를 skills/morning-briefing/SKILL.md 로 복사합니다.

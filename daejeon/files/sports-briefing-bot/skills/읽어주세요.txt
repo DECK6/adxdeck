@@ -1,0 +1,5 @@
+제공 스킬 4개가 들어 있습니다: review-check, faq-answer, faq-add, rule-from-mistake.
+"skills/review-check/SKILL.md 절차대로 해 줘"처럼 파일을 가리켜 씁니다.
+
+05에서는 이 폴더 아래 morning-briefing/SKILL.md 로 내 절차를 직접 저장합니다.
+막히면 samples/SKILL-완성본.md 를 skills/morning-briefing/SKILL.md 로 복사합니다.
