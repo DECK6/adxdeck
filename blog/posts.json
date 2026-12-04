@@ -1,5 +1,34 @@
 [
   {
+    "slug": "sculpting-light-direction-with-ai-and-threejs",
+    "file": "_built/sculpting-light-direction-with-ai-and-threejs.md",
+    "title": "형태는 그대로, AI와 Three.js로 옮기는 빛의 방향",
+    "description": "Three.js DirectionalLight의 방향을 바꿔 같은 고리 조형물의 명암을 비교한다. AI 제작 명세, 방위각 좌표 계산과 실행 코드, 실제 PNG 출력으로 형태·재질·카메라를 고정한 조명 실험을 만든다.",
+    "category": "Article",
+    "track": "media-art",
+    "trackLabel": "Media Art",
+    "tags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ],
+    "date": "2026-12-05",
+    "modified": "2026-12-05",
+    "thumbnail": "images/light-direction-cover.png",
+    "author": "육대근",
+    "mediaArtCategory": "기술·제작",
+    "mediaArtCategorySlug": "technology-making",
+    "mediaArtTags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ]
+  },
+  {
     "slug": "a-model-file-hash-does-not-prove-its-origin",
     "file": "_built/a-model-file-hash-does-not-prove-its-origin.md",
     "title": "AI 모델 파일의 해시가 같아도 출처는 따로 확인해야 한다",
