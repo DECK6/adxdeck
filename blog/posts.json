@@ -1,5 +1,24 @@
 [
   {
+    "slug": "an-ai-stream-chunk-is-not-a-completed-message",
+    "file": "_built/an-ai-stream-chunk-is-not-a-completed-message.md",
+    "title": "AI 응답의 한 조각은 완성된 메시지가 아니다",
+    "description": "AI 스트리밍에서 전송 조각·문자·SSE 이벤트·작업 완료는 서로 다른 경계다. 한글 바이트를 나눠 받는 예제로 복원 과정을 확인하고, 미리보기와 실제 업무 실행을 분리하는 기준을 제안한다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "streaming",
+      "automation",
+      "reliability"
+    ],
+    "date": "2026-12-05",
+    "modified": "2026-12-05",
+    "thumbnail": "images/an-ai-stream-chunk-is-not-a-completed-message-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "sculpting-light-direction-with-ai-and-threejs",
     "file": "_built/sculpting-light-direction-with-ai-and-threejs.md",
     "title": "형태는 그대로, AI와 Three.js로 옮기는 빛의 방향",
