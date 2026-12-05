@@ -81,8 +81,8 @@
 <h2 id="s4">4 · Aside (오후 06 구간)</h2>
 <p>Aside는 내가 로그인해 둔 브라우저를 에이전트가 대신 조작하게 해 주는 도구입니다. 06에서 내 메일함의 문의를 읽어 오는 데 씁니다. Windows와 Mac 모두 됩니다.</p>
 <ul class="dl"><li><a href="https://aside.com/download" target="_blank" rel="noopener">Aside 받기 <small>aside.com/download</small></a></li></ul>
-<ol><li>설치 파일을 받아 설치하고 Aside를 엽니다. Orca와는 별개의 프로그램입니다.</li><li>Aside 안에서 문의가 들어오는 메일(Gmail, 네이버 메일 등)에 로그인합니다. 비밀번호는 내가 직접 입력합니다.</li><li>터미널에서 연결을 등록하고 확인합니다. 방법은 <a href="../prompts/#m06">요청문 06</a>에 있습니다.</li></ol>
-<div class="note"><b>설치하지 않아도 실습은 끝까지 갑니다.</b> Aside가 없거나 연결이 안 되는 자리는 내 문의 3건을 직접 적는 경로 B로 같은 결과물을 만듭니다. 회사 노트북이라 설치가 막혀 있으면 경로 B로 갑니다.</div>
+<ol><li>설치 파일을 받아 설치하고 Aside를 엽니다. Orca와는 별개의 프로그램입니다.</li><li>Aside 안에서 문의가 들어오는 메일(Gmail, 네이버 메일 등)에 로그인합니다. 비밀번호는 내가 직접 입력합니다.</li><li>에이전트에게 Aside를 쓰라고 시킵니다. 따로 등록할 것은 없습니다. 요청문은 <a href="../prompts/#m06">요청문 06</a>에 있습니다.</li></ol>
+<div class="note"><b>설치하지 않아도 실습은 끝까지 갑니다.</b> Aside가 없거나 <code>aside</code> 명령이 안 되는 자리는 내 문의 3건을 직접 적는 경로 B로 같은 결과물을 만듭니다. 회사 노트북이라 설치가 막혀 있으면 경로 B로 갑니다.</div>
 
 <h2 id="s5">도구별 차이</h2>
 <p>화면 시연은 Claude Code로 합니다. Codex를 쓰는 분은 오른쪽 열로 바꿔 읽습니다. 요청문과 폴더는 같습니다.</p>
@@ -92,8 +92,7 @@
 <tr><td>터미널에서 직접 실행할 때</td><td><code>claude</code></td><td><code>codex</code></td></tr>
 <tr><td>새 대화</td><td><code>/clear</code></td><td><code>/new</code></td></tr>
 <tr><td>규칙을 쓰는 파일</td><td><code>CLAUDE.md</code></td><td><code>AGENTS.md</code></td></tr>
-<tr><td>Aside 연결 등록</td><td><code>claude mcp add aside -- aside mcp</code></td><td><code>codex mcp add aside -- aside mcp</code></td></tr>
-<tr><td>연결 확인</td><td><code>claude mcp list</code></td><td><code>codex mcp list</code></td></tr>
+<tr><td>Aside 사용</td><td>요청문에 "Aside로"라고 적는다</td><td>같음</td></tr>
 </table></div>
 
 <h2 id="s6">막혔을 때</h2>

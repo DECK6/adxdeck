@@ -113,31 +113,32 @@ CLAUDE.md의 절차 칸에는 이 파일을 따른다고 적어 줘.</pre></div>
 <ul class="check"><li>형식이 월요일 브리핑과 같다</li><li>규칙 3개가 지켜졌다</li></ul>
 
 <h2 id="m06">06 · Aside로 진짜 문의 가져오기 <span class="muted">13:00</span></h2>
-<h3>1 연결 등록 <span class="when">Orca의 새 터미널 탭에서</span></h3>
-<p>에이전트의 입력창이 아니라 터미널에 입력합니다. Orca에서 <b>새로운 터미널</b>(New Terminal)을 하나 엽니다.</p>
-<div class="copy"><button type="button">복사</button><span class="lab">Claude Code</span><pre>claude mcp add aside -- aside mcp</pre></div>
-<div class="copy"><button type="button">복사</button><span class="lab">Codex</span><pre>codex mcp add aside -- aside mcp</pre></div>
-<h3>2 연결 확인</h3>
-<div class="copy"><button type="button">복사</button><span class="lab">Claude Code</span><pre>claude mcp list</pre></div>
-<div class="copy"><button type="button">복사</button><span class="lab">Codex</span><pre>codex mcp list</pre></div>
-<p>목록에 <code>aside</code>가 보이면 <b>에이전트 탭을 새로 엽니다.</b> 이미 켜져 있던 에이전트는 방금 등록한 연결을 모릅니다. 안 보이거나 오류가 나면 경로 B로 갑니다.</p>
-<h3>3 안전선을 지침 파일에</h3>
-<div class="copy"><button type="button">복사</button><pre>CLAUDE.md 맨 아래에 &quot;하지 않는 것&quot; 칸을 만들고 이 두 줄을 넣어 줘.
+<h3>1 Aside 확인 <span class="when">에이전트에게 보내기</span></h3>
+<p>Aside는 따로 등록하지 않습니다. 에이전트가 터미널의 <code>aside</code> 명령으로 Aside에 일을 시킵니다. 먼저 명령이 되는지 확인합니다.</p>
+<div class="copy"><button type="button">복사</button><pre>aside 명령을 쓸 수 있는지 확인해 줘.
+aside --version을 실행하고 결과만 알려 줘.</pre></div>
+<p>버전이 나오면 경로 A로 갑니다. 명령을 찾을 수 없다고 하면 경로 B로 갑니다.</p>
+<h3>2 Aside 사용과 안전선을 지침 파일에</h3>
+<div class="copy"><button type="button">복사</button><pre>CLAUDE.md 맨 아래에 &quot;도구&quot; 칸과 &quot;하지 않는 것&quot; 칸을 만들고 아래를 넣어 줘.
+도구
+- 브라우저로 하는 일(메일함 읽기 등)은 Aside를 쓴다. 터미널의 aside 명령으로 시킨다.
+하지 않는 것
 - 메일함은 읽기만 한다. 답장, 삭제, 보관, 임시보관함 저장을 하지 않는다.
 - 고객에게 직접 보내지 않는다. 초안까지만 만든다.</pre></div>
-<h3>경로 A · Aside 연결됨</h3>
+<p>Codex를 쓰는 분은 <code>CLAUDE.md</code> 자리에 <code>AGENTS.md</code>입니다.</p>
+<h3>경로 A · Aside 됨</h3>
 <div class="copy"><button type="button">복사</button><span class="lab">그대로 보내기</span><pre>Aside로 내 메일함에서 최근 7일 고객 문의 메일을 찾아
 inbox/내-문의.md에 정리해 줘.
 읽기만 하고 답장·삭제·보관은 하지 마.
 이름과 연락처는 빼고 적어 줘.</pre></div>
-<h3>경로 B · 연결 안 됨</h3>
+<h3>경로 B · Aside 안 됨</h3>
 <div class="copy"><button type="button">복사</button><span class="lab">내 문의로 바꿔 보내기</span><pre>inbox/내-문의.md 파일을 새로 만들고 아래 문의 3건을 넣어 줘.
 1. (최근 받은 문의 1, 이름과 연락처는 빼고)
 2. (최근 받은 문의 2)
 3. (최근 받은 문의 3)</pre></div>
 <details><summary>아직 문의를 받아 보지 않았다면</summary><div class="copy"><button type="button">복사</button><pre>my-business.md를 읽고, 내 고객이 보낼 법한 문의 5건을 만들어
 inbox/내-문의.md에 저장해 줘. 맨 위에 &quot;가상 문의&quot;라고 적어 줘.</pre></div></details>
-<h3>4 브리핑</h3>
+<h3>3 브리핑</h3>
 <div class="copy"><button type="button">복사</button><pre>inbox/내-문의.md로 아침 브리핑을 만들어 줘.</pre></div>
 <ul class="check"><li>가져온 문의 한 건이 메일 원문과 맞다</li><li>규칙 3개가 지켜졌다</li><li>메일함에서 바뀐 것이 없다 (답장·삭제·보관 없음)</li></ul>
 

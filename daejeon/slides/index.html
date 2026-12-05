@@ -327,7 +327,7 @@ inbox/, outputs/ …</span></div>
     <tr><td><b>실습 폴더에서 실행</b></td><td><code>claude</code></td><td><code>codex</code></td></tr>
     <tr><td><b>새 대화</b></td><td><code>/clear</code></td><td><code>/new</code></td></tr>
     <tr><td><b>규칙을 쓰는 파일</b></td><td><code>CLAUDE.md</code></td><td><code>AGENTS.md</code></td></tr>
-    <tr><td><b>Aside 연결 등록</b></td><td><code>claude mcp add aside -- aside mcp</code></td><td><code>codex mcp add aside -- aside mcp</code></td></tr>
+    <tr><td><b>Aside 사용</b></td><td>요청문에 "Aside로"라고 적습니다</td><td>같습니다</td></tr>
   </table>
   <div class="note">화면 시연은 Claude Code로 합니다. Codex를 쓰는 분은 오른쪽 열로 바꿔 읽습니다. 화면에 <code>CLAUDE.md</code>가 나오면 <code>AGENTS.md</code>입니다.</div>
 </section>
@@ -855,29 +855,29 @@ SKILL.md를 따른다.</div>
     <i>→</i>
     <div class="out"><span class="label">FILE</span><h3>inbox/내-문의.md</h3><p>읽어 온 문의가 파일로 정리됩니다.</p></div>
   </div>
-  <div class="note">메일 서비스마다 연결을 따로 만들지 않아도 됩니다. 연결은 <b>등록 → 확인 → 조회</b> 세 단계로 하나씩 확인합니다.</div>
+  <div class="note">메일 서비스마다 연결을 따로 만들지 않아도 됩니다. <b>확인 → 지침 → 조회</b> 세 단계로 하나씩 확인합니다.</div>
 </section>
 
 <!-- 37 -->
 <section class="slide" data-mod="06" data-time="13:00 – 13:30" data-mode="같이">
-  <div class="kicker">워크북 6쪽 · 등록과 확인</div>
-  <h2>등록됐다고 조회가 되는 것은 <em>아닙니다</em>. 하나씩 확인합니다</h2>
+  <div class="kicker">워크북 6쪽 · 확인과 지침</div>
+  <h2>설치됐다고 조회가 되는 것은 <em>아닙니다</em>. 하나씩 확인합니다</h2>
   <div class="cols c2 stretch">
     <div class="display fill">
-      <div class="bar"><span>TERMINAL</span><span>1 등록 · 2 확인</span></div>
-      <div class="screen"><span class="dim"># 1. 연결 등록</span>
-<span class="dim">$</span> <span class="cy">claude mcp add aside -- aside mcp</span>
+      <div class="bar"><span>REQUEST</span><span>1 확인 · 2 지침</span></div>
+      <div class="screen"><span class="dim"># 1. 확인 (에이전트에게 보냅니다)</span>
+<span class="cy">aside 명령을 쓸 수 있는지 확인해 줘.</span>
 
-<span class="dim"># 2. 연결 확인</span>
-<span class="dim">$</span> <span class="cy">claude mcp list</span>
-aside: aside mcp - <span class="w">✓ Connected</span>
+<span class="dim"># 2. 지침 파일에 넣을 한 줄</span>
+- 브라우저로 하는 일은 Aside를 쓴다.
+  터미널의 <span class="w">aside</span> 명령으로 시킨다.
 
-<span class="dim"># Codex는 claude 자리에 codex</span></div>
+<span class="dim"># Codex는 CLAUDE.md 자리에 AGENTS.md</span></div>
     </div>
     <div class="vc">
       <ul class="rows">
-        <li><b>1</b><span><b>등록</b> — 에이전트에게 Aside라는 도구가 있다고 알려 줍니다</span></li>
-        <li><b>2</b><span><b>확인</b> — 목록에 aside가 보입니다</span></li>
+        <li><b>1</b><span><b>확인</b> — aside 명령이 답합니다</span></li>
+        <li><b>2</b><span><b>지침</b> — 지침 파일에 Aside를 쓴다고 적습니다</span></li>
         <li><b>3</b><span><b>조회</b> — 실제로 메일 한 건을 읽어 옵니다</span></li>
       </ul>
       <p class="sm muted" style="margin-top:22px">Aside 설치와 메일 로그인이 안 된 자리는 다음 장의 경로 B로 갑니다.</p>
@@ -891,7 +891,7 @@ aside: aside mcp - <span class="w">✓ Connected</span>
   <h2>두 경로 모두 <em>내 문의 브리핑</em>으로 끝납니다</h2>
   <div class="cols c2 stretch">
     <div class="display fill">
-      <div class="bar"><span>경로 A · Aside 연결됨</span><span>REQUEST</span></div>
+      <div class="bar"><span>경로 A · Aside 됨</span><span>REQUEST</span></div>
       <div class="screen">Aside로 내 메일함에서
 최근 7일 고객 문의 메일을 찾아
 inbox/내-문의.md에 정리해 줘.
@@ -901,7 +901,7 @@ inbox/내-문의.md에 정리해 줘.
 이름과 연락처는 빼고 적어 줘.</div>
     </div>
     <div class="panel" style="display:flex;flex-direction:column;justify-content:center">
-      <span class="label">경로 B · 연결 안 됨</span>
+      <span class="label">경로 B · Aside 안 됨</span>
       <div class="big">내 문의 3건을 직접 적습니다</div>
       <p style="margin-top:20px;font-size:1.02rem"><code>inbox/내-문의.md</code>에 최근 받은 문의를 적습니다. 이름과 연락처는 뺍니다.</p>
       <p style="margin-top:18px;font-size:1.02rem" class="muted">아직 문의를 받아 보지 않았다면: "내 고객이 보낼 법한 문의 5건을 만들어 줘"</p>
