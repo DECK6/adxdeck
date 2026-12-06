@@ -76,6 +76,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dexa.art/blog/posts/when-the-same-local-time-occurs-twice-in-ai-scheduling/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dexa.art/blog/posts/an-ai-stream-chunk-is-not-a-completed-message/</loc>
     <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
