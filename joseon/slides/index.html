@@ -189,7 +189,9 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
 .cover .info div{font-size:.9rem;line-height:1.45}
 .cover .info .label{color:var(--d-text);margin-bottom:8px}
 .cover{background:linear-gradient(90deg,#17181C 0%,rgba(23,24,28,.94) 34%,rgba(23,24,28,.35) 62%,rgba(23,24,28,0) 100%),url(../assets/ex-cover.jpg) center/cover no-repeat !important}
-.gal{display:grid;grid-template-columns:.8fr 1fr 1fr 1.778fr .5625fr;gap:18px;align-items:start;margin-top:30px}
+.cn4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:10px;padding:0 150px}
+.cn4 img{display:block;width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.gal{display:grid;grid-template-columns:1.778fr 1fr 1fr .5625fr;gap:18px;align-items:start;margin-top:30px}
 .gal figure{margin:0}.gal img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
 .gal figcaption{font-family:var(--mono);font-size:.5rem;letter-spacing:.08em;color:var(--muted);margin-top:10px;line-height:1.5}
 .gal figcaption b{display:block;font-family:var(--body,inherit);font-size:.8rem;letter-spacing:0;color:var(--ink);margin-bottom:2px}
@@ -351,19 +353,31 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
 
 <!-- 8 -->
 <section class="slide" data-mod="01 개념" data-time="13:00 – 13:40" data-mode="보기">
-  <div class="kicker">완성본 · 같은 한 문장으로 만든 것 · Codex 이미지 생성</div>
-  <h2>오늘은 여기까지 <em>만들어서</em> 나갑니다</h2>
-  <div class="gal">
-    <figure><img src="../assets/ex-cardcover.jpg" alt="카드뉴스 표지 예시"><figcaption><b>카드뉴스 표지</b>요청문 4-B</figcaption></figure>
-    <figure><img src="../assets/ex-post.jpg" alt="게시물 이미지 예시"><figcaption><b>게시물 이미지</b>요청문 5 · Lv1</figcaption></figure>
-    <figure><img src="../assets/ex-ad.jpg" alt="광고 이미지 예시"><figcaption><b>광고 이미지</b>요청문 5 · Lv3</figcaption></figure>
-    <figure><img src="../assets/ex-detail.jpg" alt="상세페이지 대표 이미지 예시"><figcaption><b>상세페이지 대표 이미지</b>요청문 5 · Lv2</figcaption></figure>
-    <figure><img src="../assets/ex-videoframe.jpg" alt="숏폼 첫 장면 예시"><figcaption><b>숏폼 첫 장면</b>요청문 6-A</figcaption></figure>
+  <div class="kicker">완성본 · 인스타그램 카드뉴스 4장 · Codex 이미지 생성</div>
+  <h2>오늘은 이런 <em>카드뉴스</em>까지 만들어서 나갑니다</h2>
+  <div class="cn4">
+    <img src="../assets/ex-card1.jpg" alt="카드뉴스 1장 표지">
+    <img src="../assets/ex-card2.jpg" alt="카드뉴스 2장 문제 장면">
+    <img src="../assets/ex-card3.jpg" alt="카드뉴스 3장 해결과 믿을 이유">
+    <img src="../assets/ex-card4.jpg" alt="카드뉴스 4장 행동 요청">
   </div>
-  <div class="note">가상 사업 "배바삭"의 예시입니다. 다섯 장 모두 <b>고객이 겪는 장면</b>을 그렸고, 봉지에는 글자와 상표를 넣지 않았습니다. 사람 얼굴도 없습니다.</div>
+  <div class="note" style="margin-top:20px">표지, 문제 장면, 해결과 믿을 이유, 행동 요청. 가상 사업 "배바삭"의 <b>로고와 포장도 AI로 만든 가상 디자인</b>입니다. 색 세 가지와 글자 모양을 네 장에 똑같이 썼습니다.</div>
 </section>
 
 <!-- 9 -->
+<section class="slide" data-mod="01 개념" data-time="13:00 – 13:40" data-mode="보기">
+  <div class="kicker">완성본 · 브랜드와 이미지 · Codex 이미지 생성</div>
+  <h2>로고 하나를 정하면 <em>모든 이미지</em>가 한 브랜드로 보입니다</h2>
+  <div class="gal">
+    <figure><img src="../assets/ex-brand.jpg" alt="배바삭 브랜드 보드"><figcaption><b>브랜드 보드</b>로고 · 색 · 글자 · 포장</figcaption></figure>
+    <figure><img src="../assets/ex-post.jpg" alt="게시물 이미지 예시"><figcaption><b>게시물 이미지</b>요청문 5 · Lv1</figcaption></figure>
+    <figure><img src="../assets/ex-ad.jpg" alt="광고 이미지 예시"><figcaption><b>광고 이미지</b>요청문 5 · Lv3</figcaption></figure>
+    <figure><img src="../assets/ex-videoframe.jpg" alt="숏폼 첫 장면 예시"><figcaption><b>숏폼 첫 장면</b>요청문 6-A</figcaption></figure>
+  </div>
+  <div class="note">먼저 만든 로고와 포장 이미지를 <b>참조 이미지</b>로 넣고 나머지를 만들었습니다. 내 제품 사진이 있으면 그것을 참조로 넣습니다. 모두 <b>고객이 겪는 장면</b>이고 사람 얼굴은 없습니다.</div>
+</section>
+
+<!-- 10 -->
 <section class="slide" data-mod="01 개념" data-time="13:05 – 13:10" data-mode="혼자">
   <div class="kicker">워크시트 1쪽 ①</div>
   <h2><em>입력 카드</em> 다섯 칸을 채웁니다</h2>
@@ -383,7 +397,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">예시를 그대로 옮겨 적지 않습니다. 첫 칸부터 <b>내 사업의 내용</b>이어야 뒤의 결과물이 내 것이 됩니다.</div>
 </section>
 
-<!-- 10 -->
+<!-- 11 -->
 <section class="slide" data-mod="01 개념" data-time="13:10 – 13:20" data-mode="보기">
   <div class="kicker">같은 가치제안, 두 가지 말</div>
   <h2><em>만든 사람의 말</em>과 <em>고객의 말</em>은 다릅니다</h2>
@@ -394,7 +408,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">가치제안을 바꾸는 것이 아닙니다. 같은 약속을 <b>고객이 이미 쓰는 단어</b>로 옮깁니다.</div>
 </section>
 
-<!-- 11 -->
+<!-- 12 -->
 <section class="slide" data-mod="01 개념" data-time="13:10 – 13:20" data-mode="보기">
   <div class="kicker">전후 비교</div>
   <h2>고객의 말로 옮기면 <em>첫 줄</em>이 달라집니다</h2>
@@ -407,7 +421,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">세 줄은 표현만 다른 것이 아닙니다. 마트에서 고를 때, 아이가 안 먹을 때, 가방을 쌀 때. <b>겨냥하는 상황</b>이 서로 다릅니다.</div>
 </section>
 
-<!-- 12 -->
+<!-- 13 -->
 <section class="slide" data-mod="01 개념" data-time="13:10 – 13:20" data-mode="보기">
   <div class="kicker">옮길 때 묻는 것</div>
   <h2><em>네 가지 질문</em>으로 정리합니다</h2>
@@ -420,7 +434,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">막히면 이 틀을 손으로 채웁니다. <b>[상황]에 있는 [고객]에게, [고객의 말]로 말을 걸어, [달라지는 것]을 약속한다.</b></div>
 </section>
 
-<!-- 13 -->
+<!-- 14 -->
 <section class="slide" data-mod="01 개념" data-time="13:20 – 13:28" data-mode="보기">
   <div class="kicker">한 문장, 네 가지 형식</div>
   <h2>형식마다 <em>첫 장면이 하는 일</em>이 다릅니다</h2>
@@ -434,7 +448,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">형식이 달라져도 <b>같은 고객, 같은 약속</b>입니다. 그래서 핵심 메시지 한 문장을 먼저 정합니다.</div>
 </section>
 
-<!-- 14 -->
+<!-- 15 -->
 <section class="slide" data-mod="01 개념" data-time="13:28 – 13:36" data-mode="보기">
   <div class="kicker">점검표 미리 보기 ①</div>
   <h2>남의 것과 <em>사람 얼굴</em>부터 봅니다</h2>
@@ -445,7 +459,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">AI로 만든 이미지와 영상을 올릴 때는 플랫폼의 <b>AI 생성 표시 기능</b>을 켭니다.</div>
 </section>
 
-<!-- 15 -->
+<!-- 16 -->
 <section class="slide" data-mod="01 개념" data-time="13:28 – 13:36" data-mode="보기">
   <div class="kicker">점검표 미리 보기 ②</div>
   <h2><em>근거를 댈 수 없는 말</em>은 쓰지 않습니다</h2>
@@ -457,7 +471,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">식품, 화장품, 건강 관련 아이템은 품목마다 쓸 수 있는 표현의 기준이 다릅니다. <b>내 품목의 기준은 담당 기관에서 따로 확인</b>합니다. AI는 법적 판단을 해 주지 않습니다.</div>
 </section>
 
-<!-- 16 -->
+<!-- 17 -->
 <section class="slide" data-mod="01 개념" data-time="13:28 – 13:36" data-mode="같이">
   <div class="kicker">같이 찾아봅니다 · 일부러 잘못 쓴 예시</div>
   <h2>이 게시물에서 <em>위험한 곳 세 군데</em></h2>
@@ -484,7 +498,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   </div>
 </section>
 
-<!-- 17 -->
+<!-- 18 -->
 <section class="slide" data-mod="02 핵심 메시지" data-time="13:50 – 13:55" data-mode="보기">
   <div class="kicker">오늘 쓰는 도구</div>
   <h2>글과 카드뉴스는 <em>Claude 또는 Codex</em>로 만듭니다</h2>
@@ -509,7 +523,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">새 대화를 열고 <b>코치 카드</b>를 첫 메시지로 붙여 넣습니다. 카드는 <b>dexa.art/joseon/card</b>, 도구별 안내는 <b>dexa.art/joseon/tools</b> 에 있습니다.</div>
 </section>
 
-<!-- 18 -->
+<!-- 19 -->
 <section class="slide" data-mod="02 핵심 메시지" data-time="13:55 – 14:00" data-mode="같이">
   <div class="kicker">워크시트 1쪽 ② · 요청문 1</div>
   <h2>핵심 메시지 <em>3안</em>을 받습니다</h2>
@@ -538,7 +552,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   </div>
 </section>
 
-<!-- 19 -->
+<!-- 20 -->
 <section class="slide" data-mod="02 핵심 메시지" data-time="14:00 – 14:10" data-mode="검증">
   <div class="kicker">워크시트 1쪽 ③ ④ · 요청문 2</div>
   <h2>AI에게 <em>고객 역할</em>을 맡겨 읽혀 봅니다</h2>
@@ -564,7 +578,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">AI의 반응은 실제 고객의 반응이 아닙니다. 가설을 좁히는 데 쓰고, 확인은 과제 ②에서 <b>실제 사람</b>에게 합니다.</div>
 </section>
 
-<!-- 20 -->
+<!-- 21 -->
 <section class="slide" data-mod="03 글 정리" data-time="14:10 – 14:30" data-mode="혼자">
   <div class="kicker">Lv1 · 워크시트 2쪽 · 요청문 3-1</div>
   <h2>게시물 세 개는 <em>들어오는 문</em>이 다릅니다</h2>
@@ -576,7 +590,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">게시물마다 첫 줄 1문장, 본문 3~4문장, <b>행동 요청 하나</b>. 이 가운데 하나를 골라 다음 구간에서 카드뉴스로 만듭니다.</div>
 </section>
 
-<!-- 21 -->
+<!-- 22 -->
 <section class="slide" data-mod="03 글 정리" data-time="14:10 – 14:30" data-mode="혼자">
   <div class="kicker">Lv2 · 워크시트 2쪽 · 요청문 3-2, 3-3</div>
   <h2>상세페이지 <em>여섯 칸</em>, 숏폼 <em>세 토막</em></h2>
@@ -605,7 +619,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">4회의 MVP를 새로 만들지 않습니다. 이 대본으로 15:10에 영상을 만듭니다. 상세페이지 첫 문장과 숏폼 첫 3초가 <b>같은 고객 상황</b>을 말하는지 확인합니다.</div>
 </section>
 
-<!-- 22 -->
+<!-- 23 -->
 <section class="slide" data-mod="03 글 정리" data-time="14:10 – 14:30" data-mode="혼자">
   <div class="kicker">Lv3 · 워크시트 2쪽 · 요청문 3-4</div>
   <h2>새로 쓰기 전에 <em>진단부터</em> 받습니다</h2>
@@ -623,7 +637,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">고칠 곳 세 군데를 <b>원문 구절과 함께</b> 표로 받습니다. 이어서 광고 문구 2안(요청문 3-5)을 받습니다. 고친 문구는 카드뉴스와 광고 이미지로 만듭니다.</div>
 </section>
 
-<!-- 23 -->
+<!-- 24 -->
 <section class="slide" data-mod="04 카드뉴스" data-time="14:30 – 14:40" data-mode="혼자">
   <div class="kicker">워크시트 제작 시트 · 요청문 4</div>
   <h2>게시물 하나를 <em>카드 4장</em>으로 나눕니다</h2>
@@ -636,7 +650,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">장마다 <b>큰 글자 한 줄(18자 이내)</b>과 작은 글자 한 줄. 먼저 글로 네 장을 확정해 워크시트에 적고, 그다음에 만듭니다.</div>
 </section>
 
-<!-- 24 -->
+<!-- 25 -->
 <section class="slide" data-mod="04 카드뉴스" data-time="14:40 – 14:55" data-mode="같이">
   <div class="kicker">카드뉴스 만들기 · 요청문 4-A, 4-B</div>
   <h2>카드를 만드는 길은 <em>둘</em>입니다</h2>
@@ -647,7 +661,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">글자가 틀리면 여러 번 다시 만들지 않습니다. <b>글자 없는 배경만</b> 받아서 글자는 휴대폰 편집 앱으로 얹습니다.</div>
 </section>
 
-<!-- 25 -->
+<!-- 26 -->
 <section class="slide" data-mod="05 이미지" data-time="14:55 – 15:10" data-mode="같이">
   <div class="kicker">이미지 · 요청문 5</div>
   <h2>이미지는 <em>고객이 겪는 장면</em>을 그립니다</h2>
@@ -659,7 +673,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">제품 사진이 있으면 그것을 씁니다. 실존 인물, 남의 로고와 캐릭터, <b>실제와 다른 제품 모습</b>은 만들지 않습니다. Claude만 쓰는 사람은 무료 ChatGPT나 Gemini를 엽니다.</div>
 </section>
 
-<!-- 26 -->
+<!-- 27 -->
 <section class="slide" data-mod="06 동영상" data-time="15:10 – 15:25" data-mode="같이">
   <div class="kicker">동영상 · 요청문 6, 6-A, 6-B</div>
   <h2>숏폼 한 편, <em>세 가지 길</em> 가운데 하나로</h2>
@@ -671,14 +685,14 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">숏폼 대본이 없는 Lv1, Lv3는 <b>요청문 6</b>으로 15초 구성을 먼저 받습니다. 첫 3초는 고객이 겪는 장면으로 시작합니다.</div>
 </section>
 
-<!-- 27 -->
+<!-- 28 -->
 <section class="slide mid" data-mod="06 동영상" data-time="15:25 – 15:30" data-mode="혼자">
   <div class="kicker">MVP 연결</div>
   <h1>모든 콘텐츠의 끝에<br><em>행동 요청 하나</em>와 MVP 링크</h1>
   <p class="lead" style="margin-top:40px;max-width:1300px">카드뉴스의 마지막 장, 영상의 마지막 장면, 게시물의 마지막 줄. "구경하고, 팔로우하고, 주문하세요"는 셋입니다. 하나로 줄이고 4회에서 만든 MVP 링크를 붙입니다. AI로 만든 이미지와 영상은 올릴 때 플랫폼의 AI 생성 표시 기능을 켭니다.</p>
 </section>
 
-<!-- 28 -->
+<!-- 29 -->
 <section class="slide" data-mod="07 AI 사전 점검" data-time="15:40 – 15:55" data-mode="검증">
   <div class="kicker">워크시트 공통 · 점검 요청문</div>
   <h2>만들 때와 점검할 때, AI에게 <em>다른 역할</em>을 줍니다</h2>
@@ -705,7 +719,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">AI가 "문제없음"이라고 해도 수치·후기·효능 문장은 <b>내가 근거를 댈 수 있을 때만</b> 남깁니다.</div>
 </section>
 
-<!-- 29 -->
+<!-- 30 -->
 <section class="slide" data-mod="08 라운드 피드백" data-time="15:55 – 16:25" data-mode="같이">
   <div class="kicker">테이블 안에서 · 1인 6분</div>
   <h2>설명 없이 <em>콘텐츠만</em> 보여 줍니다</h2>
@@ -719,14 +733,14 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">강사가 테이블을 돌며 보는 것은 세 가지입니다. <b>메시지 일관성, 고객의 언어, 표시·광고 위험.</b> 16:20에 두 테이블의 사례를 전체 화면에서 같이 봅니다.</div>
 </section>
 
-<!-- 30 -->
+<!-- 31 -->
 <section class="slide mid" data-mod="09 고치기" data-time="16:25 – 16:40" data-mode="혼자">
   <div class="kicker">받은 피드백 반영</div>
   <h1>피드백 가운데<br><em>하나만</em> 골라 고칩니다</h1>
   <p class="lead" style="margin-top:40px;max-width:1300px">전부 반영하지 않습니다. 가장 많이 겹친 것, 또는 핵심 메시지와 가장 가까운 것 하나를 고릅니다. 고친 문장과 고친 이유를 워크시트에 한 줄로 남깁니다.</p>
 </section>
 
-<!-- 31 -->
+<!-- 32 -->
 <section class="slide" data-mod="10 제출" data-time="16:40 – 17:00" data-mode="혼자">
   <div class="kicker">워크시트 공통 · 과제 ② MVP 반응 확인 (~12/21)</div>
   <h2><em>반응 수집 계획</em> 다섯 칸을 채웁니다</h2>
@@ -746,14 +760,14 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--ink);color:#F7FAFC;b
   <div class="note">채널을 그곳으로 정한 근거와 비용은 6회에서 다시 봅니다. 오늘은 <b>한 곳, 한 가지 숫자</b>만 정합니다.</div>
 </section>
 
-<!-- 32 -->
+<!-- 33 -->
 <section class="slide dark mid" data-mod="다음 회차">
   <div class="kicker">6회 예고</div>
   <h1>오늘 만든 콘텐츠의<br><em>반응 기록</em>을 들고 옵니다</h1>
   <p class="lead" style="margin-top:40px;max-width:1300px">올린 날짜, 센 숫자, 실제 사람에게 들은 말. 6회에서 이 기록으로 채널과 비용, 매출 목표를 정합니다.</p>
 </section>
 
-<!-- 33 -->
+<!-- 34 -->
 <section class="slide qr" data-mod="만족도 조사">
   <img src="../assets/survey-qr.png" alt="2026 단계별 창업역량 강화 프로그램 만족도 조사 QR 코드">
 </section>

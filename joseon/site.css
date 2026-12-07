@@ -96,3 +96,16 @@ pre.wp{font-family:var(--mono);font-size:.74rem;line-height:1.5;background:#F6F3
 .gx figcaption{font-size:.78rem;color:var(--muted);margin-top:.35rem}
 .heroimg{display:block;width:100%;height:11rem;object-fit:cover;object-position:right center;border-radius:.6rem;margin-top:1.5rem}
 @media(max-width:44rem){.gx .wide{grid-column:auto}}
+/* instagram mock */
+.ig{max-width:24rem;margin:1.2rem auto;background:#fff;border:1px solid #DBDBDB;border-radius:.9rem;overflow:hidden;color:#111;font-size:.84rem}
+.igh{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem}
+.igh img{width:2rem;height:2rem;border-radius:50%;border:1px solid #DBDBDB;object-fit:cover}
+.igh span{color:#737373;font-size:.74rem;margin-left:-.2rem}
+.igc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.igc::-webkit-scrollbar{display:none}
+.igc img{flex:0 0 100%;width:100%;scroll-snap-align:start;display:block}
+.igd{display:flex;justify-content:center;gap:.3rem;padding:.6rem 0 .2rem}
+.igd i{width:.38rem;height:.38rem;border-radius:50%;background:#C7C7C7}.igd i:first-child{background:#0095F6}
+.igt{padding:.4rem .8rem .9rem;line-height:1.5}.igt span{color:#00376B}
+.gx.c4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:44rem){.gx.c4{grid-template-columns:repeat(2,1fr)}}
