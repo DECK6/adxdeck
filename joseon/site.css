@@ -90,3 +90,9 @@ pre.wp{font-family:var(--mono);font-size:.74rem;line-height:1.5;background:#F6F3
 .cn .k1,.cn .k4{background:#1F3B2C;color:#F6F1E4;border-color:#1F3B2C}
 .cn .k1 span,.cn .k4 span,.cn .k1 i,.cn .k4 i{color:#C9D6C4}
 @media(max-width:44rem){.cn{grid-template-columns:repeat(2,1fr)}}
+.gx{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem;margin:1rem 0;align-items:start}
+.gx figure{margin:0}.gx .wide{grid-column:span 2}
+.gx img{display:block;width:100%;border-radius:.5rem;border:1px solid var(--line)}
+.gx figcaption{font-size:.78rem;color:var(--muted);margin-top:.35rem}
+.heroimg{display:block;width:100%;height:11rem;object-fit:cover;object-position:right center;border-radius:.6rem;margin-top:1.5rem}
+@media(max-width:44rem){.gx .wide{grid-column:auto}}
