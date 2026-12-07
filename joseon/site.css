@@ -81,3 +81,12 @@ pre.wp{font-family:var(--mono);font-size:.74rem;line-height:1.5;background:#F6F3
   table.ws td.b1{height:2.8rem}table.ws td.b2{height:4.9rem}table.ws td.b3{height:9.5rem}
   .line{height:2.4rem}
 }
+/* card news example */
+.cn{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1rem 0}
+.cn>div{aspect-ratio:4/5;background:#F6F1E4;border:1px solid var(--line);border-radius:.5rem;padding:1rem .9rem;display:flex;flex-direction:column;justify-content:center;position:relative;color:#1F3B2C}
+.cn b{font-size:1.05rem;line-height:1.35;letter-spacing:-.02em}
+.cn span{font-size:.72rem;margin-top:.6rem;color:#4A5A50}
+.cn i{position:absolute;right:.7rem;bottom:.55rem;font-style:normal;font-size:.62rem;color:#4A5A50}
+.cn .k1,.cn .k4{background:#1F3B2C;color:#F6F1E4;border-color:#1F3B2C}
+.cn .k1 span,.cn .k4 span,.cn .k1 i,.cn .k4 i{color:#C9D6C4}
+@media(max-width:44rem){.cn{grid-template-columns:repeat(2,1fr)}}

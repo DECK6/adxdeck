@@ -13,27 +13,35 @@
 
 <div class="kicker">도구</div>
 <h1>오늘 쓰는 도구</h1>
-<p class="lead">글과 점검은 Claude 또는 Codex로, 이미지는 Codex 또는 Gemini 앱으로 합니다. 유료 구독을 기준으로 진행하고, 무료 계정도 같은 순서로 따라올 수 있습니다.</p>
-<div class="toc"><a href="#text">글과 점검</a><a href="#image">이미지</a><a href="#claude">Claude만 구독할 때</a><a href="#limit">한도에 걸리면</a></div>
+<p class="lead">글과 카드뉴스는 Claude 또는 Codex로, 이미지는 ChatGPT·Codex 또는 Gemini 앱으로, 동영상은 Gemini 구독 또는 움직이는 카드로 만듭니다. 유료 구독을 기준으로 진행하고, 무료 계정도 같은 순서로 따라올 수 있습니다.</p>
+<div class="toc"><a href="#text">글과 점검</a><a href="#cardnews">카드뉴스</a><a href="#image">이미지</a><a href="#claude">Claude만 구독할 때</a><a href="#video">동영상</a><a href="#limit">한도에 걸리면</a></div>
 
 <h2 id="text">글과 점검</h2>
 <p>둘 중 쓰던 것 하나만 엽니다. 요청문은 두 도구에서 똑같이 씁니다.</p>
 <div class="tw"><table><tr><th>도구</th><th>들어가는 곳</th><th>유료</th><th>무료</th></tr><tr><td><b>Claude</b></td><td><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> 또는 Claude 앱</td><td>Pro 이상. 오늘 분량을 넉넉히 씁니다</td><td>쓸 수 있습니다. 사용량이 5시간 단위와 주 단위로 제한됩니다</td></tr><tr><td><b>Codex</b></td><td>Codex 앱. ChatGPT 계정으로 로그인</td><td>Plus 이상. 오늘 분량을 넉넉히 씁니다</td><td>쓸 수 있습니다. 보낼 수 있는 메시지 수가 적습니다</td></tr></table></div>
 <p class="muted">코치 카드를 대화 첫 메시지로 붙여 넣는 방식이라 어느 도구에서나 같습니다.</p>
 
-<h2 id="image">이미지 1장</h2>
-<p>제품 사진이 있으면 그것을 씁니다. 없을 때만 한 장 만듭니다.</p>
-<div class="tw"><table><tr><th>내가 가진 것</th><th>이미지를 만드는 곳</th><th>방법</th></tr><tr><td><b>ChatGPT 구독</b> (Codex)</td><td>Codex 대화</td><td><a href="../prompts/#m04">요청문 4</a>를 그대로 보냅니다. 이미지가 안 나오면 맨 앞에 <code>$imagegen</code>을 붙입니다. 이미지는 글보다 사용량을 3~5배 빨리 씁니다</td></tr><tr><td><b>구글 AI 구독</b> (Gemini)</td><td><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a></td><td>요청문 4를 보냅니다. 구독 중이면 한도가 넉넉합니다</td></tr><tr><td><b>Claude만 구독</b></td><td>아래 세 가지 가운데 하나</td><td>무료 ChatGPT, 무료 Gemini 앱, 또는 Claude의 글자 카드</td></tr></table></div>
+<h2 id="cardnews">카드뉴스</h2>
+<div class="tw"><table><tr><th>길</th><th>도구</th><th>특징</th></tr><tr><td><b>화면에 그리는 카드</b></td><td>Claude 또는 Codex. <a href="../prompts/#m04">요청문 4-A</a></td><td>글자가 내가 준 그대로 나옵니다. 사진은 들어가지 않습니다. 화면을 캡처해 저장합니다. 무료 Claude에서도 됩니다</td></tr><tr><td><b>이미지로 만드는 카드</b></td><td>ChatGPT, Codex, Gemini. <a href="../prompts/#m04">요청문 4-B</a></td><td>그림과 사진 느낌이 들어갑니다. 한글이 틀리게 나올 수 있어 한 글자씩 확인합니다. 한도를 아끼려고 표지 한 장만 만듭니다</td></tr></table></div>
+
+<h2 id="image">이미지</h2>
+<p>제품 사진이 있으면 그것을 씁니다. 없을 때 만듭니다. 한도 때문에 한두 장만 만듭니다.</p>
+<div class="tw"><table><tr><th>내가 가진 것</th><th>이미지를 만드는 곳</th><th>방법</th></tr><tr><td><b>ChatGPT 구독</b> (Codex)</td><td>Codex 대화</td><td><a href="../prompts/#m05i">요청문 5</a>를 그대로 보냅니다. 이미지가 안 나오면 맨 앞에 <code>$imagegen</code>을 붙입니다. 이미지는 글보다 사용량을 3~5배 빨리 씁니다</td></tr><tr><td><b>구글 AI 구독</b> (Gemini)</td><td><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a></td><td>요청문 5를 보냅니다. 구독 중이면 한도가 넉넉합니다</td></tr><tr><td><b>Claude만 구독</b></td><td>아래 세 가지 가운데 하나</td><td>무료 ChatGPT 또는 무료 Gemini 앱. 글자 카드는 Claude로</td></tr></table></div>
 
 <h2 id="claude">Claude만 구독할 때</h2>
 <p>Claude는 사진 같은 이미지를 만들지 않습니다. 돈을 더 내지 않고 쓸 수 있는 길은 세 가지입니다.</p>
 <ol>
-<li><b>무료 ChatGPT 계정을 씁니다.</b> <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>이나 ChatGPT 앱에서 요청문 4를 보냅니다. 무료 계정도 이미지를 만들 수 있고 한도가 따로 있습니다. 한도에 닿으면 언제 다시 되는지 화면에 나옵니다. 장수는 공개돼 있지 않습니다.</li>
-<li><b>무료 구글 계정으로 Gemini 앱을 씁니다.</b> <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>에 로그인해 요청문 4를 보냅니다. 무료 계정도 한도 안에서 이미지가 만들어집니다. 한도는 5시간마다 다시 채워지고 주 단위 한도가 따로 있습니다. 정확한 장수는 공개돼 있지 않아서 오늘은 한 장만 만듭니다.</li>
-<li><b>Claude에게 글자 카드를 만들게 합니다.</b> <a href="../prompts/#m04">요청문 4-2</a>를 보내면 핵심 메시지를 크게 넣은 정사각형 카드가 화면에 나옵니다. 화면을 캡처해 올립니다. 이미지 생성 한도와 상관이 없습니다.</li>
+<li><b>무료 ChatGPT 계정을 씁니다.</b> <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>이나 ChatGPT 앱에서 요청문 5를 보냅니다. 무료 계정도 이미지를 만들 수 있고 한도가 따로 있습니다. 한도에 닿으면 언제 다시 되는지 화면에 나옵니다. 장수는 공개돼 있지 않습니다.</li>
+<li><b>무료 구글 계정으로 Gemini 앱을 씁니다.</b> <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>에 로그인해 요청문 5를 보냅니다. 무료 계정도 한도 안에서 이미지가 만들어집니다. 한도는 5시간마다 다시 채워지고 주 단위 한도가 따로 있습니다. 정확한 장수는 공개돼 있지 않아서 오늘은 한 장만 만듭니다.</li>
+<li><b>사진 없이 Claude의 카드만 씁니다.</b> <a href="../prompts/#m04">요청문 4-A</a>의 카드뉴스 표지를 게시물 이미지로 씁니다. 이미지 생성 한도와 상관이 없습니다.</li>
 </ol>
 <div class="note"><b>Gemini API는 쓰지 않습니다.</b> 이미지를 만드는 Gemini API 모델은 현재 모두 유료이고 무료 등급이 없습니다. 예전 모델(Gemini 2.5 Flash Image)도 유료이며 2027년 3월 15일에 종료됩니다. 무료로 쓰려면 API가 아니라 ChatGPT나 Gemini 앱을 씁니다. (Google 「Gemini Developer API pricing」, 2026-12-07 확인)</div>
 <p class="muted">무료 계정의 한도는 ChatGPT와 Gemini 모두 장수가 공개돼 있지 않습니다. 오늘은 한 장만 만듭니다. (OpenAI 「ChatGPT Free Tier FAQ」, 요금 안내, 2026-12-07 확인)</p>
+
+<h2 id="video">동영상</h2>
+<div class="tw"><table><tr><th>길</th><th>누가</th><th>방법</th></tr><tr><td><b>영상 생성</b></td><td>Gemini 유료 구독(구글 AI 요금제), 만 18세 이상</td><td>Gemini 사이드바의 <b>동영상 만들기</b>에서 <a href="../prompts/#m06">요청문 6-A</a>. 3~10초 클립이 나옵니다. 만든 이미지를 넣어 움직이게 할 수도 있습니다</td></tr><tr><td><b>움직이는 카드</b></td><td>Claude 또는 Codex를 쓰는 누구나. 무료 계정 포함</td><td><a href="../prompts/#m06">요청문 6-B</a>로 카드뉴스 4장이 넘어가는 세로 화면을 받아 화면 녹화로 저장합니다</td></tr><tr><td><b>직접 촬영</b></td><td>누구나</td><td>대본의 세 토막을 휴대폰으로 찍습니다. 수업 뒤에 찍어도 됩니다</td></tr></table></div>
+<p class="muted">Gemini 무료 계정은 영상 생성을 쓸 수 없습니다. ChatGPT와 Codex의 영상 생성은 요금 안내에 적혀 있지 않아 오늘은 쓰지 않습니다. (Gemini 앱 도움말 「Generate videos with Gemini Apps」, 2026-12-07 확인)</p>
+<p><b>화면 녹화</b> 아이폰은 제어 센터의 화면 기록, 갤럭시는 빠른 설정의 화면 녹화, 맥은 <code>Shift+Command+5</code>, 윈도우는 <code>Win+Alt+R</code>입니다.</p>
 
 <h2 id="limit">한도에 걸리면</h2>
 <ul>
