@@ -1,5 +1,24 @@
 [
   {
+    "slug": "keep-question-pairs-together-when-comparing-ai-scores",
+    "file": "_built/keep-question-pairs-together-when-comparing-ai-scores.md",
+    "title": "AI 평가 점수를 비교할 때 같은 질문의 짝을 지켜야 한다",
+    "description": "두 AI 시스템의 평균 점수 차이를 해석하려면 질문별 대응 관계를 보존해야 합니다. 합성 점수와 paired bootstrap 예제로 재표집 단위, 신뢰구간, 평가 데이터 정렬의 의미를 살펴봅니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "evaluation",
+      "statistics",
+      "work-design"
+    ],
+    "date": "2026-12-07",
+    "modified": "2026-12-07",
+    "thumbnail": "images/keep-question-pairs-together-when-comparing-ai-scores-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "revealing-nested-shells-with-ai-and-threejs-clipping",
     "file": "_built/revealing-nested-shells-with-ai-and-threejs-clipping.md",
     "title": "잘라 보이는 만큼 드러나는 색, AI와 Three.js 클리핑 조형",
