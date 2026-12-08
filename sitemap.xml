@@ -71,6 +71,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dexa.art/blog/posts/shaping-a-wave-ribbon-with-ai-and-threejs-morph-targets/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dexa.art/blog/posts/keep-ai-score-calculations-stable-in-log-space/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
