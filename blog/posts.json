@@ -1,5 +1,24 @@
 [
   {
+    "slug": "keep-ai-score-calculations-stable-in-log-space",
+    "file": "_built/keep-ai-score-calculations-stable-in-log-space.md",
+    "title": "AI 점수를 확률로 바꿀 때 계산이 무너지지 않게 하려면",
+    "description": "AI 점수의 softmax 계산에서 생기는 overflow와 작은 확률의 소실을 합성 예제로 살펴봅니다. log-softmax, 계산 축, 자료형을 확인하며 수치 안정성과 모델의 신뢰도를 구분합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "inference",
+      "numerical-stability",
+      "evaluation"
+    ],
+    "date": "2026-12-08",
+    "modified": "2026-12-08",
+    "thumbnail": "images/keep-ai-score-calculations-stable-in-log-space-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "wrapping-procedural-patterns-with-ai-and-threejs-canvastexture",
     "file": "_built/wrapping-procedural-patterns-with-ai-and-threejs-canvastexture.md",
     "title": "점무늬를 입체에 감는 법, AI와 Three.js CanvasTexture",
