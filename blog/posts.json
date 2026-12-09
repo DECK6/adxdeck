@@ -1,5 +1,24 @@
 [
   {
+    "slug": "connected-groups-do-not-guarantee-two-way-paths",
+    "file": "_built/connected-groups-do-not-guarantee-two-way-paths.md",
+    "title": "지식 그래프에서 같은 묶음과 왕복 가능한 길은 다르다",
+    "description": "지식 그래프의 약한 연결과 강한 연결은 서로 다른 질문에 답합니다. 합성 문서 참조 그래프와 SciPy 예제로 방향을 무시한 묶음, 서로 도달할 수 있는 묶음, 실제 검색 경로와 근거 판단을 구분합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "knowledge-graph",
+      "RAG",
+      "graph-engineering"
+    ],
+    "date": "2026-12-09",
+    "modified": "2026-12-09",
+    "thumbnail": "images/connected-groups-do-not-guarantee-two-way-paths-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "shaping-a-wave-ribbon-with-ai-and-threejs-morph-targets",
     "file": "_built/shaping-a-wave-ribbon-with-ai-and-threejs-morph-targets.md",
     "title": "평면과 물결 사이를 고르는 일, AI와 Three.js 모프 타깃",
