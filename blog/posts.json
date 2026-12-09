@@ -1,5 +1,34 @@
 [
   {
+    "slug": "giving-an-open-silhouette-depth-with-ai-and-threejs",
+    "file": "_built/giving-an-open-silhouette-depth-with-ai-and-threejs.md",
+    "title": "빈 곳에도 깊이가 생긴다, AI와 Three.js로 만드는 압출 조형",
+    "description": "꽃 모양 윤곽과 원형 구멍을 Three.js ExtrudeGeometry로 입체화한다. AI 요청문과 전체 코드, 실제 비교 이미지로 윤곽 방향과 깊이·베벨의 차이를 설명하고 빈 공간의 인상을 조절한다.",
+    "category": "Article",
+    "track": "media-art",
+    "trackLabel": "Media Art",
+    "tags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ],
+    "date": "2026-12-10",
+    "modified": "2026-12-10",
+    "thumbnail": "images/extruded-aperture-cover.png",
+    "author": "육대근",
+    "mediaArtCategory": "기술·제작",
+    "mediaArtCategorySlug": "technology-making",
+    "mediaArtTags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ]
+  },
+  {
     "slug": "connected-groups-do-not-guarantee-two-way-paths",
     "file": "_built/connected-groups-do-not-guarantee-two-way-paths.md",
     "title": "지식 그래프에서 같은 묶음과 왕복 가능한 길은 다르다",
