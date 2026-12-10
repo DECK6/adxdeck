@@ -64,38 +64,56 @@ async function unlock(password) {
   }
 }
 
-function dday(bidCloseAt) {
-  if (!bidCloseAt) return null;
-  const close = new Date(bidCloseAt.replace(" ", "T"));
-  if (Number.isNaN(close.getTime())) return null;
-  const days = Math.ceil((close - Date.now()) / 86400000);
-  if (days < 0) return { label: "마감", cls: "" };
-  if (days === 0) return { label: "D-DAY", cls: "red" };
+function deadlineMs(value) {
+  const text = String(value || "").trim().replace(" ", "T");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return Date.parse(text + "T00:00:00+09:00") + 86400000;
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(text)) return NaN;
+  return Date.parse(/(?:Z|[+-]\d{2}:?\d{2})$/i.test(text) ? text : text + "+09:00");
+}
+
+function dday(bidCloseAt, now = Date.now()) {
+  const close = deadlineMs(bidCloseAt);
+  if (!Number.isFinite(close)) return null;
+  if (close <= now) return { label: "마감", cls: "" };
+  const days = Math.ceil((close - now) / 86400000);
   return { label: `D-${days}`, cls: days <= 3 ? "red" : "orange" };
 }
 
-function workflowViews(payload, statuses, bookmarks, owner) {
+function workflowViews(payload, statuses, bookmarks, owner, now = Date.now()) {
   const saved = new Map((payload.items || []).map(item => [bidKey(item), item]));
   const vault = new Map(owner ? bookmarks : []);
   for (const [key, item] of saved) vault.set(key, item);
   const batches = payload.recommendations || [];
   const recommended = new Map(batches.slice().reverse().flatMap(batch => batch.items.map(item => [bidKey(item), item])));
-  const inbox = [];
+  const inbox = [], submitted = [];
   const assigned = new Set(vault.keys());
-  if (owner) {
-    const entries = [...statuses.values()].sort((a,b) =>
-      Number(b.status === "requested" && !b.auto) - Number(a.status === "requested" && !a.auto)
-      || String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
-    for (const entry of entries) {
-      const key = entry.bidNo;
+  for (const key of new Set([...vault.keys(), ...recommended.keys(), ...(owner ? statuses.keys() : [])])) {
+    const entry = statuses.get(key);
+    const stored = vault.get(key);
+    const current = recommended.get(key);
+    const item = { ...entry?.bid, ...stored, ...current, bidNtceNo:key,
+      bidCloseAt:current?.bidCloseAt || stored?.bidCloseAt || entry?.bid?.bidCloseAt,
+      title:current?.title || stored?.title || entry?.bid?.title || key };
+    if (owner && bookmarks.get(key)?.submitted === true) {
+      submitted.push(item);
+      assigned.add(key);
+      vault.delete(key);
+    } else if (deadlineMs(item.bidCloseAt) <= now) {
+      vault.set(key, item);
+      assigned.add(key);
+    } else if (owner && entry) {
       const draft = saved.get(key)?.drafts?.[0];
       if (entry.status === "done" && draft && (!entry.createdAt || !draft.generatedAt || Date.parse(draft.generatedAt) >= Date.parse(entry.createdAt))) continue;
-      const item = vault.get(key) || recommended.get(key) || { ...entry.bid, bidNtceNo:key, title:entry.bid?.title || key };
       inbox.push(item);
       assigned.add(key);
       vault.delete(key);
     }
   }
+  inbox.sort((a,b) => {
+    const left = statuses.get(bidKey(a)), right = statuses.get(bidKey(b));
+    return Number(right.status === "requested" && !right.auto) - Number(left.status === "requested" && !left.auto)
+      || String(right.updatedAt || "").localeCompare(String(left.updatedAt || ""));
+  });
   const remaining = batches.map(batch => ({ ...batch, items: batch.items.filter(item => {
     const key = bidKey(item);
     if (assigned.has(key)) return false;
@@ -103,13 +121,14 @@ function workflowViews(payload, statuses, bookmarks, owner) {
     return true;
   }) })).filter(batch => batch.items.length);
   return { batches:remaining, vault:[...vault.values()].sort((a,b) =>
-    String(b.savedAt || b.drafts?.[0]?.generatedAt || "").localeCompare(String(a.savedAt || a.drafts?.[0]?.generatedAt || ""))), inbox };
+    String(b.savedAt || b.drafts?.[0]?.generatedAt || "").localeCompare(String(a.savedAt || a.drafts?.[0]?.generatedAt || ""))), inbox, submitted };
 }
 
 function render() {
-  const { batches, vault, inbox } = workflowViews(state.payload, state.statuses, state.bookmarks, EMBEDDED);
-  const counts = { recommend:batches.reduce((n,batch) => n + batch.items.length, 0), vault:vault.length, requests:inbox.length };
-  const labels = { recommend:"AITY 추천", vault:"보관함", requests:"요청함" };
+  const { batches, vault, inbox, submitted } = workflowViews(state.payload, state.statuses, state.bookmarks, EMBEDDED);
+  const counts = { recommend:batches.reduce((n,batch) => n + batch.items.length, 0), vault:vault.length, requests:inbox.length, submitted:submitted.length };
+  const labels = { recommend:"AITY 추천", vault:"보관함", requests:"요청함", submitted:"지원함" };
+  state.visibleItems = new Map([...batches.flatMap(batch => batch.items), ...vault, ...inbox, ...submitted].map(item => [bidKey(item), item]));
   $("metaCount").textContent = "";
   $("metaUpdated").textContent = state.payload?.generatedAt ? `업데이트 ${state.payload.generatedAt.slice(0, 10)}` : "";
   $("viewTabs").querySelectorAll("button").forEach(button => {
@@ -121,9 +140,12 @@ function render() {
   $("recommendView").hidden = state.view !== "recommend";
   $("cards").hidden = state.view !== "vault";
   $("requestsTab").hidden = !EMBEDDED;
+  $("submittedTab").hidden = !EMBEDDED;
+  $("submittedView").hidden = state.view !== "submitted";
+  $("submittedView").innerHTML = submitted.length ? submitted.map(renderCard).join("") : '<div class="empty">지원 체크한 공고가 여기에 표시됩니다.</div>';
   $("requestView").hidden = state.view !== "requests";
   $("requestView").innerHTML = inbox.length ? inbox.map(renderCard).join("") : '<div class="empty">진행 중인 초안 요청이 없습니다.</div>';
-  $("cards").innerHTML = vault.length ? vault.map(renderCard).join("") : '<div class="empty">보관한 공고와 완성된 초안이 여기에 표시됩니다.</div>';
+  $("cards").innerHTML = vault.length ? vault.map(renderCard).join("") : '<div class="empty">마감된 공고와 보관한 공고, 완성된 초안이 여기에 표시됩니다.</div>';
   $("recommendView").innerHTML = batches.length ? batches.map(batch => `
     <section class="batch"><h2 class="batch-title mono">${escapeHtml(batch.date)} 추천<span>${batch.items.length}건</span></h2>
     <div class="cards">${batch.items.map(renderCard).join("")}</div></section>`).join("")
@@ -154,9 +176,10 @@ function renderCard(item) {
     statusLabel ? `<span class="tag ${statusCls}" title="${escapeHtml(status.message || "")}">${statusLabel}${status?.draftModel ? " · " + ({opus:"오푸스 5.5",sol:"Sol 6.2","astra-xhigh":"아스트라 6.2",fable:"페이블 5.2"}[status.draftModel] || "") : ""}</span>` : "",
   ].filter(Boolean).join("");
   const terms = (item.match?.matchedTerms || []).slice(0, 6).map((term) => `<span>${escapeHtml(term)}</span>`).join("");
-  const canRequest = state.payload?.requestApi && (!status || ["done", "rejected", "error"].includes(status.status));
+  const isSubmitted = state.bookmarks.get(key)?.submitted === true;
+  const canRequest = !isSubmitted && deadline?.label !== "마감" && state.payload?.requestApi && (!status || ["done", "rejected", "error"].includes(status.status));
   // Generation controls exist only inside the master's dashboard; the shared page just files a request.
-  const canGenerate = EMBEDDED && state.payload?.requestApi && (canRequest || (status.status === "requested" && !status.auto));
+  const canGenerate = EMBEDDED && !isSubmitted && deadline?.label !== "마감" && state.payload?.requestApi && (canRequest || (status?.status === "requested" && !status.auto));
   return `
     <article class="card" data-key="${escapeHtml(key)}">
       <h3 class="card-title">${escapeHtml(item.title)}</h3>
@@ -169,6 +192,7 @@ function renderCard(item) {
         <span class="budget">${escapeHtml(item.budgetLabel || "")}</span>
         <div class="card-links">
           ${EMBEDDED && state.view === "recommend" && state.payload?.requestApi ? '<button type="button" data-action="save">보관함에 담기</button>' : ""}
+          ${EMBEDDED && state.payload?.requestApi ? `<button type="button" data-action="submission" aria-pressed="${isSubmitted}">${isSubmitted ? "지원 체크 해제" : "지원 체크"}</button>` : ""}
           ${detailUrl ? `<a href="${escapeHtml(detailUrl)}" target="_blank" rel="noopener">나라장터 ↗</a>` : ""}
           ${drafts.length ? `<button type="button" data-action="draft">초안 보기</button>` : ""}
           ${drafts[0]?.slides ? `<button type="button" data-action="slides">슬라이드</button>` : ""}
@@ -179,12 +203,7 @@ function renderCard(item) {
 }
 
 function findItem(key) {
-  const all = [...(state.payload?.recommendations || []).flatMap((batch) => batch.items), ...(state.payload?.items || [])];
-  const found = all.find((item) => bidKey(item) === key);
-  if (found) return found;
-  if (state.bookmarks.has(key)) return state.bookmarks.get(key);
-  const bid = state.statuses.get(key)?.bid;
-  return bid ? { ...bid, bidNtceNo: key } : undefined;
+  return state.visibleItems?.get(key);
 }
 
 async function loadBookmarks() {
@@ -207,22 +226,24 @@ async function loadBookmarks() {
   }
 }
 
-async function saveBookmark(item, button) {
+async function saveBookmark(item, button, submitted) {
   const api = state.payload.requestApi;
   button.disabled = true;
   try {
     const response = await fetch(api.url.replace(/\/$/, "") + "/bookmarks", {
       method:"POST", headers:{ "Content-Type":"application/json", "X-Nara-Token":api.token },
-      body:JSON.stringify({ bidNo:bidKey(item), bid:item })
+      body:JSON.stringify({ bidNo:bidKey(item), bid:item, submitted })
     });
     const data = await response.json();
-    if (!data.ok) throw new Error();
+    if (!data.ok || (submitted !== undefined && data.item?.submitted !== submitted)) throw new Error();
     state.bookmarks.set(bidKey(item), data.item);
-    state.view = "vault";
+    const views = workflowViews(state.payload, state.statuses, state.bookmarks, EMBEDDED);
+    state.view = submitted === true ? "submitted"
+      : views.inbox.some(entry => bidKey(entry) === bidKey(item)) ? "requests" : "vault";
     $("workflowMessage").textContent = "";
     render();
   } catch {
-    $("workflowMessage").textContent = "공고를 보관하지 못했습니다. 다시 시도해 주세요.";
+    $("workflowMessage").textContent = submitted === undefined ? "공고를 보관하지 못했습니다. 다시 시도해 주세요." : "지원 체크를 저장하지 못했습니다. 다시 시도해 주세요.";
   } finally {
     button.disabled = false;
   }
@@ -263,6 +284,13 @@ async function submitRequest() {
   const api = state.payload?.requestApi;
   const item = state.requestBid;
   if (!api || !item) return;
+  const current = findItem(bidKey(item)) || item;
+  if (deadlineMs(current.bidCloseAt) <= Date.now() || state.bookmarks.get(bidKey(item))?.submitted === true) {
+    $("requestError").textContent = "마감되었거나 지원 체크한 공고는 초안을 요청할 수 없습니다.";
+    $("requestError").hidden = false;
+    render();
+    return;
+  }
   const { drafts, match, ...bid } = item;
   $("requestSubmit").disabled = true;
   try {
@@ -353,6 +381,10 @@ function onCardClick(event) {
     saveBookmark(item, button);
     return;
   }
+  if (button.dataset.action === "submission") {
+    saveBookmark(item, button, state.bookmarks.get(bidKey(item))?.submitted !== true);
+    return;
+  }
   if (button.dataset.action === "request") openRequest(item);
   if(["opus","sol","astra","fable"].includes(button.dataset.action)){
     state.requestBid=item;state.requestModel={opus:"opus",sol:"sol",astra:"astra-xhigh",fable:"fable"}[button.dataset.action];
@@ -366,13 +398,14 @@ function onCardClick(event) {
 $("cards").addEventListener("click", onCardClick);
 $("recommendView").addEventListener("click", onCardClick);
 $("requestView").addEventListener("click", onCardClick);
+$("submittedView").addEventListener("click", onCardClick);
 
 $("viewTabs").addEventListener("click", (event) => {
   const button = event.target.closest("[data-view]");
   if (!button) return;
   state.view = button.dataset.view;
   $("workflowMessage").textContent = "";
-  if (state.view === "vault") loadBookmarks();
+  if (state.view === "vault" || state.view === "submitted") loadBookmarks();
   render();
 });
 
