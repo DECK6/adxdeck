@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>나노 바나나 3 출시: 이미지 수정을 이어가는 도구로 | DEXA Blog</title>
+    <meta name="description" content="Google이 12월 8일 공개한 Nano Banana 3의 객체별 편집, 레이어 분리, 편집 가능한 SVG를 살펴봅니다. Gemini 앱과 API의 기능 범위를 구분하고, 실제 제작 업무에서 확인할 수정 품질과 재사용 기준을 제안합니다." />
+    <link rel="canonical" href="https://dexa.art/blog/posts/nano-banana-3-makes-image-edits-reusable/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="나노 바나나 3 출시: 이미지 수정을 이어가는 도구로" />
+    <meta property="og:description" content="Google이 12월 8일 공개한 Nano Banana 3의 객체별 편집, 레이어 분리, 편집 가능한 SVG를 살펴봅니다. Gemini 앱과 API의 기능 범위를 구분하고, 실제 제작 업무에서 확인할 수정 품질과 재사용 기준을 제안합니다." />
+    <meta property="og:url" content="https://dexa.art/blog/posts/nano-banana-3-makes-image-edits-reusable/" />
+    <meta property="og:image" content="https://dexa.art/blog/images/nano-banana-3-makes-image-edits-reusable-cover.png" />
+    <meta property="og:site_name" content="DEXA" />
+    <meta property="article:published_time" content="2026-12-10" />
+    <meta property="article:modified_time" content="2026-12-10" />
+    <meta property="article:author" content="육대근" />
+    <meta property="article:tag" content="AI" />
+    <meta property="article:tag" content="image-generation" />
+    <meta property="article:tag" content="creative-workflow" />
+    <meta property="article:tag" content="work-design" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="나노 바나나 3 출시: 이미지 수정을 이어가는 도구로" />
+    <meta name="twitter:description" content="Google이 12월 8일 공개한 Nano Banana 3의 객체별 편집, 레이어 분리, 편집 가능한 SVG를 살펴봅니다. Gemini 앱과 API의 기능 범위를 구분하고, 실제 제작 업무에서 확인할 수정 품질과 재사용 기준을 제안합니다." />
+    <meta name="twitter:image" content="https://dexa.art/blog/images/nano-banana-3-makes-image-edits-reusable-cover.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ko-KR","headline":"나노 바나나 3 출시: 이미지 수정을 이어가는 도구로","description":"Google이 12월 8일 공개한 Nano Banana 3의 객체별 편집, 레이어 분리, 편집 가능한 SVG를 살펴봅니다. Gemini 앱과 API의 기능 범위를 구분하고, 실제 제작 업무에서 확인할 수정 품질과 재사용 기준을 제안합니다.","image":"https://dexa.art/blog/images/nano-banana-3-makes-image-edits-reusable-cover.png","datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Person","name":"육대근"},"publisher":{"@type":"Organization","name":"DEXA","logo":{"@type":"ImageObject","url":"https://dexa.art/dexa_logo.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dexa.art/blog/posts/nano-banana-3-makes-image-edits-reusable/"},"articleSection":"AI · AX","keywords":"AI, image-generation, creative-workflow, work-design"}</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/dexa-theme.css" />
+</head>
+<body>
+    <!-- SHARED_NAV_START -->
+<nav class="dx-nav">
+        <a href="/" class="dx-nav-brand">
+            <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
+                <g stroke-linejoin="round">
+                    <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
+                    <path d="M60 20 79 53H41Z" fill="#17181B"></path>
+                    <path d="M36 57 55 90H17Z" fill="#17181B"></path>
+                    <path d="M84 57 103 90H65Z" fill="#FF5A1F"></path>
+                    <path d="M60 51 79 84H41Z" fill="#F5F1E6" stroke="#17181B" stroke-width="3.5"></path>
+                </g>
+            </svg>
+            <span class="wordmark">DEXA<span class="dot">.</span></span>
+            <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
+        </a>
+        <div class="dx-nav-links">
+            <a href="/">HOME</a>
+            <a href="/#studio">STUDIO</a>
+            <a href="/#solutions">SOLUTIONS</a>
+            <a href="/blog/" class="active" aria-current="page">BLOG</a>
+            <a href="/about-deck.html">ABOUT</a>
+            <a href="/#contact">CONTACT</a>
+        </div>
+        <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+    <!-- Mobile Navigation -->
+    <nav id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/">HOME</a>
+        <a href="/#studio">STUDIO</a>
+        <a href="/#solutions">SOLUTIONS</a>
+        <a href="/blog/" class="active" aria-current="page">BLOG</a>
+        <a href="/about-deck.html">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+    </nav>
+    <!-- SHARED_NAV_END -->
+    <main style="padding:128px 24px 96px;">
+        <article style="max-width:720px;margin:0 auto;">
+            <div style="margin-bottom:40px;">
+                <a href="/blog/" class="btn-ghost" style="padding-left:0;">← Back to Blog</a>
+                <div class="dx-meta" style="margin-top:20px;">
+                    <span class="dx-badge">AI · AX</span>
+                    <span class="dx-date">Article · 2026.12.10</span>
+                </div>
+            </div>
+            <div class="prose">
+                <h1>나노 바나나 3 출시: 이미지 수정을 이어가는 도구로</h1>
+                <p style="color:var(--muted);font-size:17px;">Google이 12월 8일 공개한 Nano Banana 3의 객체별 편집, 레이어 분리, 편집 가능한 SVG를 살펴봅니다. Gemini 앱과 API의 기능 범위를 구분하고, 실제 제작 업무에서 확인할 수정 품질과 재사용 기준을 제안합니다.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;"><span class="dx-tag-chip">AI</span><span class="dx-tag-chip">image-generation</span><span class="dx-tag-chip">creative-workflow</span><span class="dx-tag-chip">work-design</span></div>
+<p><img src="/blog/images/nano-banana-3-makes-image-edits-reusable-cover.png" alt="노란 도자기 오브제와 잎, 그림자를 여러 투명한 층으로 나눠 표현한 개념 이미지" loading="lazy"></p>
+<p><em>표지는 GPT Image 2로 제작한 개념 이미지입니다. Nano Banana 3의 출력이나 실제 편집 화면을 보여주는 예시는 아닙니다.</em></p>
+<p>행사 포스터의 시안을 골랐는데 날짜가 바뀌었다. 제품의 색만 고치고 싶은데 배경까지 달라진다. 이미지 생성 도구를 실제 제작에 쓰면 처음 한 장을 얻은 뒤에도 이런 수정이 이어진다. 그때 필요한 것은 승인한 부분을 유지하면서 남은 요청을 처리하는 능력이다.</p>
+<p>Google은 <strong>2026년 12월 8일 Nano Banana 3를 발표했다.</strong> 이번 발표는 장면 속 객체를 골라 편집하고, 이미지를 레이어로 나누며, 여러 차례 수정해도 피사체와 구도를 유지하는 기능을 전면에 내세운다. 제품마다 제공되는 기능은 다르다. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google 공식 출시 발표</a></p>
+<p>이 글은 12월 10일 확인한 공식 발표와 모델 카드를 바탕으로 한 출시 해설이다. 직접 생성한 결과를 비교한 사용기는 아니다. 발표에서 주목할 지점은 <strong>만든 이미지를 다음 수정과 다음 작업에 얼마나 이어 쓸 수 있는가</strong>다.</p>
+<h2>객체를 고르는 편집이 제작 순서를 바꾼다</h2>
+<p>Google은 탭, 간단한 표시, 텍스트 지시로 특정 객체를 분리하고 수정할 수 있다고 설명한다. 지정한 색상 코드로 색을 바꾸거나 배경을 투명하게 만드는 기능도 소개했다. 특히 평면 이미지를 배경·객체·텍스트 등의 층으로 나누면서 가려져 있던 배경을 채우는 기능은 후속 편집을 염두에 둔다. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">모델 기능 설명</a></p>
+<p>이 기능들이 업무에서 유효하다면, 시안을 승인하는 방식도 달라질 수 있다. 가령 전시 홍보물에서 작품 이미지와 배경은 확정하고, 장소와 날짜 문구만 수정 대상으로 남기는 식이다. 수정할 요소와 보존할 요소를 명확하게 나누면 요청도 구체적으로 전달할 수 있다. 매번 전체 화면을 다시 평가해야 하는 부담을 줄일 여지가 생긴다.</p>
+<p>다만 배경을 채운 결과는 원래 가려져 있던 장면을 확인한 기록으로 볼 수 없다. 제작자는 새로 보완된 부분을 합성 결과로 검토해야 한다. 실제 제품이나 전시 공간을 설명하는 이미지라면 형태와 재질이 달라지지 않았는지도 별도로 확인할 필요가 있다. 레이어 분리는 수정의 편의를 제공하지만, 대상의 사실성을 보증하지는 않는다.</p>
+<h2>Gemini 앱과 편집 가능한 파일을 구분해서 보자</h2>
+<p>Gemini 앱에는 새 이미지 갤러리와 사용자 스타일 기능이 함께 도입된다. 참고 이미지나 색·글꼴을 바탕으로 스타일을 저장하고, <code>@stylename</code>처럼 호출하거나 다른 사람과 공유할 수 있다. 한 번에 생성하는 이미지는 최대 4장, Google AI Pro·Ultra 구독자는 최대 10장으로 안내됐다. Google은 18세 이상 Gemini 사용자에게 순차 제공하며, 사용 한도는 구독에 따라 다르다고 밝혔다. 생성·편집 결과에는 SynthID와 C2PA Content Credentials가 적용된다. <a href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/">Gemini 앱 발표</a></p>
+<p>팀에서는 스타일 공유가 첫 시안의 방향을 맞추는 데 도움이 될 수 있다. 하지만 저장된 스타일이 작업 지침을 모두 대신하지는 않는다. 어떤 요소는 바꿔도 되는지, 로고와 색상은 어디까지 일치해야 하는지, 누가 최종 검토하는지를 함께 정해야 한다. 같은 스타일을 선택했다는 사실만으로 각 결과가 승인되는 것은 아니다.</p>
+<p>개발자 경로에서 눈에 띄는 기능은 편집 가능한 SVG 출력이다. Google Cloud는 API가 이미지 레이어와 수정 가능한 텍스트를 포함한 파일을 제공해, 문구를 바꿀 때 모델을 다시 호출하지 않는 작업을 지원한다고 설명한다. 따라서 SVG라는 이름만 보고 모든 사진 요소가 순수한 벡터 도형으로 바뀐다고 이해해서는 안 된다. 발표가 설명하는 파일에는 이미지 레이어도 포함된다. <a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3">Google Cloud 발표</a></p>
+<div class="table-scroll"><table><thead><tr><th>이용 경로</th><th>공식 발표에서 확인한 내용</th><th>제작자가 확인할 부분</th></tr></thead><tbody><tr><td>Gemini 앱</td><td>객체별 수정, 투명 배경, 사용자 스타일, 여러 시안 생성</td><td>내 계정의 제공 여부와 사용 한도</td></tr><tr><td>API</td><td>이미지 레이어와 편집 가능한 텍스트를 담은 SVG</td><td>사용하는 편집기에서 열리는지, 글꼴과 레이어가 유지되는지</td></tr></tbody></table></div>
+<p>Gemini 앱에 모델이 들어왔다는 소식과 API의 파일 출력 기능을 같은 범위로 받아들이지 않는 편이 정확하다. 한 제품에서 소개된 기능을 다른 제품의 현재 화면에서도 쓸 수 있는지는 해당 경로에서 확인해야 한다.</p>
+<h2>8K 표기와 모델 카드의 한계를 함께 읽기</h2>
+<p>출력 해상도는 생성과 확대를 구분해야 한다. 공식 발표에 따르면 기본 생성은 1K·2K이며, 4K·8K는 업스케일 옵션이다. 이를 곧바로 8K 네이티브 생성이라고 소개하면 기능의 성격이 달라진다. <a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3">Google Cloud 해상도 설명</a></p>
+<p>더 큰 파일을 얻는 것과 인쇄에 쓸 세부 정보가 정확해지는 것은 별도로 살펴볼 문제다. 예를 들어 행사 안내 포스터라면 제목의 인상과 함께 작은 장소명, 날짜, 약도 표기를 확인해야 한다. 결과를 실제로 사용할 크기로 펼쳤을 때도 읽을 수 있어야 한다.</p>
+<p>Google의 모델 카드는 작은 글자와 긴 문단의 렌더링, 인물 일관성, 마스크·낙서 기반 편집의 지시 이행, 좌우 위치 구분 등에 개선할 여지가 있다고 명시한다. 환각과 간헐적인 지연·시간 초과 가능성도 남아 있다. 따라서 발표의 정밀 편집 설명을 모든 입력에서 수정 영역 밖이 완벽하게 보존된다는 보장으로 받아들이기는 어렵다. <a href="https://deepmind.google/models/model-cards/nano-banana-3/">Nano Banana 3 모델 카드</a></p>
+<p>이 한계는 도입 전에 시험할 과제를 정하는 근거가 된다. 보기 좋은 대표 결과 한 장만 고르기보다, 평소 수정 요청이 많이 생기는 홍보물이나 상품 이미지를 사용해 보는 편이 업무 적합성을 판단하는 데 도움이 된다.</p>
+<h2>다음 수정자가 이어 쓸 수 있는지 시험하자</h2>
+<p>다음은 공식 성능 수치가 아니라 팀에서 해볼 수 있는 검증 과제다. 권한이 확보된 시안 하나를 준비하고 원본을 보존한 뒤, 배경색 변경, 짧은 문구 교체, 특정 요소의 위치 이동을 순서대로 요청한다. 각 단계에서 의도한 수정과 함께 바뀌면 안 되는 부분도 비교한다. 마지막에는 가능하면 편집 파일을 다른 제작자가 열어 후속 수정을 해본다.</p>
+<div class="table-scroll"><table><thead><tr><th>작업</th><th>통과 기준으로 삼을 관찰</th></tr></thead><tbody><tr><td>색상 수정</td><td>요청한 부분이 바뀌고 제품 형태와 승인한 배경이 유지된다</td></tr><tr><td>문구 교체</td><td>한글·숫자가 맞고 줄바꿈과 주변 배치가 의도대로 남는다</td></tr><tr><td>반복 편집</td><td>앞서 승인한 요소가 뒤의 수정에서 흔들리지 않는다</td></tr><tr><td>파일 인계</td><td>다음 작업자가 필요한 요소를 골라 수정하고 내보낼 수 있다</td></tr></tbody></table></div>
+<p>시간도 첫 이미지가 나올 때까지만 재지 말자. 요청을 설명하고, 결과를 고르고, 오류를 고치고, 다음 작업자에게 넘기기까지 걸린 시간을 함께 기록해야 한다. 특히 수정 실패가 났을 때 어느 단계의 파일로 돌아갈 수 있는지가 중요하다. 단계별 원본을 남겨 두면 재작업 범위를 줄이고, 어떤 수정에서 문제가 생겼는지도 파악하기 쉽다.</p>
+<p>Nano Banana 3의 출시는 이미지 생성 도구가 제작 후반의 편집과 인계까지 다루려 한다는 신호다. 실무에서 그 가치를 확인할 기준은 분명하다. <strong>승인한 부분을 지키면서 변경 요청을 처리하고, 그 결과를 다음 사람이 이어 쓸 수 있는가.</strong> 그 기준을 통과하는 작업부터 도입 범위를 넓혀갈 수 있다.</p>
+            </div>
+            <aside class="panel-card" style="padding:24px;margin-top:40px;" aria-label="AX 실무 읽기 안내">
+                <span class="dx-kicker">AI · AX / NEXT STEP</span>
+                <h2 style="font-size:22px;margin:12px 0;">도구에서 업무 전환으로</h2>
+                <p style="color:var(--muted);line-height:1.7;">이 글의 주제를 업무 설계, 지식 관리, 자동화, 검증과 연결해 보세요. 특정 도구에 한정되지 않는 읽기 경로를 정리했습니다.</p>
+                <a class="btn-ghost" href="/blog/ax/">AX 실무 가이드 보기 →</a>
+            </aside>
+            <nav class="spec-list" style="margin-top:64px;" aria-label="Post navigation">
+                <a id="prev-post" href="/blog/posts/connected-groups-do-not-guarantee-two-way-paths/" class="spec-row" style="text-decoration:none;"><span class="k">← PREV</span><span>지식 그래프에서 같은 묶음과 왕복 가능한 길은 다르다</span></a>
+                <a id="next-post" href="/blog/posts/giving-an-open-silhouette-depth-with-ai-and-threejs/" class="spec-row" style="text-decoration:none;"><span>빈 곳에도 깊이가 생긴다, AI와 Three.js로 만드는 압출 조형</span><span class="k">NEXT →</span></a>
+            </nav>
+        </article>
+    </main>
+    <!-- SHARED_FOOTER_START -->
+<footer class="dx-footer">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px;">
+            <img src="/dexa_logo_light.svg" alt="DEXA" style="height:48px;width:auto;">
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;border-top:1px solid var(--line);padding-top:32px;margin-bottom:32px;">
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Sitemap</h4>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted);">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/#studio">Studio</a></li>
+                    <li><a href="/#solutions">Solutions</a></li>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Legal</h4>
+                <ul style="list-style:none;margin:0;padding:0;">
+                    <!-- Placeholders -->
+                </ul>
+            </div>
+        </div>
+        <p class="dx-footer-note" style="margin:0;">
+            Where AI Meets Art.<br />
+            © 2025 DEXA. All rights reserved.<br />
+            (formerly ADX Worklab)
+        </p>
+    </footer>
+    <!-- SHARED_FOOTER_END -->
+    <script src="/blog/blog.js"></script>
+</body>
+</html>
