@@ -1,5 +1,34 @@
 [
   {
+    "slug": "drawing-a-lantern-with-threejs-crease-edges",
+    "file": "_built/drawing-a-lantern-with-threejs-crease-edges.md",
+    "title": "등의 살을 어디까지 남길까, Three.js로 그리는 선 조각",
+    "description": "열두 면으로 만든 원기둥 다섯 층을 등 모양으로 쌓고, Three.js의 모서리 각도 기준으로 세로 살만 지운다. AI에 건넬 요청문과 실행 코드, 실제 렌더 두 장으로 어떤 선이 형태를 읽게 하는지 비교한다.",
+    "category": "Article",
+    "track": "media-art",
+    "trackLabel": "Media Art",
+    "tags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ],
+    "date": "2026-12-11",
+    "modified": "2026-12-11",
+    "thumbnail": "images/lantern-edges-cover.png",
+    "author": "육대근",
+    "mediaArtCategory": "기술·제작",
+    "mediaArtCategorySlug": "technology-making",
+    "mediaArtTags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ]
+  },
+  {
     "slug": "giving-an-open-silhouette-depth-with-ai-and-threejs",
     "file": "_built/giving-an-open-silhouette-depth-with-ai-and-threejs.md",
     "title": "빈 곳에도 깊이가 생긴다, AI와 Three.js로 만드는 압출 조형",

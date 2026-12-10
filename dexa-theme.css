@@ -217,3 +217,8 @@ img{max-width:100%;display:block;}
   .dx-track-grid{grid-template-columns:1fr;}
   .dx-track-card{min-height:220px;padding:24px 20px;}
 }
+
+/* A dark ground keeps the fine translucent lantern lines legible. */
+img[src$="/lantern-edges-cover.png"] {
+  background-color: #13202a;
+}

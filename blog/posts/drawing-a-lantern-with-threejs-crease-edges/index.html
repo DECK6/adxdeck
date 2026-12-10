@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>등의 살을 어디까지 남길까, Three.js로 그리는 선 조각 | DEXA Blog</title>
+    <meta name="description" content="열두 면으로 만든 원기둥 다섯 층을 등 모양으로 쌓고, Three.js의 모서리 각도 기준으로 세로 살만 지운다. AI에 건넬 요청문과 실행 코드, 실제 렌더 두 장으로 어떤 선이 형태를 읽게 하는지 비교한다." />
+    <link rel="canonical" href="https://dexa.art/blog/posts/drawing-a-lantern-with-threejs-crease-edges/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="등의 살을 어디까지 남길까, Three.js로 그리는 선 조각" />
+    <meta property="og:description" content="열두 면으로 만든 원기둥 다섯 층을 등 모양으로 쌓고, Three.js의 모서리 각도 기준으로 세로 살만 지운다. AI에 건넬 요청문과 실행 코드, 실제 렌더 두 장으로 어떤 선이 형태를 읽게 하는지 비교한다." />
+    <meta property="og:url" content="https://dexa.art/blog/posts/drawing-a-lantern-with-threejs-crease-edges/" />
+    <meta property="og:image" content="https://dexa.art/blog/images/lantern-edges-cover.png" />
+    <meta property="og:site_name" content="DEXA" />
+    <meta property="article:published_time" content="2026-12-11" />
+    <meta property="article:modified_time" content="2026-12-11" />
+    <meta property="article:author" content="육대근" />
+    <meta property="article:tag" content="media-art" />
+    <meta property="article:tag" content="generative-art" />
+    <meta property="article:tag" content="creative-coding" />
+    <meta property="article:tag" content="threejs" />
+    <meta property="article:tag" content="AI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="등의 살을 어디까지 남길까, Three.js로 그리는 선 조각" />
+    <meta name="twitter:description" content="열두 면으로 만든 원기둥 다섯 층을 등 모양으로 쌓고, Three.js의 모서리 각도 기준으로 세로 살만 지운다. AI에 건넬 요청문과 실행 코드, 실제 렌더 두 장으로 어떤 선이 형태를 읽게 하는지 비교한다." />
+    <meta name="twitter:image" content="https://dexa.art/blog/images/lantern-edges-cover.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ko-KR","headline":"등의 살을 어디까지 남길까, Three.js로 그리는 선 조각","description":"열두 면으로 만든 원기둥 다섯 층을 등 모양으로 쌓고, Three.js의 모서리 각도 기준으로 세로 살만 지운다. AI에 건넬 요청문과 실행 코드, 실제 렌더 두 장으로 어떤 선이 형태를 읽게 하는지 비교한다.","image":"https://dexa.art/blog/images/lantern-edges-cover.png","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Person","name":"육대근"},"publisher":{"@type":"Organization","name":"DEXA","logo":{"@type":"ImageObject","url":"https://dexa.art/dexa_logo.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dexa.art/blog/posts/drawing-a-lantern-with-threejs-crease-edges/"},"articleSection":"Media Art","keywords":"media-art, generative-art, creative-coding, threejs, AI"}</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/dexa-theme.css" />
+</head>
+<body>
+    <!-- SHARED_NAV_START -->
+<nav class="dx-nav">
+        <a href="/" class="dx-nav-brand">
+            <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
+                <g stroke-linejoin="round">
+                    <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
+                    <path d="M60 20 79 53H41Z" fill="#17181B"></path>
+                    <path d="M36 57 55 90H17Z" fill="#17181B"></path>
+                    <path d="M84 57 103 90H65Z" fill="#FF5A1F"></path>
+                    <path d="M60 51 79 84H41Z" fill="#F5F1E6" stroke="#17181B" stroke-width="3.5"></path>
+                </g>
+            </svg>
+            <span class="wordmark">DEXA<span class="dot">.</span></span>
+            <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
+        </a>
+        <div class="dx-nav-links">
+            <a href="/">HOME</a>
+            <a href="/#studio">STUDIO</a>
+            <a href="/#solutions">SOLUTIONS</a>
+            <a href="/blog/" class="active" aria-current="page">BLOG</a>
+            <a href="/about-deck.html">ABOUT</a>
+            <a href="/#contact">CONTACT</a>
+        </div>
+        <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+    <!-- Mobile Navigation -->
+    <nav id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/">HOME</a>
+        <a href="/#studio">STUDIO</a>
+        <a href="/#solutions">SOLUTIONS</a>
+        <a href="/blog/" class="active" aria-current="page">BLOG</a>
+        <a href="/about-deck.html">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+    </nav>
+    <!-- SHARED_NAV_END -->
+    <main style="padding:128px 24px 96px;">
+        <article style="max-width:720px;margin:0 auto;">
+            <div style="margin-bottom:40px;">
+                <a href="/blog/" class="btn-ghost" style="padding-left:0;">← Back to Blog</a>
+                <div class="dx-meta" style="margin-top:20px;">
+                    <span class="dx-badge">Media Art</span>
+                    <span class="dx-date">Article · 2026.12.11</span>
+                </div>
+            </div>
+            <div class="prose">
+                <h1>등의 살을 어디까지 남길까, Three.js로 그리는 선 조각</h1>
+                <p style="color:var(--muted);font-size:17px;">열두 면으로 만든 원기둥 다섯 층을 등 모양으로 쌓고, Three.js의 모서리 각도 기준으로 세로 살만 지운다. AI에 건넬 요청문과 실행 코드, 실제 렌더 두 장으로 어떤 선이 형태를 읽게 하는지 비교한다.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;"><span class="dx-tag-chip">media-art</span><span class="dx-tag-chip">generative-art</span><span class="dx-tag-chip">creative-coding</span><span class="dx-tag-chip">threejs</span><span class="dx-tag-chip">AI</span></div>
+<p><img src="/blog/images/lantern-edges-cover.png" alt="세로 살이 있는 등과 수평 테가 남은 등을 나란히 표현한 개념 일러스트" loading="lazy"></p>
+<p><em>표지는 GPT Image 2로 만든 개념 일러스트다. 아래 두 비교 이미지는 같은 시점에서 예제 코드를 실행해 저장했다.</em></p>
+<p>종이등에서 종이를 벗겨 내면 둥근 테와 테 사이를 잇는 살이 보인다. 살까지 빼면 무엇이 남을까. 화면에 수평 테만 층층이 떠 있어도 눈은 가장 넓은 가운데와 좁은 양끝을 이어 등 하나를 읽는다. 이번에는 그 인상이 생기는 데 필요한 선을 직접 고른다.</p>
+<p>재료는 열두 면으로 각진 원기둥이다. 가운데가 불룩한 등처럼 다섯 층을 쌓고, 층마다 조금씩 돌린다. 첫 화면에는 따뜻한 색의 세로 살과 수평 테가 함께 보인다. 버튼을 누르면 같은 자리에 수평 테만 남는다. 두 장을 번갈아 보면 살 하나하나는 가늘어도 전체 윤곽을 하나로 묶는 힘이 보인다.</p>
+<h2>열두 면에서 서로 다른 두 각도를 찾는다</h2>
+<p><a href="https://threejs.org/docs/#EdgesGeometry">Three.js의 EdgesGeometry</a>는 서로 이웃한 두 삼각형의 법선이 이루는 각도를 이용해 모서리를 고른다. 법선은 면에 수직인 방향이다. 카메라에서 보이는 선의 기울기를 재는 것이 아니어서, 같은 기하를 통째로 돌리면 모서리 목록은 그대로인 채 화면에서 보이는 방향만 바뀐다.</p>
+<p>한 층은 위아래 반지름이 같은 <a href="https://threejs.org/docs/#CylinderGeometry">CylinderGeometry</a>다. 밑면 둘레를 열두 구간으로 나누면 이웃한 옆면의 법선 방향은 <code>360° ÷ 12 = 30°</code>씩 달라진다. 옆면과 수평 뚜껑이 만나는 테에서는 두 법선의 각도가 <code>90°</code>다. 반면 사각형 하나를 구성하는 두 삼각형은 같은 평면에 있어 대각선 양쪽의 각도가 <code>0°</code>다. 뚜껑을 채우는 삼각형들의 내부 경계도 마찬가지다.</p>
+<p>기준 각도를 <code>10°</code>로 두면 세로 살 12개와 위아래 테 24개가 남는다. 기준을 <code>45°</code>로 올리면 30도인 세로 살은 빠지고 90도인 테만 남는다. 이 예제는 위아래가 닫힌 기하를 쓰므로 테의 각도를 설명할 수 있다. 뚜껑을 연 도형에서 끝의 테는 이웃 면이 없는 경계가 된다. <a href="https://cdn.jsdelivr.net/npm/three@0.187.0/src/geometries/EdgesGeometry.js">이 버전의 구현</a>은 그런 경계도 선으로 남긴다. 같은 화면이 나와도 선을 선택한 이유가 달라지는 경우다.</p>
+<p><code>EdgesGeometry</code>가 돌려주는 위치 배열에는 한 선분마다 양끝점이 들어 있다. <a href="https://threejs.org/docs/#LineSegments">LineSegments</a>로 그리면 연속한 두 점이 한 쌍씩 연결된다. 여기에 원기둥의 불투명한 면을 덧대지 않았기 때문에 뒤편의 테도 보인다. 등을 금속 덩어리보다 가볍고 속이 빈 구조물처럼 읽히게 하는 선택이다.</p>
+<h2>AI에 요청할 때 남아야 할 선의 수를 적는다</h2>
+<p>“철사로 만든 등을 그려 줘”라고 하면 AI가 원기둥의 모든 삼각형을 와이어프레임으로 표시할 수도 있다. 그러면 평평한 사각 면에 사선이 들어가서 등을 감싼 그물처럼 보인다. 아래처럼 두 결과의 차이를 숫자로 써 주면, 코드를 받은 뒤 무엇을 확인할지 분명해진다.</p>
+<pre><code class="language-text">Three.js 0.187.0에서 위아래가 닫힌 정12각 원기둥을 선으로 그려 줘.
+다섯 층을 쌓고 가운데 층을 가장 크게 해. 카메라와 각 층의 위치는 고정해.
+버튼 두 개로 EdgesGeometry의 각도 기준을 10도와 45도로 바꿔.
+한 층에 남은 선분은 각각 36개와 24개여야 해. 면을 나누는 대각선은 빼 줘.
+한 층의 선분 수는 생성된 위치 배열에서 읽고 다섯 층의 합도 표시해.
+현재 그림을 PNG로 저장할 수 있게 해.</code></pre>
+<p>여기서 생성형 AI가 돕는 일은 제작 의도를 코드로 옮기고 예상한 수와 결과를 대조하는 것이다. 브라우저에서 등을 그리는 동안에는 코드에 적힌 반복·회전·각도 규칙이 작동한다. 각도를 바꿨는데도 두 화면의 수가 같다면, AI에 새 그림을 요청하기 전에 화면 숫자가 실제 위치 배열에서 왔는지, 보이는 선의 기하까지 교체했는지를 살핀다.</p>
+<h2>세 파일을 저장하고 등 하나를 두 번 그린다</h2>
+<p>WebGL2를 지원하는 브라우저와 Python 3가 필요하다. 빈 폴더에 아래 세 파일을 저장한다. 라이브러리는 CDN에서 읽으므로 인터넷에 연결한 상태에서 실행한다.</p>
+<p><strong>index.html</strong></p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;등의 살과 테&lt;/title&gt;
+&lt;style&gt;
+  body { margin: 20px; background: #13202a; color: #fff3de; font: 16px sans-serif }
+  button { margin: 0 6px 8px 0; padding: 8px }
+  output { display: block; margin: 4px 0 12px }
+  canvas { display: block; width: min(100%, 840px); height: auto }
+&lt;/style&gt;
+&lt;button id=&quot;ribs&quot;&gt;10° · 살과 테&lt;/button&gt;
+&lt;button id=&quot;rims&quot;&gt;45° · 테만&lt;/button&gt;
+&lt;button id=&quot;save&quot;&gt;현재 PNG 저장&lt;/button&gt;
+&lt;output id=&quot;count&quot; aria-live=&quot;polite&quot;&gt;&lt;/output&gt;
+&lt;div id=&quot;view&quot;&gt;&lt;/div&gt;
+&lt;script type=&quot;importmap&quot;&gt;{&quot;imports&quot;:{&quot;three&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js&quot;}}&lt;/script&gt;
+&lt;script type=&quot;module&quot; src=&quot;app.mjs&quot;&gt;&lt;/script&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>geometry.mjs</strong>에서 한 층의 기하를 만든다. 인수 <code>12, 1, false</code>는 차례대로 둘레를 12등분하고, 높이 방향은 한 구간으로 두며, 위아래 뚜껑을 포함한다는 뜻이다. 원기둥에서 필요한 선을 추출하면 임시 원기둥은 해제할 수 있다.</p>
+<pre><code class="language-javascript">import { CylinderGeometry, EdgesGeometry } from 'three';
+
+export function makeEdges(angle) {
+  const cylinder = new CylinderGeometry(1, 1, 0.56, 12, 1, false);
+  const edges = new EdgesGeometry(cylinder, angle);
+  cylinder.dispose();
+  return edges;
+}</code></pre>
+<p><strong>app.mjs</strong>에서는 각 층이 선 기하 하나를 공유한다. 층마다 반지름에 해당하는 가로·깊이 배율과 회전만 다르게 준다. 각도를 선택하면 새 기하를 다섯 층에 모두 연결한 뒤 이전 기하를 한 번 해제한다. 직교 카메라는 두 그림 사이에 그대로 두어 선이 사라지는 위치를 따라가기 쉽게 했다.</p>
+<pre><code class="language-javascript">import * as THREE from 'three';
+import { makeEdges } from './geometry.mjs';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#13202a');
+const camera = new THREE.OrthographicCamera(-3.15, 3.15, 2.4, -2.4, 0.1, 40);
+camera.position.set(4, 2.5, 8);
+camera.lookAt(0, 0, 0);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(1);
+renderer.setSize(840, 640, false);
+document.querySelector('#view').appendChild(renderer.domElement);
+
+const radii = [0.82, 1.06, 1.22, 1.06, 0.82];
+const colors = ['#ea9875', '#f1bf83', '#ffe9aa', '#f1bf83', '#ea9875'];
+let angle = 10;
+let edges = makeEdges(angle);
+const layers = radii.map((radius, i) =&gt; {
+  const material = new THREE.LineBasicMaterial({ color: colors[i] });
+  const layer = new THREE.LineSegments(edges, material);
+  layer.position.y = (i - 2) * 0.68;
+  layer.rotation.y = i * Math.PI / 20;
+  layer.scale.set(radius, 1, radius);
+  scene.add(layer);
+  return layer;
+});
+
+function draw() {
+  const perLayer = edges.getAttribute('position').count / 2;
+  document.querySelector('#count').textContent =
+    angle + '° · 한 층 ' + perLayer + '개 · 전체 ' + perLayer * layers.length + '개 선분';
+  renderer.render(scene, camera);
+}
+
+function select(nextAngle) {
+  if (angle === nextAngle) return;
+  const previous = edges;
+  edges = makeEdges(nextAngle);
+  for (const layer of layers) layer.geometry = edges;
+  previous.dispose();
+  angle = nextAngle;
+  draw();
+}
+
+document.querySelector('#ribs').onclick = () =&gt; select(10);
+document.querySelector('#rims').onclick = () =&gt; select(45);
+document.querySelector('#save').onclick = () =&gt; {
+  const savedAngle = angle;
+  renderer.render(scene, camera);
+  renderer.domElement.toBlob(blob =&gt; {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'lantern-' + savedAngle + '.png';
+    link.click();
+    setTimeout(() =&gt; URL.revokeObjectURL(url), 1000);
+  }, 'image/png');
+};
+draw();</code></pre>
+<p>이 폴더에서 다음 명령을 실행한 뒤 브라우저로 <code>http://localhost:8000</code>을 연다.</p>
+<pre><code class="language-bash">python3 -m http.server 8000</code></pre>
+<p>10도 상태를 저장하고, 45도를 눌러 두 번째 파일도 저장해 본다. 저장되는 PNG는 각각 <code>840×640</code>픽셀이다. 이 예제에서 확인한 모바일 화면 폭은 <code>390px</code>였고, 캔버스는 그 안에서 가로 <code>350px</code>로 표시됐다.</p>
+<p><img src="/blog/images/lantern-edges-frame.png" alt="10도 기준에서 다섯 층의 수평 테와 세로 살이 남은 실제 렌더" loading="lazy"></p>
+<p><em>10도. 모두 180개 선분이다. 가운데 층 오른쪽을 보면 위아래 테가 세로 살로 만나 한 덩어리의 몸통이 된다.</em></p>
+<p><img src="/blog/images/lantern-edges-rims.png" alt="45도 기준에서 살이 사라지고 열 줄의 다각형 테가 공중에 겹친 실제 렌더" loading="lazy"></p>
+<p><em>45도. 위아래 한 쌍씩 다섯 층, 모두 120개 선분이다. 같은 위치에 시선을 두면 테 사이로 배경이 이어진다.</em></p>
+<h2>선이 너무 많이 빠졌을 때</h2>
+<p>두 번째 그림에는 선분이 60개 줄었지만 등의 가운데가 가장 넓다는 인상은 남는다. 대신 비슷한 높이의 앞쪽 선과 뒤쪽 선이 겹쳐 어느 테가 한 쌍인지 잠시 헷갈릴 수 있다. 층 사이 여백이 필요하면 코드에서 높이 간격 <code>0.68</code>을 조금 늘려 본다. 카메라와 각도는 두고 간격만 바꾸면, 선의 개수는 그대로인데 읽는 순서가 달라지는 모습을 볼 수 있다.</p>
+<p>둘레 분할 수를 바꿀 때는 기준 각도도 다시 생각해야 한다. 예를 들어 48각으로 바꾸면 이웃 옆면의 각도는 <code>7.5°</code>가 된다. 같은 10도 버튼을 눌러도 세로 살이 빠질 것으로 예상할 수 있다. 이 경우 두 버튼이 같은 그림을 만드는 원인을 코드 오류에서만 찾을 필요가 없다. 두 기준 사이에 실제로 걸리는 모서리가 있는지 먼저 계산한다. 경계와 정확히 같은 각도보다 조금 낮거나 높은 값을 고르면 부동소수점 반올림도 비교에서 피하기 쉽다.</p>
+<p>직접 실행한 비교는 12각의 10도·45도 두 상태다. 좌표 검사에서도 수평 테와 세로 살을 따로 세었고, 10도로 되돌려 저장한 PNG는 처음과 일치했다. 48각 변형은 계산에서 얻은 다음 실험이다. 선 조각의 밀도를 조절할 때는 먼저 남겨야 할 테 하나를 정해 보자. 그 테가 옆 선과 만나는 각도를 알면, 어떤 두 장을 비교해 볼지도 정할 수 있다.</p>
+            </div>
+            <nav class="spec-list" style="margin-top:64px;" aria-label="Post navigation">
+                <a id="prev-post" href="/blog/posts/giving-an-open-silhouette-depth-with-ai-and-threejs/" class="spec-row" style="text-decoration:none;"><span class="k">← PREV</span><span>빈 곳에도 깊이가 생긴다, AI와 Three.js로 만드는 압출 조형</span></a>
+                <span></span>
+            </nav>
+        </article>
+    </main>
+    <!-- SHARED_FOOTER_START -->
+<footer class="dx-footer">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px;">
+            <img src="/dexa_logo_light.svg" alt="DEXA" style="height:48px;width:auto;">
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;border-top:1px solid var(--line);padding-top:32px;margin-bottom:32px;">
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Sitemap</h4>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted);">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/#studio">Studio</a></li>
+                    <li><a href="/#solutions">Solutions</a></li>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Legal</h4>
+                <ul style="list-style:none;margin:0;padding:0;">
+                    <!-- Placeholders -->
+                </ul>
+            </div>
+        </div>
+        <p class="dx-footer-note" style="margin:0;">
+            Where AI Meets Art.<br />
+            © 2025 DEXA. All rights reserved.<br />
+            (formerly ADX Worklab)
+        </p>
+    </footer>
+    <!-- SHARED_FOOTER_END -->
+    <script src="/blog/blog.js"></script>
+</body>
+</html>
