@@ -1,5 +1,24 @@
 [
   {
+    "slug": "checking-transparent-edges-in-ai-images",
+    "file": "_built/checking-transparent-edges-in-ai-images.md",
+    "title": "AI 이미지의 투명 배경, 흰 테두리는 어디서 생길까",
+    "description": "AI로 만든 제품 컷을 어두운 슬라이드에 올리면 흰 테두리가 드러날 때가 있습니다. PNG의 알파값과 간단한 합성 실험으로 투명 영역, 경계 색, 실제 납품 화면을 검수하는 방법을 살펴봅니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "image-generation",
+      "creative-workflow",
+      "work-design"
+    ],
+    "date": "2026-12-11",
+    "modified": "2026-12-11",
+    "thumbnail": "images/checking-transparent-edges-in-ai-images-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "drawing-a-lantern-with-threejs-crease-edges",
     "file": "_built/drawing-a-lantern-with-threejs-crease-edges.md",
     "title": "등의 살을 어디까지 남길까, Three.js로 그리는 선 조각",
