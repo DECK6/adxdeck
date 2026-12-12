@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>빛의 가장자리는 어디까지 번질까, Three.js로 만든 작은 무대 | DEXA Blog</title>
+    <meta name="description" content="낮은 고리 일곱 개를 무대에 놓고 스포트라이트 한 개를 비춘다. Three.js에서 빛의 바깥 반지름을 고정한 채 가장자리의 밝기 변화만 조절하고, 같은 구도의 PNG 두 장으로 결과를 비교한다." />
+    <link rel="canonical" href="https://dexa.art/blog/posts/feathering-a-stage-light-in-threejs/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="빛의 가장자리는 어디까지 번질까, Three.js로 만든 작은 무대" />
+    <meta property="og:description" content="낮은 고리 일곱 개를 무대에 놓고 스포트라이트 한 개를 비춘다. Three.js에서 빛의 바깥 반지름을 고정한 채 가장자리의 밝기 변화만 조절하고, 같은 구도의 PNG 두 장으로 결과를 비교한다." />
+    <meta property="og:url" content="https://dexa.art/blog/posts/feathering-a-stage-light-in-threejs/" />
+    <meta property="og:image" content="https://dexa.art/blog/images/stage-penumbra-cover.png" />
+    <meta property="og:site_name" content="DEXA" />
+    <meta property="article:published_time" content="2026-12-13" />
+    <meta property="article:modified_time" content="2026-12-13" />
+    <meta property="article:author" content="육대근" />
+    <meta property="article:tag" content="media-art" />
+    <meta property="article:tag" content="generative-art" />
+    <meta property="article:tag" content="creative-coding" />
+    <meta property="article:tag" content="threejs" />
+    <meta property="article:tag" content="AI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="빛의 가장자리는 어디까지 번질까, Three.js로 만든 작은 무대" />
+    <meta name="twitter:description" content="낮은 고리 일곱 개를 무대에 놓고 스포트라이트 한 개를 비춘다. Three.js에서 빛의 바깥 반지름을 고정한 채 가장자리의 밝기 변화만 조절하고, 같은 구도의 PNG 두 장으로 결과를 비교한다." />
+    <meta name="twitter:image" content="https://dexa.art/blog/images/stage-penumbra-cover.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ko-KR","headline":"빛의 가장자리는 어디까지 번질까, Three.js로 만든 작은 무대","description":"낮은 고리 일곱 개를 무대에 놓고 스포트라이트 한 개를 비춘다. Three.js에서 빛의 바깥 반지름을 고정한 채 가장자리의 밝기 변화만 조절하고, 같은 구도의 PNG 두 장으로 결과를 비교한다.","image":"https://dexa.art/blog/images/stage-penumbra-cover.png","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"육대근"},"publisher":{"@type":"Organization","name":"DEXA","logo":{"@type":"ImageObject","url":"https://dexa.art/dexa_logo.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dexa.art/blog/posts/feathering-a-stage-light-in-threejs/"},"articleSection":"Media Art","keywords":"media-art, generative-art, creative-coding, threejs, AI"}</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/dexa-theme.css" />
+</head>
+<body>
+    <!-- SHARED_NAV_START -->
+<nav class="dx-nav">
+        <a href="/" class="dx-nav-brand">
+            <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
+                <g stroke-linejoin="round">
+                    <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
+                    <path d="M60 20 79 53H41Z" fill="#17181B"></path>
+                    <path d="M36 57 55 90H17Z" fill="#17181B"></path>
+                    <path d="M84 57 103 90H65Z" fill="#FF5A1F"></path>
+                    <path d="M60 51 79 84H41Z" fill="#F5F1E6" stroke="#17181B" stroke-width="3.5"></path>
+                </g>
+            </svg>
+            <span class="wordmark">DEXA<span class="dot">.</span></span>
+            <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
+        </a>
+        <div class="dx-nav-links">
+            <a href="/">HOME</a>
+            <a href="/#studio">STUDIO</a>
+            <a href="/#solutions">SOLUTIONS</a>
+            <a href="/blog/" class="active" aria-current="page">BLOG</a>
+            <a href="/about-deck.html">ABOUT</a>
+            <a href="/#contact">CONTACT</a>
+        </div>
+        <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+    <!-- Mobile Navigation -->
+    <nav id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/">HOME</a>
+        <a href="/#studio">STUDIO</a>
+        <a href="/#solutions">SOLUTIONS</a>
+        <a href="/blog/" class="active" aria-current="page">BLOG</a>
+        <a href="/about-deck.html">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+    </nav>
+    <!-- SHARED_NAV_END -->
+    <main style="padding:128px 24px 96px;">
+        <article style="max-width:720px;margin:0 auto;">
+            <div style="margin-bottom:40px;">
+                <a href="/blog/" class="btn-ghost" style="padding-left:0;">← Back to Blog</a>
+                <div class="dx-meta" style="margin-top:20px;">
+                    <span class="dx-badge">Media Art</span>
+                    <span class="dx-date">Article · 2026.12.13</span>
+                </div>
+            </div>
+            <div class="prose">
+                <h1>빛의 가장자리는 어디까지 번질까, Three.js로 만든 작은 무대</h1>
+                <p style="color:var(--muted);font-size:17px;">낮은 고리 일곱 개를 무대에 놓고 스포트라이트 한 개를 비춘다. Three.js에서 빛의 바깥 반지름을 고정한 채 가장자리의 밝기 변화만 조절하고, 같은 구도의 PNG 두 장으로 결과를 비교한다.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;"><span class="dx-tag-chip">media-art</span><span class="dx-tag-chip">generative-art</span><span class="dx-tag-chip">creative-coding</span><span class="dx-tag-chip">threejs</span><span class="dx-tag-chip">AI</span></div>
+<p><img src="/blog/images/stage-penumbra-cover.png" alt="청록색의 둥근 단 위로 호박빛이 떨어져 바깥으로 갈수록 어두워지는 무대 개념 일러스트" loading="lazy"></p>
+<p><em>표지는 GPT Image 2로 그린 개념 일러스트다. 본문의 두 비교 화면은 아래 코드를 실행해 저장한 PNG다.</em></p>
+<p>불이 켜지면 어디부터 무대가 될까. 첫 장면에서는 바닥에 경계가 또렷한 빛의 원이 생긴다. 바깥 고리까지 눈으로 단번에 셀 수 있다. 같은 조명에서 경계를 부드럽게 풀면 가운데 고리가 먼저 보이고, 바깥 고리의 윤곽은 한 박자 늦게 눈에 들어온다. 이 차이를 만들기 위해 전등의 높이나 세기를 바꿀 필요는 없다.</p>
+<p><img src="/blog/images/stage-penumbra-frame.png" alt="좁은 경계 설정의 실행 화면. 바깥쪽 가까이까지 고리가 밝고 빛의 원 둘레가 또렷하다." loading="lazy"></p>
+<h2>고리 일곱 개에 빛을 떨어뜨린다</h2>
+<p>무대 바닥을 높이 0에 놓고, 같은 재질의 가는 고리 일곱 개를 중심에서부터 일정한 간격으로 배치한다. 그 위 높이 4에 따뜻한 빛을 달아 바로 아래를 비춘다. 고리는 빛이 지나가는 위치를 읽는 눈금이 된다. 카메라를 무대를 내려다보게 두면 원형 고리가 화면에서 타원으로 보이고 둥근 단면의 밝은 윗부분과 어두운 옆면이 함께 드러난다.</p>
+<p><a href="https://threejs.org/docs/pages/SpotLight.html">Three.js의 SpotLight</a>에서 <code>angle</code>은 중심축에서 원뿔 가장자리까지 잰 각도다. 여기서는 30도, 즉 <code>Math.PI / 6</code>으로 둔다. 바닥에서 원뿔의 바깥 반지름은 높이 4에 30도의 탄젠트를 곱한 약 2.31이다. 링을 크게 보이게 하려면 카메라를 바꿀 수도 있지만, 두 그림을 비교할 때는 이 구도를 그대로 둔다.</p>
+<p>움직일 손잡이는 <code>penumbra</code> 하나다. 이 값이 0.1이면 중심축에서 27도까지는 각도에 따른 밝기 감소가 없고, 27도에서 30도 사이에서 부드럽게 줄어든다. 0.7이면 감소가 시작되는 각도가 9도로 당겨진다. 즉 바닥에서는 감쇠 시작 반지름이 약 2.04에서 0.63으로 들어온다. 바깥 반지름 2.31은 같은 자리에 있다. 이 수치는 평평한 바닥 기준이다. 고리 윗면은 조금 높고 기울기도 부위마다 달라서 고리의 픽셀 밝기를 이 반지름만으로 예측할 수는 없다. <a href="https://cdn.jsdelivr.net/npm/three@0.187.0/src/renderers/webgl/WebGLLights.js">사용한 버전의 조명 각도 계산</a> · <a href="https://cdn.jsdelivr.net/npm/three@0.187.0/src/renderers/shaders/ShaderChunk/lights_pars_begin.glsl.js">각도를 밝기로 바꾸는 셰이더</a></p>
+<h2>AI에게 조명이 바뀌어도 고정할 것을 알려 준다</h2>
+<p>“무대 가장자리에 부드러운 빛을 만들어 줘”라고만 하면 화면 전체를 흐리거나 조명을 여러 개 더하는 방법도 나온다. 원하는 것은 도자기 고리의 날카로운 윤곽을 유지하면서 그 위에 닿는 빛만 천천히 어두워지는 장면이다. 코드 초안을 요청할 때는 눈으로 판별할 차이를 먼저 적어 둘 수 있다.</p>
+<pre><code class="language-text">Three.js 0.187.0에서 바닥 위에 반지름이 일정하게 커지는 고리 일곱 개를 놓아 줘.
+높이 4에서 아래로 비추는 SpotLight의 반각은 30도로 고정해.
+두 버튼으로 penumbra만 0.1과 0.7로 바꾸고, 카메라·세기·색·고리 위치는 유지해.
+바닥의 감쇠 시작 반지름과 바깥 반지름을 표시하고 현재 화면을 PNG로 저장하게 해.</code></pre>
+<p>AI가 작성한 코드에서는 버튼을 누를 때 어떤 값에 대입하는지 찾아보자. 목표는 <code>spot.penumbra</code> 한 줄로 원하는 차이를 얻는 것이다. 두 그림에서 고리의 크기와 위치가 맞아야 관객의 주의가 어디로 옮겨가는지 비교할 수 있다. 이 작품의 반복 형태는 반지름을 0.35씩 늘리는 규칙으로 만들고, AI는 그 규칙과 조명 조건을 실행 코드로 옮기는 데 쓴다.</p>
+<p>세 파일을 한 폴더에 저장한다. 첫 파일 <code>index.html</code>이 인터넷에서 고정 버전의 Three.js를 불러온다. Python 3가 설치된 환경에서 해당 폴더를 <code>python3 -m http.server 8000</code>으로 열고, WebGL 2를 지원하는 브라우저로 <code>http://localhost:8000</code>에 접속하면 된다.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;무대 조명의 가장자리&lt;/title&gt;
+&lt;style&gt;
+  body { margin: 16px; background: #152023; color: #f8e5bd; font: 16px sans-serif }
+  button { padding: 8px; margin: 0 4px 6px 0 }
+  output { display: block; margin: 5px 0 12px }
+  canvas { display: block; width: min(100%, 840px); height: auto }
+&lt;/style&gt;
+&lt;button id=&quot;narrow&quot;&gt;좁은 경계&lt;/button&gt;&lt;button id=&quot;soft&quot;&gt;넓은 경계&lt;/button&gt;
+&lt;button id=&quot;save&quot;&gt;PNG 저장&lt;/button&gt;&lt;output id=&quot;readout&quot; aria-live=&quot;polite&quot;&gt;&lt;/output&gt;
+&lt;div id=&quot;view&quot;&gt;&lt;/div&gt;
+&lt;script type=&quot;importmap&quot;&gt;{&quot;imports&quot;:{&quot;three&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js&quot;}}&lt;/script&gt;
+&lt;script type=&quot;module&quot; src=&quot;app.mjs&quot;&gt;&lt;/script&gt;
+&lt;/html&gt;</code></pre>
+<p><code>stage.mjs</code>는 무대와 조명을 한 번 만든다. <a href="https://threejs.org/docs/pages/TorusGeometry.html">TorusGeometry</a>의 큰 반지름만 바꾸고 관의 굵기는 같게 둔다. 낮은 밝기의 주변광을 보태면 스포트라이트 범위 밖에 놓인 마지막 고리도 어렴풋이 남는다.</p>
+<pre><code class="language-javascript">import * as THREE from 'three';
+
+export function makeStage() {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#11181c');
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 14),
+    new THREE.MeshStandardMaterial({ color: '#526569', roughness: 1 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  scene.add(floor);
+  const clay = new THREE.MeshStandardMaterial({ color: '#cfac85', roughness: 0.9 });
+  for (let i = 0; i &lt; 7; i++) {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.36 + 0.35 * i, 0.055, 12, 128), clay
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.055;
+    scene.add(ring);
+  }
+  const spot = new THREE.SpotLight('#ffdea1', 105, 0, Math.PI / 6, 0.1, 2);
+  spot.position.set(0, 4, 0);
+  scene.add(spot, spot.target);
+  scene.add(new THREE.AmbientLight('#b8d8e6', 0.16));
+  return { scene, spot };
+}
+
+// 수직으로 비춘 이 무대의 바닥(y=0)에서 잰 반지름
+export function footprint(spot) {
+  return {
+    outer: spot.position.y * Math.tan(spot.angle),
+    inner: spot.position.y * Math.tan(spot.angle * (1 - spot.penumbra))
+  };
+}</code></pre>
+<p><code>app.mjs</code>는 두 버튼과 카메라를 연결한다. 화면에 표시하는 반지름은 가상 공간의 길이다. 비스듬한 카메라로 촬영한 PNG의 가로·세로 픽셀 길이와 구별하면 비교하기 쉽다.</p>
+<pre><code class="language-javascript">import * as THREE from 'three';
+import { makeStage, footprint } from './stage.mjs';
+
+const { scene, spot } = makeStage();
+const camera = new THREE.OrthographicCamera(-3.8, 3.8, 2.90, -2.90, 0.1, 30);
+camera.position.set(0, 5.7, 5.2);
+camera.lookAt(0, 0, 0);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(840, 640, false);
+document.querySelector('#view').appendChild(renderer.domElement);
+
+function draw(penumbra) {
+  spot.penumbra = penumbra;
+  const { inner, outer } = footprint(spot);
+  document.querySelector('#readout').textContent =
+    '바닥 기준 · 감쇠 시작 ' + inner.toFixed(2) + ' · 바깥 반지름 ' + outer.toFixed(2);
+  renderer.render(scene, camera);
+}
+document.querySelector('#narrow').onclick = () =&gt; draw(0.1);
+document.querySelector('#soft').onclick = () =&gt; draw(0.7);
+document.querySelector('#save').onclick = () =&gt; {
+  const setting = spot.penumbra.toFixed(1);
+  renderer.render(scene, camera);
+  renderer.domElement.toBlob(blob =&gt; {
+    if (!blob) return;
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.download = 'stage-' + setting + '.png';
+    link.click();
+    setTimeout(() =&gt; URL.revokeObjectURL(url), 1000);
+  });
+};
+draw(0.1);</code></pre>
+<h2>빛이 남은 마지막 고리를 고른다</h2>
+<p><img src="/blog/images/stage-penumbra-wide.png" alt="넓은 경계 설정의 실행 화면. 가운데 고리는 여전히 밝고 바깥 고리로 갈수록 바닥과 고리의 밝기 차가 줄어든다." loading="lazy"></p>
+<p>두 번째 화면에서는 중심 쪽 몇 겹이 작은 무대처럼 떠오른다. 바깥 테를 한 번에 보여 주고 싶다면 첫 번째 설정이 어울린다. 관객이 중심에서 출발해 주변을 뒤늦게 발견하기를 바란다면 두 번째 설정에서 출발할 만하다. 고리 하나를 추가하지 않고도 보는 순서를 바꿀 수 있다.</p>
+<p>브라우저에서 좁은 경계, 넓은 경계, 다시 좁은 경계 순서로 전환해 840×640 PNG 세 장을 저장했다. 처음과 마지막 파일은 바이트까지 같았고 가운데 파일만 달랐다. 설치할 공간에서 시험할 때는 두 장을 같은 크기로 번갈아 띄워 보자. 몇 번째 고리에서 시선이 멈추는지 적어 두면, 다음에는 수치 하나를 어느 쪽으로 옮길지 결정하기 쉽다.</p>
+            </div>
+            <nav class="spec-list" style="margin-top:64px;" aria-label="Post navigation">
+                <a id="prev-post" href="/blog/posts/drawing-tidal-traces-with-threejs-dashes/" class="spec-row" style="text-decoration:none;"><span class="k">← PREV</span><span>물결은 어디서 끊겨 보일까, Three.js로 그리는 점선 바다</span></a>
+                <span></span>
+            </nav>
+        </article>
+    </main>
+    <!-- SHARED_FOOTER_START -->
+<footer class="dx-footer">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px;">
+            <img src="/dexa_logo_light.svg" alt="DEXA" style="height:48px;width:auto;">
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;border-top:1px solid var(--line);padding-top:32px;margin-bottom:32px;">
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Sitemap</h4>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted);">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/#studio">Studio</a></li>
+                    <li><a href="/#solutions">Solutions</a></li>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Legal</h4>
+                <ul style="list-style:none;margin:0;padding:0;">
+                    <!-- Placeholders -->
+                </ul>
+            </div>
+        </div>
+        <p class="dx-footer-note" style="margin:0;">
+            Where AI Meets Art.<br />
+            © 2025 DEXA. All rights reserved.<br />
+            (formerly ADX Worklab)
+        </p>
+    </footer>
+    <!-- SHARED_FOOTER_END -->
+    <script src="/blog/blog.js"></script>
+</body>
+</html>

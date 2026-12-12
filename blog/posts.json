@@ -1,5 +1,34 @@
 [
   {
+    "slug": "feathering-a-stage-light-in-threejs",
+    "file": "_built/feathering-a-stage-light-in-threejs.md",
+    "title": "빛의 가장자리는 어디까지 번질까, Three.js로 만든 작은 무대",
+    "description": "낮은 고리 일곱 개를 무대에 놓고 스포트라이트 한 개를 비춘다. Three.js에서 빛의 바깥 반지름을 고정한 채 가장자리의 밝기 변화만 조절하고, 같은 구도의 PNG 두 장으로 결과를 비교한다.",
+    "category": "Article",
+    "track": "media-art",
+    "trackLabel": "Media Art",
+    "tags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ],
+    "date": "2026-12-13",
+    "modified": "2026-12-13",
+    "thumbnail": "images/stage-penumbra-cover.png",
+    "author": "육대근",
+    "mediaArtCategory": "기술·제작",
+    "mediaArtCategorySlug": "technology-making",
+    "mediaArtTags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ]
+  },
+  {
     "slug": "drawing-tidal-traces-with-threejs-dashes",
     "file": "_built/drawing-tidal-traces-with-threejs-dashes.md",
     "title": "물결은 어디서 끊겨 보일까, Three.js로 그리는 점선 바다",

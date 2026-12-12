@@ -71,6 +71,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dexa.art/blog/posts/feathering-a-stage-light-in-threejs/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dexa.art/blog/posts/drawing-tidal-traces-with-threejs-dashes/</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.8</priority>
