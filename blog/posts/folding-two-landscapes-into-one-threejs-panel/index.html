@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>한 장에 두 풍경을 접어 넣는 법, Three.js 주름판 | DEXA Blog</title>
+    <meta name="description" content="왼쪽에서는 달밤, 오른쪽에서는 해질녘이 나타나는 주름판을 만든다. Three.js에서 두 풍경을 서로 다른 면에 인쇄하고, 카메라의 시점만 옮겨 그림이 바뀌는 원리를 확인한다." />
+    <link rel="canonical" href="https://dexa.art/blog/posts/folding-two-landscapes-into-one-threejs-panel/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="한 장에 두 풍경을 접어 넣는 법, Three.js 주름판" />
+    <meta property="og:description" content="왼쪽에서는 달밤, 오른쪽에서는 해질녘이 나타나는 주름판을 만든다. Three.js에서 두 풍경을 서로 다른 면에 인쇄하고, 카메라의 시점만 옮겨 그림이 바뀌는 원리를 확인한다." />
+    <meta property="og:url" content="https://dexa.art/blog/posts/folding-two-landscapes-into-one-threejs-panel/" />
+    <meta property="og:image" content="https://dexa.art/blog/images/folded-views-cover.png" />
+    <meta property="og:site_name" content="DEXA" />
+    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="article:modified_time" content="2026-12-14" />
+    <meta property="article:author" content="육대근" />
+    <meta property="article:tag" content="media-art" />
+    <meta property="article:tag" content="generative-art" />
+    <meta property="article:tag" content="creative-coding" />
+    <meta property="article:tag" content="threejs" />
+    <meta property="article:tag" content="AI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="한 장에 두 풍경을 접어 넣는 법, Three.js 주름판" />
+    <meta name="twitter:description" content="왼쪽에서는 달밤, 오른쪽에서는 해질녘이 나타나는 주름판을 만든다. Three.js에서 두 풍경을 서로 다른 면에 인쇄하고, 카메라의 시점만 옮겨 그림이 바뀌는 원리를 확인한다." />
+    <meta name="twitter:image" content="https://dexa.art/blog/images/folded-views-cover.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ko-KR","headline":"한 장에 두 풍경을 접어 넣는 법, Three.js 주름판","description":"왼쪽에서는 달밤, 오른쪽에서는 해질녘이 나타나는 주름판을 만든다. Three.js에서 두 풍경을 서로 다른 면에 인쇄하고, 카메라의 시점만 옮겨 그림이 바뀌는 원리를 확인한다.","image":"https://dexa.art/blog/images/folded-views-cover.png","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"육대근"},"publisher":{"@type":"Organization","name":"DEXA","logo":{"@type":"ImageObject","url":"https://dexa.art/dexa_logo.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dexa.art/blog/posts/folding-two-landscapes-into-one-threejs-panel/"},"articleSection":"Media Art","keywords":"media-art, generative-art, creative-coding, threejs, AI"}</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/dexa-theme.css" />
+</head>
+<body>
+    <!-- SHARED_NAV_START -->
+<nav class="dx-nav">
+        <a href="/" class="dx-nav-brand">
+            <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
+                <g stroke-linejoin="round">
+                    <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
+                    <path d="M60 20 79 53H41Z" fill="#17181B"></path>
+                    <path d="M36 57 55 90H17Z" fill="#17181B"></path>
+                    <path d="M84 57 103 90H65Z" fill="#FF5A1F"></path>
+                    <path d="M60 51 79 84H41Z" fill="#F5F1E6" stroke="#17181B" stroke-width="3.5"></path>
+                </g>
+            </svg>
+            <span class="wordmark">DEXA<span class="dot">.</span></span>
+            <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
+        </a>
+        <div class="dx-nav-links">
+            <a href="/">HOME</a>
+            <a href="/#studio">STUDIO</a>
+            <a href="/#solutions">SOLUTIONS</a>
+            <a href="/blog/" class="active" aria-current="page">BLOG</a>
+            <a href="/about-deck.html">ABOUT</a>
+            <a href="/#contact">CONTACT</a>
+        </div>
+        <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+    <!-- Mobile Navigation -->
+    <nav id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/">HOME</a>
+        <a href="/#studio">STUDIO</a>
+        <a href="/#solutions">SOLUTIONS</a>
+        <a href="/blog/" class="active" aria-current="page">BLOG</a>
+        <a href="/about-deck.html">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+    </nav>
+    <!-- SHARED_NAV_END -->
+    <main style="padding:128px 24px 96px;">
+        <article style="max-width:720px;margin:0 auto;">
+            <div style="margin-bottom:40px;">
+                <a href="/blog/" class="btn-ghost" style="padding-left:0;">← Back to Blog</a>
+                <div class="dx-meta" style="margin-top:20px;">
+                    <span class="dx-badge">Media Art</span>
+                    <span class="dx-date">Article · 2026.12.14</span>
+                </div>
+            </div>
+            <div class="prose">
+                <h1>한 장에 두 풍경을 접어 넣는 법, Three.js 주름판</h1>
+                <p style="color:var(--muted);font-size:17px;">왼쪽에서는 달밤, 오른쪽에서는 해질녘이 나타나는 주름판을 만든다. Three.js에서 두 풍경을 서로 다른 면에 인쇄하고, 카메라의 시점만 옮겨 그림이 바뀌는 원리를 확인한다.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;"><span class="dx-tag-chip">media-art</span><span class="dx-tag-chip">generative-art</span><span class="dx-tag-chip">creative-coding</span><span class="dx-tag-chip">threejs</span><span class="dx-tag-chip">AI</span></div>
+<p><img src="/blog/images/folded-views-cover.png" alt="청록색 달밤과 주황색 해질녘을 번갈아 인쇄한 접이식 종이 부조의 개념 일러스트" loading="lazy"></p>
+<p><em>표지는 GPT Image 2로 제작한 개념 일러스트다. 아래 세 이미지는 같은 Three.js 주름판을 실제로 렌더해 저장했다.</em></p>
+<p>복도를 걷다가 달이 해로 바뀌는 그림을 만났다고 하자. 두 걸음 되돌아가면 다시 밤이다. 그림을 바꾸는 스위치를 관객의 발걸음에 맡기려면 어떻게 만들까. 여기서는 종이를 병풍처럼 접은 부조를 만든다. 주름의 왼쪽을 향한 면에는 바다의 밤을, 오른쪽을 향한 면에는 산 너머의 저녁을 한 열씩 나누어 칠한다.</p>
+<p><img src="/blog/images/folded-views-front.png" alt="정면에서 본 주름판. 남색과 주황색 줄무늬 속에 왼쪽의 달과 오른쪽의 해가 동시에 보인다." loading="lazy"></p>
+<p>정면의 줄무늬는 두 그림 사이에 잠시 머무는 세 번째 장면이다. 달과 해를 서로 떨어진 곳에 둔 것도 그 때문이다. 눈이 줄무늬를 따라가다가 화면 양쪽에서 서로 다른 시간을 발견한다.</p>
+<h2>왜 마흔다섯 도에서 한 그림이 모일까</h2>
+<p>주름 하나를 위에서 보면 끝이 관객 쪽으로 튀어나온 산 모양이다. 가로 폭은 0.15, 중앙의 마루는 바닥보다 0.075만큼 앞에 놓는다. 한쪽 면에서 가로로 나아간 거리와 앞으로 나온 깊이가 같다. 각 면이 평평한 판과 이루는 각도가 45도가 되는 이유다.</p>
+<p>왼쪽 45도에서 보면 왼쪽을 향한 면은 카메라를 정면으로 마주한다. 다른 면은 시선과 나란해져 화면에 투영되는 가로 폭이 0이 된다. 이웃 주름의 왼쪽 면들이 그림 한 폭으로 이어진다. 오른쪽으로 가면 역할이 바뀐다. <strong>그림 데이터를 한 번 만들고 관찰 위치만 바꾼다</strong>는 것이 이 예제의 제작 조건이다.</p>
+<p><img src="/blog/images/folded-views-left.png" alt="왼쪽 45도에서 본 실행 화면. 남색 하늘에 밝은 달이 떠 있고 청록색 물결이 층을 이룬다." loading="lazy"></p>
+<p><a href="https://threejs.org/docs/pages/OrthographicCamera.html">정사영 카메라</a>를 택하면 화면 전체의 투영선이 평행하므로 모든 주름을 같은 각도에서 비교할 수 있다. 실제 복도에서 가까운 종이 부조를 보면 눈과 각 주름을 잇는 방향이 조금씩 다르다. 화면처럼 단번에 바뀌는 결과가 필요하다면 정사영이 좋은 출발점이다. 실제 설치를 구상한다면 나중에 관람 거리와 판의 폭을 바꿔 보면서 전환 구간을 따로 살펴볼 만하다.</p>
+<h2>두 장을 바꿔 끼우는 코드가 나오지 않도록</h2>
+<p>AI에게 “옆에서 보면 다른 그림을 보여 줘”라고만 하면 버튼으로 텍스처를 교체하는 답도 나올 수 있다. 주름판은 중간 시점에서 두 풍경이 한꺼번에 보여야 한다. 구현을 부탁할 때 그 장면을 검사 조건으로 건네면, 코드에서 어디를 들여다볼지 분명해진다.</p>
+<pre><code class="language-text">Three.js 0.187.0에서 삼각 단면을 가진 주름 40개를 가로로 이어 줘.
+왼쪽을 향한 면에는 달밤, 오른쪽을 향한 면에는 해질녘을 칠해.
+정면에서 두 그림의 열이 교대로 보이고, 좌우 45도에서는 각각 한 풍경이 모여야 해.
+버튼은 정사영 카메라의 시점만 옮겨. 버튼을 눌러도 기하와 색 배열은 다시 만들지 마.
+세 시점을 각각 PNG로 저장할 수 있게 해.</code></pre>
+<p>풍경도 작은 규칙으로 그릴 수 있다. 원 안쪽에 든 칸은 달이나 해의 색으로, 높이가 사인 곡선 아래에 있는 칸은 물결이나 산등성이의 색으로 채운다. 40열과 32행에 맞춰 칠하므로 둥근 해의 가장자리에 작은 계단이 남는다. 이 낮은 해상도를 유지하면 접힌 그림 조각이 모이는 과정이 잘 보인다. AI는 좌표와 색 배열을 만드는 코드를 돕고, 어떤 풍경을 양쪽에 숨길지는 작가가 정한다.</p>
+<p>세 파일을 한 폴더에 저장한다. Python 3가 설치된 환경에서 그 폴더를 <code>python3 -m http.server 8000</code>으로 열고, 인터넷에 연결된 WebGL 2 브라우저로 <code>http://localhost:8000</code>에 접속한다. 첫 파일 <code>index.html</code>은 지정 버전의 Three.js를 불러온다.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;두 풍경 주름판&lt;/title&gt;
+&lt;style&gt;
+  body { margin: 16px; background: #141c25; color: #f6e7c6; font: 16px sans-serif }
+  button { padding: 8px; margin: 0 4px 6px 0 }
+  output { display: block; margin: 5px 0 12px }
+  canvas { display: block; width: min(100%, 840px); height: auto }
+&lt;/style&gt;
+&lt;button data-angle=&quot;-45&quot;&gt;왼쪽&lt;/button&gt;&lt;button data-angle=&quot;0&quot;&gt;정면&lt;/button&gt;
+&lt;button data-angle=&quot;45&quot;&gt;오른쪽&lt;/button&gt;&lt;button id=&quot;save&quot;&gt;PNG 저장&lt;/button&gt;
+&lt;output aria-live=&quot;polite&quot;&gt;&lt;/output&gt;&lt;div id=&quot;view&quot;&gt;&lt;/div&gt;
+&lt;script type=&quot;importmap&quot;&gt;{&quot;imports&quot;:{&quot;three&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js&quot;}}&lt;/script&gt;
+&lt;script type=&quot;module&quot; src=&quot;app.mjs&quot;&gt;&lt;/script&gt;
+&lt;/html&gt;</code></pre>
+<p><code>panel.mjs</code>가 접힌 면과 색을 만든다. 각 칸의 사각 면을 삼각형 두 개로 나누고 삼각형의 세 꼭짓점에 같은 색을 준다. 이웃한 면이 공간에서 같은 모서리에 닿아도 서로 다른 색을 가질 수 있도록 꼭짓점 데이터를 따로 적는다. 달과 해의 식에서 가로 거리를 <code>Math.SQRT2</code>로 나누는 것은 45도 시점에서 판의 전체 가로 폭이 정면의 약 0.707배로 줄어드는 효과를 보정하기 위해서다. <a href="https://threejs.org/docs/pages/BufferGeometry.html">BufferGeometry 공식 문서</a> · <a href="https://threejs.org/docs/pages/Material.html">꼭짓점 색 속성</a></p>
+<pre><code class="language-javascript">import * as THREE from 'three';
+
+function night(x, y) {
+  if (Math.hypot((x + 1.25) / Math.SQRT2, y - 0.65) &lt; 0.42) return '#f7e6aa';
+  if (y &lt; -0.98 + 0.15 * Math.sin(1.8 * x)) return '#173d54';
+  if (y &lt; -0.62 + 0.18 * Math.sin(1.7 * x + 1)) return '#338889';
+  if (y &lt; -0.28 + 0.13 * Math.sin(1.4 * x)) return '#79c9bc';
+  return '#193754';
+}
+
+function sunset(x, y) {
+  if (Math.hypot((x - 1.16) / Math.SQRT2, y - 0.52) &lt; 0.53) return '#ffde85';
+  if (y &lt; -0.94 + 0.22 * Math.sin(x + 1.4)) return '#553448';
+  if (y &lt; -0.54 + 0.20 * Math.sin(x - 0.6)) return '#a55050';
+  if (y &lt; -0.05 + 0.24 * Math.sin(x + 0.5)) return '#cb7257';
+  return '#ec985e';
+}
+
+export function makePanel() {
+  const positions = [];
+  const colors = [];
+  const pitch = 6 / 40;
+  const rowHeight = 3 / 32;
+
+  function facet(x0, z0, x1, z1, y, color) {
+    const a = [x0, y, z0], b = [x1, y, z1];
+    const c = [x1, y + rowHeight, z1], d = [x0, y + rowHeight, z0];
+    const ink = new THREE.Color(color);
+    for (const vertex of [a, b, c, a, c, d]) {
+      positions.push(...vertex);
+      colors.push(ink.r, ink.g, ink.b);
+    }
+  }
+
+  for (let fold = 0; fold &lt; 40; fold++) {
+    const left = -3 + fold * pitch;
+    const ridge = left + pitch / 2;
+    for (let row = 0; row &lt; 32; row++) {
+      const y = -1.5 + row * rowHeight;
+      const sampleY = y + rowHeight / 2;
+      facet(left, 0, ridge, pitch / 2, y, night(ridge, sampleY));
+      facet(ridge, pitch / 2, left + pitch, 0, y, sunset(ridge, sampleY));
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  return new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true }));
+}
+
+export function pointCamera(camera, degrees) {
+  const angle = THREE.MathUtils.degToRad(degrees);
+  camera.position.set(8 * Math.sin(angle), 0, 8 * Math.cos(angle));
+  camera.lookAt(0, 0, 0);
+}</code></pre>
+<p><code>app.mjs</code>의 버튼은 판을 원점에 두고 카메라를 같은 반지름 위에서 옮긴다. 조명의 변화가 잉크색에 섞이지 않도록 조명을 받지 않는 재질을 썼다. <a href="https://threejs.org/docs/pages/MeshBasicMaterial.html">MeshBasicMaterial 공식 문서</a></p>
+<pre><code class="language-javascript">import * as THREE from 'three';
+import { makePanel, pointCamera } from './panel.mjs';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#141c25');
+scene.add(makePanel());
+const camera = new THREE.OrthographicCamera(-3.4, 3.4, 2.59, -2.59, 0.1, 30);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(840, 640, false);
+document.querySelector('#view').appendChild(renderer.domElement);
+let current = 0;
+
+function show(angle) {
+  current = angle;
+  pointCamera(camera, angle);
+  renderer.render(scene, camera);
+  document.querySelector('output').textContent = '카메라 ' + angle + '°';
+}
+for (const button of document.querySelectorAll('[data-angle]')) {
+  button.onclick = () =&gt; show(Number(button.dataset.angle));
+}
+document.querySelector('#save').onclick = () =&gt; {
+  const angle = current;
+  renderer.render(scene, camera);
+  renderer.domElement.toBlob(blob =&gt; {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'fold-' + angle + '.png';
+    link.click();
+    setTimeout(() =&gt; URL.revokeObjectURL(url), 1000);
+  });
+};
+show(0);</code></pre>
+<h2>한쪽 그림을 고르고, 정면으로 돌아온다</h2>
+<p><img src="/blog/images/folded-views-right.png" alt="오른쪽 45도에서 본 실행 화면. 주황 하늘 오른쪽에 노란 해가 있고 아래에는 적갈색 산등성이가 겹친다." loading="lazy"></p>
+<p>예제를 정면, 왼쪽, 오른쪽, 다시 정면 순서로 돌려 840×640 PNG 네 장을 저장했다. 왼쪽 파일에는 달의 밝은 크림색이 남고 해의 노란색은 사라졌다. 오른쪽에서는 그 반대였다. 마지막 정면 파일은 처음 파일과 바이트까지 같았다. 버튼을 눌러 풍경을 바꿔 그린 흔적 없이 관찰 위치만으로 두 장면을 오갈 수 있었다.</p>
+<p>자기 그림으로 바꿀 때는 색보다 먼저 <strong>두 그림에서 가장 먼저 읽힐 형태를 어디에 놓을지</strong> 골라 보자. 달과 해를 같은 자리에 두면 관객이 옆으로 움직일 때 한 물체의 시간이 바뀌는 듯하다. 서로 반대쪽에 두면 시선이 판을 가로지른다. 그 차이를 보고 싶을 때는 정면 버튼이 가장 유용하다.</p>
+            </div>
+            <nav class="spec-list" style="margin-top:64px;" aria-label="Post navigation">
+                <a id="prev-post" href="/blog/posts/feathering-a-stage-light-in-threejs/" class="spec-row" style="text-decoration:none;"><span class="k">← PREV</span><span>빛의 가장자리는 어디까지 번질까, Three.js로 만든 작은 무대</span></a>
+                <span></span>
+            </nav>
+        </article>
+    </main>
+    <!-- SHARED_FOOTER_START -->
+<footer class="dx-footer">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px;">
+            <img src="/dexa_logo_light.svg" alt="DEXA" style="height:48px;width:auto;">
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;border-top:1px solid var(--line);padding-top:32px;margin-bottom:32px;">
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Sitemap</h4>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted);">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/#studio">Studio</a></li>
+                    <li><a href="/#solutions">Solutions</a></li>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Legal</h4>
+                <ul style="list-style:none;margin:0;padding:0;">
+                    <!-- Placeholders -->
+                </ul>
+            </div>
+        </div>
+        <p class="dx-footer-note" style="margin:0;">
+            Where AI Meets Art.<br />
+            © 2025 DEXA. All rights reserved.<br />
+            (formerly ADX Worklab)
+        </p>
+    </footer>
+    <!-- SHARED_FOOTER_END -->
+    <script src="/blog/blog.js"></script>
+</body>
+</html>
