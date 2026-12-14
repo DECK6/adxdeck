@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 상담, 문의 유형마다 나아졌는데 전체 해결률은 왜 떨어졌을까 | DEXA Blog</title>
+    <meta name="description" content="AI 상담의 전체 해결률이 85%에서 59%로 떨어졌는데 두 문의 유형의 해결률은 모두 올랐습니다. 가상 상담표를 직접 계산해 문의 구성비가 바뀐 효과와 모델 비교에 쓸 수 있는 수치를 구분합니다." />
+    <link rel="canonical" href="https://dexa.art/blog/posts/when-the-case-mix-changes-ai-support-scores/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="AI 상담, 문의 유형마다 나아졌는데 전체 해결률은 왜 떨어졌을까" />
+    <meta property="og:description" content="AI 상담의 전체 해결률이 85%에서 59%로 떨어졌는데 두 문의 유형의 해결률은 모두 올랐습니다. 가상 상담표를 직접 계산해 문의 구성비가 바뀐 효과와 모델 비교에 쓸 수 있는 수치를 구분합니다." />
+    <meta property="og:url" content="https://dexa.art/blog/posts/when-the-case-mix-changes-ai-support-scores/" />
+    <meta property="og:image" content="https://dexa.art/blog/images/when-the-case-mix-changes-ai-support-scores-cover.png" />
+    <meta property="og:site_name" content="DEXA" />
+    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="article:modified_time" content="2026-12-14" />
+    <meta property="article:author" content="육대근" />
+    <meta property="article:tag" content="AI" />
+    <meta property="article:tag" content="evaluation" />
+    <meta property="article:tag" content="work-design" />
+    <meta property="article:tag" content="analytics" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI 상담, 문의 유형마다 나아졌는데 전체 해결률은 왜 떨어졌을까" />
+    <meta name="twitter:description" content="AI 상담의 전체 해결률이 85%에서 59%로 떨어졌는데 두 문의 유형의 해결률은 모두 올랐습니다. 가상 상담표를 직접 계산해 문의 구성비가 바뀐 효과와 모델 비교에 쓸 수 있는 수치를 구분합니다." />
+    <meta name="twitter:image" content="https://dexa.art/blog/images/when-the-case-mix-changes-ai-support-scores-cover.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ko-KR","headline":"AI 상담, 문의 유형마다 나아졌는데 전체 해결률은 왜 떨어졌을까","description":"AI 상담의 전체 해결률이 85%에서 59%로 떨어졌는데 두 문의 유형의 해결률은 모두 올랐습니다. 가상 상담표를 직접 계산해 문의 구성비가 바뀐 효과와 모델 비교에 쓸 수 있는 수치를 구분합니다.","image":"https://dexa.art/blog/images/when-the-case-mix-changes-ai-support-scores-cover.png","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"육대근"},"publisher":{"@type":"Organization","name":"DEXA","logo":{"@type":"ImageObject","url":"https://dexa.art/dexa_logo.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dexa.art/blog/posts/when-the-case-mix-changes-ai-support-scores/"},"articleSection":"AI · AX","keywords":"AI, evaluation, work-design, analytics"}</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/dexa-theme.css" />
+</head>
+<body>
+    <!-- SHARED_NAV_START -->
+<nav class="dx-nav">
+        <a href="/" class="dx-nav-brand">
+            <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
+                <g stroke-linejoin="round">
+                    <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
+                    <path d="M60 20 79 53H41Z" fill="#17181B"></path>
+                    <path d="M36 57 55 90H17Z" fill="#17181B"></path>
+                    <path d="M84 57 103 90H65Z" fill="#FF5A1F"></path>
+                    <path d="M60 51 79 84H41Z" fill="#F5F1E6" stroke="#17181B" stroke-width="3.5"></path>
+                </g>
+            </svg>
+            <span class="wordmark">DEXA<span class="dot">.</span></span>
+            <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
+        </a>
+        <div class="dx-nav-links">
+            <a href="/">HOME</a>
+            <a href="/#studio">STUDIO</a>
+            <a href="/#solutions">SOLUTIONS</a>
+            <a href="/blog/" class="active" aria-current="page">BLOG</a>
+            <a href="/about-deck.html">ABOUT</a>
+            <a href="/#contact">CONTACT</a>
+        </div>
+        <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+    <!-- Mobile Navigation -->
+    <nav id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/">HOME</a>
+        <a href="/#studio">STUDIO</a>
+        <a href="/#solutions">SOLUTIONS</a>
+        <a href="/blog/" class="active" aria-current="page">BLOG</a>
+        <a href="/about-deck.html">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+    </nav>
+    <!-- SHARED_NAV_END -->
+    <main style="padding:128px 24px 96px;">
+        <article style="max-width:720px;margin:0 auto;">
+            <div style="margin-bottom:40px;">
+                <a href="/blog/" class="btn-ghost" style="padding-left:0;">← Back to Blog</a>
+                <div class="dx-meta" style="margin-top:20px;">
+                    <span class="dx-badge">AI · AX</span>
+                    <span class="dx-date">Article · 2026.12.14</span>
+                </div>
+            </div>
+            <div class="prose">
+                <h1>AI 상담, 문의 유형마다 나아졌는데 전체 해결률은 왜 떨어졌을까</h1>
+                <p style="color:var(--muted);font-size:17px;">AI 상담의 전체 해결률이 85%에서 59%로 떨어졌는데 두 문의 유형의 해결률은 모두 올랐습니다. 가상 상담표를 직접 계산해 문의 구성비가 바뀐 효과와 모델 비교에 쓸 수 있는 수치를 구분합니다.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;"><span class="dx-tag-chip">AI</span><span class="dx-tag-chip">evaluation</span><span class="dx-tag-chip">work-design</span><span class="dx-tag-chip">analytics</span></div>
+<p><img src="/blog/images/when-the-case-mix-changes-ai-support-scores-cover.png" alt="두 쟁반에 색깔별 비율을 달리해 담은 상담 접수표를 표현한 개념 표지" loading="lazy"></p>
+<p><em>표지는 GPT Image 2로 제작한 개념 이미지입니다.</em></p>
+<p>월요일 아침, 상담팀장이 대시보드에서 <strong>85% → 59%</strong>를 본다. AI 상담의 자동 해결률이다. 마침 지난주에 답변 모델을 교체했다. 이전 버전으로 되돌리려는데, 옆자리 동료가 유형별 표를 펼친다. “배송 조회도, 주문 변경도 이번 주에 더 잘 풀렸는데요.”</p>
+<p>어느 쪽 숫자를 믿어야 할까? 두 사람이 본 숫자는 한 장의 접수표에서 나온다. 가상의 상담팀이 두 주 동안 각각 100건씩 받았다고 하자. 매번 접수 당시 문의 유형을 기록하고, 사람에게 이관하지 않고 처리한 뒤 7일 동안 같은 문제로 다시 연락이 없었던 건을 ‘해결’로 센다. 두 주 모두 그 7일이 지난 시점에 집계한다.</p>
+<h2>떨어진 전체 점수를 접수 건수로 되짚어 본다</h2>
+<div class="table-scroll"><table><thead><tr><th>접수 당시 문의 유형</th><th>지난주 해결 / 접수</th><th>지난주 해결률</th><th>이번 주 해결 / 접수</th><th>이번 주 해결률</th></tr></thead><tbody><tr><td>배송 조회</td><td>81 / 90</td><td>90%</td><td>19 / 20</td><td>95%</td></tr><tr><td>주문 변경</td><td>4 / 10</td><td>40%</td><td>40 / 80</td><td>50%</td></tr><tr><td>전체</td><td>85 / 100</td><td>85%</td><td>59 / 100</td><td>59%</td></tr></tbody></table></div>
+<p>첫 주에는 대부분이 배송 조회였다. 이미 출고한 주문의 배송 상태를 읽어 주는 문의여서 열 건 가운데 아홉 건을 자동으로 마쳤다. 이번 주에는 주문 변경이 80건이나 들어왔다. 변경 기한과 재고를 함께 확인해야 해서 이번 주에도 그중 절반만 자동으로 마쳤다. 두 유형 안에서 각각 5%포인트, 10%포인트 올랐지만, 전체에서는 해결 건수가 26건 줄었다.</p>
+<p>전체 해결률은 각 유형의 해결률에 <strong>그 주의 접수 비중</strong>을 곱해서 더한 값이다. 지난주 배송 조회의 비중은 90%, 이번 주는 20%다. 처리하기 쉬운 문의가 차지하던 자리를 어려운 문의가 채웠다. 전체와 하위 집단에서 비교 방향이 뒤집히는 이런 현상은 심프슨의 역설로 알려져 있다. <a href="https://plato.stanford.edu/entries/paradox-simpson/">스탠퍼드 철학백과의 심프슨의 역설 해설</a></p>
+<h2>두 주에 똑같이 50건씩 들어왔다면</h2>
+<p>모델 담당자는 다른 질문을 할 수 있다. “배송 조회와 주문 변경을 각각 50건씩 받았다고 가정하면, 어느 주의 처리 결과가 더 좋은가?” 여기서는 문의 구성을 한 가지로 고정하고 두 주에서 관측한 유형별 해결률을 적용한다.</p>
+<div class="table-scroll"><table><thead><tr><th>배송 조회 50%, 주문 변경 50%를 가정한 계산</th><th>고정 구성 해결률</th></tr></thead><tbody><tr><td>지난주 0.5 × 90% + 0.5 × 40%</td><td>65%</td></tr><tr><td>이번 주 0.5 × 95% + 0.5 × 50%</td><td>72.5%</td></tr></tbody></table></div>
+<p>이 가정에서는 7.5%포인트 높아진다. 72.5%는 이번 주 고객 100명 중 몇 명이 해결됐다는 보고에 쓸 수 없다. 공통 비중을 정해 비교하기 위해 계산한 값이다. 반반을 고른 이유도 두 줄을 손으로 검산하기 쉽기 때문이다. 다음 분기의 문의를 예상해 상담 인력을 배치한다면, 예상 접수 비중과 그 근거를 적고 그 비중으로 다시 계산하는 편이 맞다.</p>
+<p>두 집계는 파이썬에서도 같은 표로 재현할 수 있다. <code>statistics.fmean</code>의 <code>weights</code>에는 비중의 상대적인 크기를 넣는다. 아래에서 가중치 1과 1은 각각 절반이다. <a href="https://docs.python.org/3/library/statistics.html#statistics.fmean">Python 공식 문서의 가중평균 계산</a></p>
+<pre><code class="language-python">from statistics import fmean
+
+# 순서는 배송 조회, 주문 변경이다. 각 쌍은 (해결 건수, 접수 건수)다.
+weeks = {
+    &quot;지난주&quot;: [(81, 90), (4, 10)],
+    &quot;이번 주&quot;: [(19, 20), (40, 80)],
+}
+for week, groups in weeks.items():
+    rates = [done / total for done, total in groups]
+    observed = sum(done for done, _ in groups) / sum(n for _, n in groups)
+    fixed = fmean(rates, weights=[1, 1])
+    print(week, f&quot;{observed:.1%}&quot;, f&quot;{fixed:.1%}&quot;)</code></pre>
+<p>출력은 지난주 <code>85.0% 65.0%</code>, 이번 주 <code>59.0% 72.5%</code>다. 첫 열은 실제 접수 구성, 둘째 열은 두 주에 같은 문의 구성을 적용한 값이다.</p>
+<h2>월요일 회의에서 두 숫자를 어디에 쓸까</h2>
+<p><strong>상담 운영 회의</strong>에서는 59%를 남긴다. 자동으로 해결된 건은 59건이고, 남은 41건에는 이관·재문의 등 후속 처리가 필요한 사례가 섞여 있다. 무엇이 밀렸는지 알려면 주문 변경의 미해결 40건부터 펼쳐 볼 수 있다. 이번 주 고객이 실제로 겪은 부담은 공통 비중으로 계산해도 줄어들지 않는다.</p>
+<p><strong>모델 교체 회의</strong>에서는 65%와 72.5% 옆에 네 개의 분모를 같이 적는다. 지난주 주문 변경의 40%는 열 건 중 네 건이다. 한 건만 더 해결했어도 50%였을 만큼 표본이 작다. 같은 ‘주문 변경’ 안에서 난도가 달라졌거나 재고 조회 기능이 개선됐을 가능성도 남는다. 이 표로 확인한 것은 문의 유형의 구성 효과까지다. 모델을 유지할지 되돌릴지 결정하려면 <a href="/blog/posts/keep-question-pairs-together-when-comparing-ai-scores/">같은 질문으로 두 모델을 비교하는 평가</a>처럼 입력과 판정 기준을 맞춘 검사가 필요하다.</p>
+<p>대시보드에 공간이 한 줄뿐이라면 ‘지난주 대비 26%포인트 하락’ 뒤에 <strong>‘주문 변경 접수 10건 → 80건’</strong>을 붙여 보자. 운영자는 어디에 사람이 더 필요한지 볼 수 있고, 모델 담당자는 무엇을 같은 조건에 두고 다시 시험할지 알 수 있다.</p>
+            </div>
+            <aside class="panel-card" style="padding:24px;margin-top:40px;" aria-label="AX 실무 읽기 안내">
+                <span class="dx-kicker">AI · AX / NEXT STEP</span>
+                <h2 style="font-size:22px;margin:12px 0;">도구에서 업무 전환으로</h2>
+                <p style="color:var(--muted);line-height:1.7;">이 글의 주제를 업무 설계, 지식 관리, 자동화, 검증과 연결해 보세요. 특정 도구에 한정되지 않는 읽기 경로를 정리했습니다.</p>
+                <a class="btn-ghost" href="/blog/ax/">AX 실무 가이드 보기 →</a>
+            </aside>
+            <nav class="spec-list" style="margin-top:64px;" aria-label="Post navigation">
+                <a id="prev-post" href="/blog/posts/feathering-a-stage-light-in-threejs/" class="spec-row" style="text-decoration:none;"><span class="k">← PREV</span><span>빛의 가장자리는 어디까지 번질까, Three.js로 만든 작은 무대</span></a>
+                <a id="next-post" href="/blog/posts/folding-two-landscapes-into-one-threejs-panel/" class="spec-row" style="text-decoration:none;"><span>한 장에 두 풍경을 접어 넣는 법, Three.js 주름판</span><span class="k">NEXT →</span></a>
+            </nav>
+        </article>
+    </main>
+    <!-- SHARED_FOOTER_START -->
+<footer class="dx-footer">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px;">
+            <img src="/dexa_logo_light.svg" alt="DEXA" style="height:48px;width:auto;">
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;border-top:1px solid var(--line);padding-top:32px;margin-bottom:32px;">
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Sitemap</h4>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted);">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/#studio">Studio</a></li>
+                    <li><a href="/#solutions">Solutions</a></li>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Legal</h4>
+                <ul style="list-style:none;margin:0;padding:0;">
+                    <!-- Placeholders -->
+                </ul>
+            </div>
+        </div>
+        <p class="dx-footer-note" style="margin:0;">
+            Where AI Meets Art.<br />
+            © 2025 DEXA. All rights reserved.<br />
+            (formerly ADX Worklab)
+        </p>
+    </footer>
+    <!-- SHARED_FOOTER_END -->
+    <script src="/blog/blog.js"></script>
+</body>
+</html>

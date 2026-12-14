@@ -29,6 +29,25 @@
     ]
   },
   {
+    "slug": "when-the-case-mix-changes-ai-support-scores",
+    "file": "_built/when-the-case-mix-changes-ai-support-scores.md",
+    "title": "AI 상담, 문의 유형마다 나아졌는데 전체 해결률은 왜 떨어졌을까",
+    "description": "AI 상담의 전체 해결률이 85%에서 59%로 떨어졌는데 두 문의 유형의 해결률은 모두 올랐습니다. 가상 상담표를 직접 계산해 문의 구성비가 바뀐 효과와 모델 비교에 쓸 수 있는 수치를 구분합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "evaluation",
+      "work-design",
+      "analytics"
+    ],
+    "date": "2026-12-14",
+    "modified": "2026-12-14",
+    "thumbnail": "images/when-the-case-mix-changes-ai-support-scores-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "feathering-a-stage-light-in-threejs",
     "file": "_built/feathering-a-stage-light-in-threejs.md",
     "title": "빛의 가장자리는 어디까지 번질까, Three.js로 만든 작은 무대",
