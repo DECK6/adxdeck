@@ -1,5 +1,24 @@
 [
   {
+    "slug": "one-product-photo-needs-different-alt-text",
+    "file": "_built/one-product-photo-needs-different-alt-text.md",
+    "title": "AI가 쓴 컵 사진 설명, 세 곳에 그대로 써도 될까",
+    "description": "같은 컵 사진을 사용 설명, 이미지 링크, 글자가 붙은 링크에 놓아 봅니다. AI가 만든 사진 설명을 어디서 살리고, 어디서 바꾸고, 언제 대체 텍스트를 비워야 하는지 HTML 세 조각으로 확인합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "accessibility",
+      "creative-workflow",
+      "work-design"
+    ],
+    "date": "2026-12-15",
+    "modified": "2026-12-15",
+    "thumbnail": "images/one-product-photo-needs-different-alt-text-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "folding-two-landscapes-into-one-threejs-panel",
     "file": "_built/folding-two-landscapes-into-one-threejs-panel.md",
     "title": "한 장에 두 풍경을 접어 넣는 법, Three.js 주름판",
