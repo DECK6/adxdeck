@@ -3,6 +3,8 @@
 // a grade picker + per-grade story. No external dependencies. Facts and codes
 // live only inside "자세한 근거 보기" folds or 교사 모드; the default screen is prose.
 
+import {entries, studyPath, homeActivity} from "./haru.js";
+
 const DATA_URL = "./guide-data.json";
 
 // gapType → short parent-facing badge.
@@ -41,12 +43,13 @@ function clear(node) {
 function parseHash() {
   const raw = location.hash.replace(/^#/, "");
   const params = new URLSearchParams(raw);
-  return { grade: params.get("grade"), teacher: params.get("teacher") === "1" };
+  return { grade: params.get("grade"), entry: entries.find(item=>String(item.grade)===params.get("entry")), teacher: params.get("teacher") === "1" };
 }
 
-function writeHash(grade, teacher) {
+function writeHash(grade, teacher, entry) {
   const params = new URLSearchParams();
-  if (grade) params.set("grade", grade);
+  if (entry) params.set("entry", entry.grade);
+  else if (grade) params.set("grade", grade);
   if (teacher) params.set("teacher", "1");
   const next = params.toString();
   if (next !== location.hash.replace(/^#/, "")) location.hash = next ? `#${next}` : "";
@@ -55,10 +58,74 @@ function writeHash(grade, teacher) {
 // ---- home: grade picker -------------------------------------------------
 const SCHOOL_LABEL = { elementary: "초등학교", middle: "중학교", high: "고등학교" };
 
+function entryPicker() {
+  const intro = el("section", {class:"entrance",attrs:{"aria-labelledby":"prepare"}});
+  intro.append(el("h1", {attrs:{id:"prepare"}, text:"새 학교에 가면 뭐가 달라질까요?"}));
+  intro.append(el("p", {text:"입학할 학교를 골라 보세요. 오늘 집에서 해 볼 한 가지와 28일 준비 활동이 열려요."}));
+  const cards = el("nav", {class:"entrance-cards",attrs:{"aria-label":"입학 준비"}});
+  for (const item of entries) {
+    const card = el("a", {attrs:{href:entryHash(item)}});
+    card.append(el("img", {attrs:{src:"./"+item.art, alt:"", width:"660",height:"440"}}));
+    card.append(el("strong", {text:item.label + " →"}), el("span", {text:item.title}));
+    cards.append(card);
+  }
+  intro.append(cards);
+  return intro;
+}
+
+function entryHash(item) {
+  return "#entry="+item.grade+(parseHash().teacher?"&teacher=1":"");
+}
+
+function familyExercise(grade) {
+  const path = studyPath(grade.code);
+  const activity = homeActivity[grade.code];
+  const panel = el("section", {class:"home-task"});
+  panel.append(el("h2", {text:"오늘 아이에게 건넬 한마디"}),el("p",{text:"“"+activity.question+"”"}));
+  const links = el("nav", {class:"haru-links",attrs:{"aria-label":grade.label+" 하루배움"}});
+  links.append(el("a", {text:"366일 수업 보기", attrs:{href:path.year}}),el("a", {text:"혼자 문제 풀기",attrs:{href:path.practice}}));
+  if (path.entry) links.append(el("a", {text:path.entry.label+" 입학 준비",attrs:{href:entryHash(path.entry)}}));
+  panel.append(links);
+  return panel;
+}
+
+function renderEntry(item) {
+  const page = el("article", {class:"entrance-story"});
+  page.append(backBar(item.label));
+  page.append(el("p",{class:"grade-kicker",text:item.label+" · 오늘 해 볼 일"}));
+  page.append(el("h1", {class:"grade-headline",text:item.title}),el("p", {text:item.change}));
+  page.append(el("img", {attrs:{src:"./"+item.art,alt:item.alt,width:"660",height:"440"}}));
+  page.append(el("h2", {text:"먼저 아이와 해 보세요"}),el("p", {text:item.task}));
+  const prompt = el("section",{class:"story-prompt"});
+  prompt.append(el("h2",{text:"AI와 한 번 더 연습해 볼까요?"}));
+  prompt.append(el("p",{text:"문장을 복사해 평소 쓰는 AI 대화창에 붙여 넣으세요. AI가 익숙하지 않다면 부모님이 직접 읽고 물어보셔도 돼요."}));
+  const box = el("textarea",{attrs:{readonly:"", rows:"5","aria-label":"부모님이 사용할 질문"},text:item.prompt});
+  const copy = el("button",{attrs:{type:"button"},text:"문장 복사"});
+  const status = el("span",{attrs:{role:"status"}});
+  copy.addEventListener("click",async()=>{
+    try {
+      await window.navigator.clipboard.writeText(item.prompt);
+      status.textContent = "복사했어요.";
+    } catch {
+      box.focus();box.select();
+      status.textContent = "선택된 문장을 길게 눌러 복사하세요.";
+    }
+  });
+  prompt.append(box,copy,status,el("small",{text:"이름, 학교, 연락처는 적지 마세요. 실제 일정과 수업은 학교 안내에서 확인하세요."}));
+  page.append(prompt,el("h2",{text:"답을 들은 다음에는"}),el("p",{text:item.check}));
+  const links = el("nav",{class:"haru-links",attrs:{"aria-label":"하루배움으로 이어가기"}});
+  links.append(el("a",{attrs:{href:item.url},text:item.label+" 입학 준비 28일 →"}));
+  links.append(el("a",{attrs:{href:"https://dexa.art/haru/#year/"+item.grade},text:"입학 후 366일 수업"}));
+  links.append(el("a",{attrs:{href:"https://dexa.art/haru/reading/first-week.pdf#page="+item.page, target:"_blank",rel:"noopener"},text:"무료 일주일 PDF"}));
+  page.append(links);
+  return page;
+}
+
 function renderHome() {
   const wrap = el("section", { class: "home", attrs: { "aria-labelledby": "homeQuestion" } });
-  wrap.append(el("h1", { class: "home-question", attrs: { id: "homeQuestion" }, text: "자녀(학생)가 지금 몇 학년인가요?" }));
-  wrap.append(el("p", { class: "home-help", text: "학년을 고르면 그 시기에 무엇이 달라지는지, 무엇을 함께 살펴보면 좋을지 이야기로 안내합니다." }));
+  wrap.append(entryPicker());
+  wrap.append(el("h2", { class: "home-question", attrs: { id: "homeQuestion" }, text: "지금 몇 학년인가요?" }));
+  wrap.append(el("p", { class: "home-help", text: "다니고 있는 학년을 고르면 아이와 나눌 질문과 한 해 공부를 볼 수 있어요. 과목별 근거가 필요하면 교사 모드를 켜세요." }));
 
   const groups = { elementary: [], middle: [], high: [] };
   for (const code of guide.gradeOrder) groups[guide.grades[code].school].push(guide.grades[code]);
@@ -69,13 +136,13 @@ function renderHome() {
     const list = el("div", { class: "grade-buttons" });
     for (const grade of groups[school]) {
       const btn = el("button", {
-        class: `grade-btn${grade.isTransition ? " is-transition" : ""}`,
+        class: `grade-btn${grade.isTransition || grade.code==="e1" ? " is-transition" : ""}`,
         attrs: { type: "button", "data-grade": grade.code },
       });
       btn.append(el("span", { class: "grade-btn-label", text: grade.label }));
       btn.append(el("span", {
         class: "grade-btn-tag",
-        text: grade.isTransition ? "전환기" : "안정기",
+        text: grade.code==="e1"?"첫 학교 적응":grade.isTransition?"과목별 변화":"학년별 활동",
       }));
       btn.addEventListener("click", () => selectGrade(grade.code));
       list.append(btn);
@@ -100,11 +167,12 @@ function renderNonTransition(grade) {
   const sec = el("section", { class: "grade-screen" });
   sec.append(backBar(grade.label));
   sec.append(el("p", { class: "grade-kicker", text: grade.label }));
-  sec.append(el("h1", { class: "grade-headline", text: grade.headline }));
-  sec.append(el("p", { class: "grade-summary", text: grade.summary }));
+  sec.append(el("h1", { class: "grade-headline", text: homeActivity[grade.code].title }));
+  sec.append(familyExercise(grade));
+  if(grade.code.startsWith("h"))sec.append(el("p", {class:"grade-summary",text:"선택 과목과 이수 계획은 학교에서 받은 안내와 함께 확인해 보세요."}));
 
   const up = grade.upcoming;
-  if (up && up.previewGrades && up.previewGrades.length) {
+  if (grade.code!=="e1" && up && up.previewGrades && up.previewGrades.length) {
     const card = el("div", { class: "upcoming-card" });
     card.append(el("h2", { text: "다가올 전환 미리 보기" }));
     card.append(el("p", { text: `${up.label} 전환 시기의 안내를 참고할 수 있습니다.` }));
@@ -249,6 +317,7 @@ function renderTransition(grade) {
   sec.append(el("p", { class: "grade-kicker", text: `${grade.label} · ${grade.transitionLabel}` }));
   sec.append(el("h1", { class: "grade-headline", text: grade.headline }));
   sec.append(el("p", { class: "grade-summary", text: grade.summary }));
+  sec.append(familyExercise(grade));
   sec.append(el("p", { class: "subject-count-note", text: `과목 ${grade.subjects.length}개의 안내가 준비되어 있습니다. 궁금한 과목을 펼쳐 보세요.` }));
 
   const list = el("div", { class: "subject-list" });
@@ -259,13 +328,16 @@ function renderTransition(grade) {
 
 // ---- render dispatch ----------------------------------------------------
 function render() {
-  const { grade, teacher } = parseHash();
+  const { grade, teacher, entry } = parseHash();
   setTeacher(teacher, false);
 
   clear(els.main);
   if (els.loadState) els.loadState.remove();
 
-  if (!grade || !guide.grades[grade]) {
+  if (entry) {
+    els.main.append(renderEntry(entry));
+    document.title = entry.label+" · 전환기 길잡이";
+  } else if (!grade || !Object.hasOwn(guide.grades,grade)) {
     els.main.append(renderHome());
     document.title = "전환기 길잡이 · 학년별 안내";
   } else {
@@ -287,8 +359,8 @@ function setTeacher(on, propagate = true) {
   document.body.classList.toggle("teacher-mode", on);
   if (els.teacherMode) els.teacherMode.checked = on;
   if (propagate) {
-    const { grade } = parseHash();
-    writeHash(grade, on);
+    const { grade, entry } = parseHash();
+    writeHash(grade, on, entry);
   }
 }
 
@@ -303,8 +375,11 @@ async function boot() {
     clear(els.main);
     els.main.append(el("p", {
       class: "load-error",
-      text: "안내 데이터를 불러오지 못했습니다. 서버(bun run serve)를 통해 다시 접속해 주세요.",
+      text: "학년별 안내를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.",
     }));
+    const retry = el("button", {class:"back-btn",attrs:{type:"button"},text:"다시 시도"});
+    retry.addEventListener("click",()=>location.reload());
+    els.main.append(retry,el("p",{},el("a",{attrs:{href:"https://dexa.art/haru/#parents"},text:"하루배움에서 학년별 자료 보기"})));
     return;
   }
 

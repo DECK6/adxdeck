@@ -99,19 +99,19 @@
   },
   "generatedFrom": {
     "elementary": {
-      "dataRelease": "kr-full-depth-v0.4",
-      "manifestSha256": "2e3faba55095a2db43652254128fcbd1aef392c68b0b551f91c055bb6a550d43"
+      "dataRelease": "kr-full-depth-v0.5",
+      "manifestSha256": "6acfd08bcbddfc8a89cc7a0dc78b27c55d0e9bfd56a7248d152e07735de0a6f7"
     },
     "secondary": {
       "manifestSha256": {
-        "bridges": "878641323bbf9a43b8f8181f5ee5dabe65ac5d7293aa6658644aee4a96c364ff",
-        "high": "921176b6cd10aaaea228feedeba9f3b686809208fe0637b92f8a82bd8121a3c3",
-        "middle": "e2f293735ff8c42c9dd46f88ba160eeb7d3d57fc867e669a0ebf4e793141002e"
+        "bridges": "3b1341280ce7c6779bc04913bfc00261c55dd1cf853e5542b53bbafc61954831",
+        "high": "77b368083e1a723912cffa01b013ab16666a398a492ed3d46394f54e05bef994",
+        "middle": "1554830d214bd8d251fa55ec7811fb26d2360f9a8acbe53aa557e882e8dfbc1a"
       },
       "releases": {
-        "bridges": "kr-2022-middle-high-bridge-v0.5.0-candidate",
-        "high": "kr-2022-high-v0.5.0-candidate",
-        "middle": "kr-2022-middle-v0.5.0-candidate"
+        "bridges": "kr-2022-middle-high-bridge-v0.6.0-candidate",
+        "high": "kr-2022-high-v0.6.0-candidate",
+        "middle": "kr-2022-middle-v0.6.0-candidate"
       }
     }
   },
@@ -141,7 +141,7 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책9 과학과 교육과정 과학과 사회 내용 체계표 p.11",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "생활 속에서 실천할 수 있는 다 양한 사례를 공유 - 개념 확인",
+              "elementaryLabel": "생활 속에서 실천할 수 있는 다양한 사례를 공유 - 개념 확인",
               "elementaryTopicId": "kr.mt.science.science-society.resources-energy.g6-08-03.concept",
               "middleCode": "9과01-03",
               "page": 11,
@@ -276,7 +276,7 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책9 과학과 교육과정 물질 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "용해 현상의 의미를 알고, 용질의 종류와 물의 온도에 따라 물에 녹는 용질의 양이 달라 짐을 비교 - 개념 확인",
+              "elementaryLabel": "용해 현상의 의미를 알고, 용질의 종류와 물의 온도에 따라 물에 녹는 용질의 양이 달라짐을 비교 - 개념 확인",
               "elementaryTopicId": "kr.mt.science.matter.dissolving-solution.g6-03-01.concept",
               "middleCode": "9과08-01",
               "page": 8,
@@ -828,7 +828,7 @@
             {
               "basis": "교육부 고시 제2022-33호 별책5 국어과 교육과정 듣기⋅말하기 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "궁금한 내용을 질문하며 적극적으로 듣고 말하기 - 담화 상황과 목적 파악",
+              "elementaryLabel": "주제에서 알고 싶은 점을 물으며 적극적으로 주고받기 - 담화 상황과 목적 파악",
               "elementaryTopicId": "kr.mt.korean.listening-speaking.5-6.6guk0103.01",
               "middleCode": "9국01-05",
               "page": 7,
@@ -873,8 +873,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책5 국어과 교육과정 읽기 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "글 구조를 고려해 주제·주장을 파악하고 요약하기 - 글자·어휘·문장 단서 확인",
-              "elementaryTopicId": "kr.mt.korean.reading.5-6.6guk0201.01",
+              "elementaryLabel": "글 구조를 고려해 주제·주장을 파악하고 요약하기 - 중심 내용과 구조 파악",
+              "elementaryTopicId": "kr.mt.korean.reading.5-6.6guk0201.02",
               "middleCode": "9국02-02",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.cc94e1ebd50c9cde24b7"
@@ -882,8 +882,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책5 국어과 교육과정 읽기 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "문맥으로 생략·함축 내용을 추론하기 - 글자·어휘·문장 단서 확인",
-              "elementaryTopicId": "kr.mt.korean.reading.5-6.6guk0202.01",
+              "elementaryLabel": "문맥으로 생략·함축 내용을 추론하기 - 중심 내용과 구조 파악",
+              "elementaryTopicId": "kr.mt.korean.reading.5-6.6guk0202.02",
               "middleCode": "9국02-03",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.5552c0c0f9ed180dc41e"
@@ -891,8 +891,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책5 국어과 교육과정 읽기 내용 체계표 p.8",
               "elementaryGradeBand": "3-4",
-              "elementaryLabel": "글과 자료 출처의 믿을 만함 판단 - 글자·어휘·문장 단서 확인",
-              "elementaryTopicId": "kr.mt.korean.reading.3-4.4guk0205.01",
+              "elementaryLabel": "글과 자료 출처의 믿을 만함 판단 - 중심 내용과 구조 파악",
+              "elementaryTopicId": "kr.mt.korean.reading.3-4.4guk0205.02",
               "middleCode": "9국02-04",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.f270da98aed89a82bbdc"
@@ -900,8 +900,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책5 국어과 교육과정 읽기 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "내용 타당성과 표현 적절성 평가하기 - 글자·어휘·문장 단서 확인",
-              "elementaryTopicId": "kr.mt.korean.reading.5-6.6guk0203.01",
+              "elementaryLabel": "내용 타당성과 표현 적절성 평가하기 - 중심 내용과 구조 파악",
+              "elementaryTopicId": "kr.mt.korean.reading.5-6.6guk0203.02",
               "middleCode": "9국02-04",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.2c4c00d45342ecac33fa"
@@ -909,8 +909,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책5 국어과 교육과정 읽기 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "여러 관점의 글을 문제 해결에 활용하기 - 글자·어휘·문장 단서 확인",
-              "elementaryTopicId": "kr.mt.korean.reading.5-6.6guk0204.01",
+              "elementaryLabel": "여러 관점의 글을 문제 해결에 활용하기 - 중심 내용과 구조 파악",
+              "elementaryTopicId": "kr.mt.korean.reading.5-6.6guk0204.02",
               "middleCode": "9국02-06",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.69f5aba77dbe906fa6d4"
@@ -1274,8 +1274,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 인간 발달과 주도적 삶 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "아동기 발달과 성장 조건 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.human-development-self-directed-life.5-6.0101.practice",
+              "elementaryLabel": "아동기 발달과 성장 조건 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.human-development-self-directed-life.5-6.0101.concept",
               "middleCode": "9기가01-01",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.cebfb9d58992d9f2d759"
@@ -1283,8 +1283,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 인간 발달과 주도적 삶 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "균형 잡힌 식사와 식습관 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.human-development-self-directed-life.5-6.0104.practice",
+              "elementaryLabel": "균형 잡힌 식사와 식습관 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.human-development-self-directed-life.5-6.0104.concept",
               "middleCode": "9기가01-03",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.caa644e907cd549dce0f"
@@ -1292,8 +1292,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 인간 발달과 주도적 삶 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "옷의 기능과 적절한 옷차림 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.human-development-self-directed-life.5-6.0105.practice",
+              "elementaryLabel": "옷의 기능과 적절한 옷차림 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.human-development-self-directed-life.5-6.0105.concept",
               "middleCode": "9기가01-04",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.424752e013442ea55062"
@@ -1301,8 +1301,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 인간 발달과 주도적 삶 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "진로 발달과 주도적 탐색 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.human-development-self-directed-life.5-6.0107.practice",
+              "elementaryLabel": "진로 발달과 주도적 탐색 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.human-development-self-directed-life.5-6.0107.concept",
               "middleCode": "9기가01-07",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.73ad8a279ed1bb2ab7a1"
@@ -1310,8 +1310,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 생활환경과 지속가능한 선택 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "생활자원 제한성과 사용 가치 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.life-environment-sustainable-choice.5-6.0201.practice",
+              "elementaryLabel": "생활자원 제한성과 사용 가치 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.life-environment-sustainable-choice.5-6.0201.concept",
               "middleCode": "9기가02-01",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.1592793e682f84430a1b"
@@ -1319,8 +1319,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 생활환경과 지속가능한 선택 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "식재료 생산과 선택 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.life-environment-sustainable-choice.5-6.0204.practice",
+              "elementaryLabel": "식재료 생산과 선택 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.life-environment-sustainable-choice.5-6.0204.concept",
               "middleCode": "9기가02-03",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.76a262380bebd2b8a5f8"
@@ -1328,8 +1328,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 생활환경과 지속가능한 선택 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "간식과 식사 마련 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.life-environment-sustainable-choice.5-6.0205.practice",
+              "elementaryLabel": "간식과 식사 마련 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.life-environment-sustainable-choice.5-6.0205.concept",
               "middleCode": "9기가02-04",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.618f0b2e0024b30e19b6"
@@ -1337,8 +1337,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 생활환경과 지속가능한 선택 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "의생활 용품 구성 과정 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.life-environment-sustainable-choice.5-6.0207.practice",
+              "elementaryLabel": "의생활 용품 구성 과정 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.life-environment-sustainable-choice.5-6.0207.concept",
               "middleCode": "9기가02-05",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.51632c261fdf959adb48"
@@ -1346,8 +1346,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 생활환경과 지속가능한 선택 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "생활공간 정리와 위생 관리 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.life-environment-sustainable-choice.5-6.0210.practice",
+              "elementaryLabel": "생활공간 정리와 위생 관리 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.life-environment-sustainable-choice.5-6.0210.concept",
               "middleCode": "9기가02-08",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.433891dbbd1b6cddf219"
@@ -1355,8 +1355,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 생활환경과 지속가능한 선택 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "생태 지향 의식주 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.life-environment-sustainable-choice.5-6.0211.practice",
+              "elementaryLabel": "생태 지향 의식주 생활 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.life-environment-sustainable-choice.5-6.0211.concept",
               "middleCode": "9기가02-10",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.c236ff954bc7daca55f9"
@@ -1364,8 +1364,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 기술적 문제해결과 혁신 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "발명사고와 기술적 문제 해결 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.technological-problem-solving-innovation.5-6.0302.practice",
+              "elementaryLabel": "발명사고와 기술적 문제 해결 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.technological-problem-solving-innovation.5-6.0302.concept",
               "middleCode": "9기가03-03",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.d06b6ba3016f4c6ffcc7"
@@ -1373,8 +1373,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 기술적 문제해결과 혁신 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "발명 의미와 기술 가치 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.technological-problem-solving-innovation.5-6.0301.practice",
+              "elementaryLabel": "발명 의미와 기술 가치 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.technological-problem-solving-innovation.5-6.0301.concept",
               "middleCode": "9기가03-05",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.ea0e90bb5febd2101491"
@@ -1382,8 +1382,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 기술적 문제해결과 혁신 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "특허와 지식재산권 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.technological-problem-solving-innovation.5-6.0303.practice",
+              "elementaryLabel": "특허와 지식재산권 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.technological-problem-solving-innovation.5-6.0303.concept",
               "middleCode": "9기가03-06",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.0eb9de92e2b107c41dbb"
@@ -1391,8 +1391,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 기술적 문제해결과 혁신 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "수송 의미와 발달 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.technological-problem-solving-innovation.5-6.0304.practice",
+              "elementaryLabel": "수송 의미와 발달 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.technological-problem-solving-innovation.5-6.0304.concept",
               "middleCode": "9기가03-12",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.9f7920a704ef41f45067"
@@ -1400,8 +1400,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 기술적 문제해결과 혁신 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "친환경 수송 시제품 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.technological-problem-solving-innovation.5-6.0305.practice",
+              "elementaryLabel": "친환경 수송 시제품 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.technological-problem-solving-innovation.5-6.0305.concept",
               "middleCode": "9기가03-13",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.589e5d52991b88b9a3cb"
@@ -1409,8 +1409,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 지속가능한 기술과 융합 내용 체계표 p.10",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "친환경 건설 구조물 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.sustainable-technology-convergence.5-6.0401.practice",
+              "elementaryLabel": "친환경 건설 구조물 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.sustainable-technology-convergence.5-6.0401.concept",
               "middleCode": "9기가04-01",
               "page": 10,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.62079e262f0ec998f392"
@@ -1418,8 +1418,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 지속가능한 기술과 융합 내용 체계표 p.10",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "디지털 기기와 콘텐츠 저작 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.sustainable-technology-convergence.5-6.0402.practice",
+              "elementaryLabel": "디지털 기기와 콘텐츠 저작 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.sustainable-technology-convergence.5-6.0402.concept",
               "middleCode": "9기가04-05",
               "page": 10,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.5ebb07eceaeab90e8a56"
@@ -1427,8 +1427,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 지속가능한 기술과 융합 내용 체계표 p.10",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "로봇 종류와 작동 원리 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.sustainable-technology-convergence.5-6.0405.practice",
+              "elementaryLabel": "로봇 종류와 작동 원리 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.sustainable-technology-convergence.5-6.0405.concept",
               "middleCode": "9기가04-09",
               "page": 10,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.15037c28617deb1a298f"
@@ -1436,8 +1436,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 지속가능한 기술과 융합 내용 체계표 p.10",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "로봇 코딩과 융합 기술 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.sustainable-technology-convergence.5-6.0406.practice",
+              "elementaryLabel": "로봇 코딩과 융합 기술 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.sustainable-technology-convergence.5-6.0406.concept",
               "middleCode": "9기가04-09",
               "page": 10,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.72ad426292f02769a1f9"
@@ -1445,8 +1445,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 지속가능한 기술과 융합 내용 체계표 p.10",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "동식물 자원과 생명기술 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.sustainable-technology-convergence.5-6.0407.practice",
+              "elementaryLabel": "동식물 자원과 생명기술 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.sustainable-technology-convergence.5-6.0407.concept",
               "middleCode": "9기가04-11",
               "page": 10,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.098562fdd31eb9d8167d"
@@ -1923,8 +1923,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 미적 체험 내용 체계표 p.6",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "여러 감각과 매체로 자신과 대상 탐색하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0101.make",
+              "elementaryLabel": "여러 감각과 매체로 자신과 대상 탐색하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0101.understand",
               "middleCode": "9미01-01",
               "page": 6,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.4608ada664357f275376"
@@ -1932,8 +1932,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 미적 체험 내용 체계표 p.6",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "환경과 상호 작용하며 새로운 의미 발견하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0103.make",
+              "elementaryLabel": "환경과 상호 작용하며 새로운 의미 발견하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0103.understand",
               "middleCode": "9미01-01",
               "page": 6,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.a24c0a6a1be03aafa996"
@@ -1941,8 +1941,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 미적 체험 내용 체계표 p.6",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "이미지의 의미를 비판적으로 이해하고 활용하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0104.make",
+              "elementaryLabel": "이미지의 의미를 비판적으로 이해하고 활용하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0104.understand",
               "middleCode": "9미01-02",
               "page": 6,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.a206b5469da78fd4950c"
@@ -1950,8 +1950,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 미적 체험 내용 체계표 p.6",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "이미지의 의미를 비판적으로 이해하고 활용하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0104.make",
+              "elementaryLabel": "이미지의 의미를 비판적으로 이해하고 활용하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0104.understand",
               "middleCode": "9미01-03",
               "page": 6,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.838644c17765155451b8"
@@ -1959,8 +1959,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 미적 체험 내용 체계표 p.6",
               "elementaryGradeBand": "3-4",
-              "elementaryLabel": "생활 속 미술의 특징과 역할 발견하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.3-4.4mi0104.make",
+              "elementaryLabel": "생활 속 미술의 특징과 역할 발견하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.3-4.4mi0104.understand",
               "middleCode": "9미01-04",
               "page": 6,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.3ddbcabecce6b9a9a22e"
@@ -1968,8 +1968,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 표현 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "여러 아이디어를 연결해 표현 주제로 발전시키기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0201.make",
+              "elementaryLabel": "여러 아이디어를 연결해 표현 주제로 발전시키기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0201.understand",
               "middleCode": "9미02-01",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.9a2f35eaebd5897b6713"
@@ -1977,8 +1977,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 표현 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "디지털 매체를 포함한 재료와 용구를 작품에 활용하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0202.make",
+              "elementaryLabel": "디지털 매체를 포함한 재료와 용구를 작품에 활용하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0202.understand",
               "middleCode": "9미02-02",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.854ab7ca4f9e8dfd1a21"
@@ -1986,8 +1986,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 표현 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "디지털 매체를 포함한 재료와 용구를 작품에 활용하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0202.make",
+              "elementaryLabel": "디지털 매체를 포함한 재료와 용구를 작품에 활용하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0202.understand",
               "middleCode": "9미02-03",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.ac07840c0ab3a0c9416a"
@@ -1995,8 +1995,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 표현 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "조형 요소의 어울림과 조형 원리를 주제에 연결하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0203.make",
+              "elementaryLabel": "조형 요소의 어울림과 조형 원리를 주제에 연결하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0203.understand",
               "middleCode": "9미02-03",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.088b45421f28d30c2b42"
@@ -2004,8 +2004,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 표현 내용 체계표 p.7",
               "elementaryGradeBand": "3-4",
-              "elementaryLabel": "표현 의도를 담아 작품을 제작하고 소중히 여기기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.3-4.4mi0204.make",
+              "elementaryLabel": "표현 의도를 담아 작품을 제작하고 소중히 여기기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.3-4.4mi0204.understand",
               "middleCode": "9미02-04",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.4490e46ac5e9d120aea1"
@@ -2013,8 +2013,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 표현 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "표현 과정을 돌아보며 작품 발전시키기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0204.make",
+              "elementaryLabel": "표현 과정을 돌아보며 작품 발전시키기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0204.understand",
               "middleCode": "9미02-05",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.ccf71b5fb3a737a4611c"
@@ -2022,8 +2022,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 감상 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "작품을 시대적·지역적 배경과 연결해 이해하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0301.make",
+              "elementaryLabel": "작품을 시대적·지역적 배경과 연결해 이해하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0301.understand",
               "middleCode": "9미03-01",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.2424277f98bfb3492e36"
@@ -2031,8 +2031,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 감상 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "작품의 내용과 형식을 분석해 특징 설명하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0302.make",
+              "elementaryLabel": "작품의 내용과 형식을 분석해 특징 설명하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0302.understand",
               "middleCode": "9미03-02",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.ca5cdc947ea609ed2b1a"
@@ -2040,8 +2040,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 감상 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "여러 감상 방법을 활용하고 다른 관점 존중하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0304.make",
+              "elementaryLabel": "여러 감상 방법을 활용하고 다른 관점 존중하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0304.understand",
               "middleCode": "9미03-03",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.2eb960fae006c0e79ce7"
@@ -2049,8 +2049,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 감상 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "공동체 미술 문화 활동에 참여하고 경험 공유하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0303.make",
+              "elementaryLabel": "공동체 미술 문화 활동에 참여하고 경험 공유하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0303.understand",
               "middleCode": "9미03-04",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.4026c680463d5fa4d6db"
@@ -2058,8 +2058,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책13 미술과 교육과정 감상 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "여러 감상 방법을 활용하고 다른 관점 존중하기 — 재료와 방법 적용",
-              "elementaryTopicId": "kr.mt.art.5-6.6mi0304.make",
+              "elementaryLabel": "여러 감상 방법을 활용하고 다른 관점 존중하기 — 관찰과 이해",
+              "elementaryTopicId": "kr.mt.art.5-6.6mi0304.understand",
               "middleCode": "9미03-04",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.d3e092942f9efc83bb53"
@@ -3860,174 +3860,174 @@
           "gapScore": 49,
           "linkedEvidence": [
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 수와 연산 내용 체계표 p.13",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 수와 연산 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수01-05] 약수와 배수 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.number-operations.g5-6.s6-01-05.application",
+              "elementaryLabel": "[6수01-05] 약수와 배수 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.number-operations.g5-6.s6-01-05.concept",
               "middleCode": "9수01-01",
-              "page": 13,
+              "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.09bffeefb7bb4d2a6062"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 성취기준 해설 p.39",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 성취기준 해설 p.33",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수01-04] 약수와 배수 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.number-operations.g5-6.s6-01-04.application",
+              "elementaryLabel": "[6수01-04] 약수와 배수 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.number-operations.g5-6.s6-01-04.concept",
               "middleCode": "9수01-02",
-              "page": 39,
+              "page": 33,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.eeb27b824710f69c4aca"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 성취기준 해설 p.39",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 성취기준 해설 p.33",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수01-05] 약수와 배수 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.number-operations.g5-6.s6-01-05.application",
+              "elementaryLabel": "[6수01-05] 약수와 배수 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.number-operations.g5-6.s6-01-05.concept",
               "middleCode": "9수01-02",
-              "page": 39,
+              "page": 33,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.c5af5e80b01f08d84486"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 수와 연산 내용 체계표 p.13",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 수와 연산 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수01-11] 분수의 곱셈과 나눗셈 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.number-operations.g5-6.s6-01-11.application",
+              "elementaryLabel": "[6수01-11] 분수의 곱셈과 나눗셈 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.number-operations.g5-6.s6-01-11.concept",
               "middleCode": "9수01-03",
-              "page": 13,
+              "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.5ce33ae5f3528600b356"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 변화와 관계 내용 체계표 p.14",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 변화와 관계 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수02-01] 대응 관계 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.change-relationships.g5-6.s6-02-01.application",
+              "elementaryLabel": "[6수02-01] 대응 관계 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.change-relationships.g5-6.s6-02-01.concept",
               "middleCode": "9수02-01",
-              "page": 14,
+              "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.c16ae285a87d003622fd"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 변화와 관계 내용 체계표 p.14",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 변화와 관계 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수02-05] 비례식과 비례배분 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.change-relationships.g5-6.s6-02-05.application",
+              "elementaryLabel": "[6수02-05] 비례식과 비례배분 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.change-relationships.g5-6.s6-02-05.concept",
               "middleCode": "9수02-01",
-              "page": 14,
+              "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.119e61faa1c6f975a461"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 변화와 관계 내용 체계표 p.14",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 변화와 관계 내용 체계표 p.8",
               "elementaryGradeBand": "3-4",
-              "elementaryLabel": "[4수02-03] 등호와 동치 관계 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.change-relationships.g3-4.s4-02-03.application",
+              "elementaryLabel": "[4수02-03] 등호와 동치 관계 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.change-relationships.g3-4.s4-02-03.concept",
               "middleCode": "9수02-03",
-              "page": 14,
+              "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.09a1d1ccd2a4a66e87d9"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 변화와 관계 내용 체계표 p.14",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 변화와 관계 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수02-01] 대응 관계 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.change-relationships.g5-6.s6-02-01.application",
+              "elementaryLabel": "[6수02-01] 대응 관계 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.change-relationships.g5-6.s6-02-01.concept",
               "middleCode": "9수02-05",
-              "page": 14,
+              "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.d57bc757a45f1219d6d0"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.15",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.9",
               "elementaryGradeBand": "3-4",
-              "elementaryLabel": "[4수03-03] 도형의 기초 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.geometry-measurement.g3-4.s4-03-03.application",
+              "elementaryLabel": "[4수03-03] 도형의 기초 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.geometry-measurement.g3-4.s4-03-03.concept",
               "middleCode": "9수03-01",
-              "page": 15,
+              "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.77116b075139abe72065"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.15",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수03-02] 합동과 대칭 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.geometry-measurement.g5-6.s6-03-02.application",
+              "elementaryLabel": "[6수03-02] 합동과 대칭 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.geometry-measurement.g5-6.s6-03-02.concept",
               "middleCode": "9수03-03",
-              "page": 15,
+              "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.eae158a2082b2741f774"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.15",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.9",
               "elementaryGradeBand": "3-4",
-              "elementaryLabel": "[4수03-12] 다각형 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.geometry-measurement.g3-4.s4-03-12.application",
+              "elementaryLabel": "[4수03-12] 다각형 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.geometry-measurement.g3-4.s4-03-12.concept",
               "middleCode": "9수03-05",
-              "page": 15,
+              "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.4a762f5d67b1eca5d8a9"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.15",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수03-16] 원주율과 원의 넓이 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.geometry-measurement.g5-6.s6-03-16.application",
+              "elementaryLabel": "[6수03-16] 원주율과 원의 넓이 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.geometry-measurement.g5-6.s6-03-16.concept",
               "middleCode": "9수03-05",
-              "page": 15,
+              "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.61681bb34dc853b722fa"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.15",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수03-06] 각기둥과 각뿔 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.geometry-measurement.g5-6.s6-03-06.application",
+              "elementaryLabel": "[6수03-06] 각기둥과 각뿔 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.geometry-measurement.g5-6.s6-03-06.concept",
               "middleCode": "9수03-07",
-              "page": 15,
+              "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.8c4cc38b2ed5b3b667d8"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.15",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수03-08] 원기둥, 원뿔, 구 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.geometry-measurement.g5-6.s6-03-08.application",
+              "elementaryLabel": "[6수03-08] 원기둥, 원뿔, 구 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.geometry-measurement.g5-6.s6-03-08.concept",
               "middleCode": "9수03-07",
-              "page": 15,
+              "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.9130bff324347f9753cc"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.15",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 도형과 측정 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수03-19] 입체도형의 겉넓이와 부피 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.geometry-measurement.g5-6.s6-03-19.application",
+              "elementaryLabel": "[6수03-19] 입체도형의 겉넓이와 부피 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.geometry-measurement.g5-6.s6-03-19.concept",
               "middleCode": "9수03-07",
-              "page": 15,
+              "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.c881349f6c72530c110e"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 자료와 가능성 내용 체계표 p.16",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 자료와 가능성 내용 체계표 p.10",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수04-03] 자료의 수집과 정리 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.data-probability.g5-6.s6-04-03.application",
+              "elementaryLabel": "[6수04-03] 자료의 수집과 정리 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.data-probability.g5-6.s6-04-03.concept",
               "middleCode": "9수04-01",
-              "page": 16,
+              "page": 10,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.8d858289c03bcfe8535b"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 자료와 가능성 내용 체계표 p.16",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 자료와 가능성 내용 체계표 p.10",
               "elementaryGradeBand": "3-4",
-              "elementaryLabel": "[4수04-03] 자료의 수집과 정리 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.data-probability.g3-4.s4-04-03.application",
+              "elementaryLabel": "[4수04-03] 자료의 수집과 정리 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.data-probability.g3-4.s4-04-03.concept",
               "middleCode": "9수04-02",
-              "page": 16,
+              "page": 10,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.485ce22b5091a27fc655"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 자료와 가능성 내용 체계표 p.16",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 자료와 가능성 내용 체계표 p.10",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수04-03] 자료의 수집과 정리 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.data-probability.g5-6.s6-04-03.application",
+              "elementaryLabel": "[6수04-03] 자료의 수집과 정리 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.data-probability.g5-6.s6-04-03.concept",
               "middleCode": "9수04-02",
-              "page": 16,
+              "page": 10,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.6821538aa17729973217"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 자료와 가능성 내용 체계표 p.16",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 자료와 가능성 내용 체계표 p.10",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "[6수04-06] 가능성 - 적용과 설명",
-              "elementaryTopicId": "kr.mt.math.data-probability.g5-6.s6-04-06.application",
+              "elementaryLabel": "[6수04-06] 가능성 - 개념 확인",
+              "elementaryTopicId": "kr.mt.math.data-probability.g5-6.s6-04-06.concept",
               "middleCode": "9수04-05",
-              "page": 16,
+              "page": 10,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.d19d0b64d6a414d19e84"
             }
           ],
@@ -4874,8 +4874,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 연주 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "주법과 표현 기법으로 느낌을 담아 연주하기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0101.perform",
+              "elementaryLabel": "주법과 표현 기법으로 느낌을 담아 연주하기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0101.listen",
               "middleCode": "9음01-01",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.928bc26766c4c1fc6fa9"
@@ -4883,8 +4883,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 연주 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "음악 요소를 살려 발표하고 연주 과정 돌아보기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0102.perform",
+              "elementaryLabel": "음악 요소를 살려 발표하고 연주 과정 돌아보기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0102.listen",
               "middleCode": "9음01-02",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.f461d40f6142e1a75473"
@@ -4892,8 +4892,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 연주 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "소리의 어울림을 생각하며 함께 표현하기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0103.perform",
+              "elementaryLabel": "소리의 어울림을 생각하며 함께 표현하기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0103.listen",
               "middleCode": "9음01-03",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.c088c9fc8178e911e541"
@@ -4901,8 +4901,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 연주 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "간단한 연주를 준비해 생활 속 음악 활동에 참여하기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0104.perform",
+              "elementaryLabel": "간단한 연주를 준비해 생활 속 음악 활동에 참여하기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0104.listen",
               "middleCode": "9음01-04",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.3b6db1d96a257b5ec3f1"
@@ -4910,8 +4910,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 감상 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "음악 요소를 감지하고 구별하기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0201.perform",
+              "elementaryLabel": "음악 요소를 감지하고 구별하기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0201.listen",
               "middleCode": "9음02-01",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.e6afbe5c01ac3bbef0dc"
@@ -4919,8 +4919,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 감상 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "다양한 문화권 음악의 특징과 구성 인식하기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0202.perform",
+              "elementaryLabel": "다양한 문화권 음악의 특징과 구성 인식하기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0202.listen",
               "middleCode": "9음02-02",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.87eec043004eeb92f627"
@@ -4928,8 +4928,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 감상 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "음악의 배경과 활용 설명하기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0203.perform",
+              "elementaryLabel": "음악의 배경과 활용 설명하기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0203.listen",
               "middleCode": "9음02-03",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.4b67c8ff5cac02ed8175"
@@ -4937,8 +4937,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 감상 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "생활 속 음악의 아름다움을 느끼고 공감하기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0204.perform",
+              "elementaryLabel": "생활 속 음악의 아름다움을 느끼고 공감하기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0204.listen",
               "middleCode": "9음02-04",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.98c3a639d0de435b59e3"
@@ -4946,8 +4946,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 감상 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "우리나라 음악 문화유산과 국악의 가치 인식하기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0205.perform",
+              "elementaryLabel": "우리나라 음악 국가유산과 국악의 가치 인식하기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0205.listen",
               "middleCode": "9음02-05",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.5105cb60a12f0c802f79"
@@ -4955,8 +4955,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 창작 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "느낌과 아이디어를 여러 매체·방법으로 표현하기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0301.perform",
+              "elementaryLabel": "느낌과 아이디어를 여러 매체·방법으로 표현하기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0301.listen",
               "middleCode": "9음03-01",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.f437bd45d22778e53f42"
@@ -4964,8 +4964,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 창작 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "기초 기보와 조건에 따라 악곡 일부 바꾸기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0302.perform",
+              "elementaryLabel": "기초 기보와 조건에 따라 악곡 일부 바꾸기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0302.listen",
               "middleCode": "9음03-02",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.d5829c63cd1d54ab0fed"
@@ -4973,8 +4973,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 창작 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "음악 요소를 활용해 간단한 음악 만들기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0303.perform",
+              "elementaryLabel": "음악 요소를 활용해 간단한 음악 만들기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0303.listen",
               "middleCode": "9음03-03",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.f65fbdd1cd32aef7a4c8"
@@ -4982,8 +4982,8 @@
             {
               "basis": "국가교육위원회 고시 제2024-3호 별책12 음악과 교육과정 창작 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "생활 상황이나 이야기로 음악 만들기 — 연주와 창작 수행",
-              "elementaryTopicId": "kr.mt.music.5-6.6eum0304.perform",
+              "elementaryLabel": "생활 상황이나 이야기로 음악 만들기 — 듣기와 음악 요소 이해",
+              "elementaryTopicId": "kr.mt.music.5-6.6eum0304.listen",
               "middleCode": "9음03-04",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.7dd267f8b2ca4f9fb5aa"
@@ -5013,8 +5013,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 성취기준 해설 p.151",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "명령 체험과 기초 프로그래밍 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.digital-society-ai.5-6.0502.practice",
+              "elementaryLabel": "명령 체험과 기초 프로그래밍 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.digital-society-ai.5-6.0502.concept",
               "middleCode": "9정01-02",
               "page": 151,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.e371bb3d9a8e4cdd6409"
@@ -5022,8 +5022,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 성취기준 해설 p.154",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "명령 체험과 기초 프로그래밍 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.digital-society-ai.5-6.0502.practice",
+              "elementaryLabel": "명령 체험과 기초 프로그래밍 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.digital-society-ai.5-6.0502.concept",
               "middleCode": "9정03-05",
               "page": 154,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.57a7e49fac00ffb27525"
@@ -5031,8 +5031,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책10 기술·가정·정보과 교육과정 성취기준 해설 p.154",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "명령 체험과 기초 프로그래밍 생활 적용",
-              "elementaryTopicId": "kr.mt.practical.digital-society-ai.5-6.0502.practice",
+              "elementaryLabel": "명령 체험과 기초 프로그래밍 개념 탐색",
+              "elementaryTopicId": "kr.mt.practical.digital-society-ai.5-6.0502.concept",
               "middleCode": "9정03-06",
               "page": 154,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.44275a08a12906c8b1cb"
@@ -5301,8 +5301,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "건강 체력·운동 체력의 요소와 운동 방법 탐색하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0101.perform",
+              "elementaryLabel": "건강 체력·운동 체력의 요소와 운동 방법 탐색하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0101.understand",
               "middleCode": "9체01-01",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.f6ca5d432a6ac45f4327"
@@ -5310,8 +5310,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "체력을 측정해 수준에 맞는 운동 시도하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0102.perform",
+              "elementaryLabel": "체력을 측정해 수준에 맞는 운동 시도하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0102.understand",
               "middleCode": "9체01-02",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.e6ab8a645aa021bd89a5"
@@ -5319,8 +5319,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "건강 체력·운동 체력의 요소와 운동 방법 탐색하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0101.perform",
+              "elementaryLabel": "건강 체력·운동 체력의 요소와 운동 방법 탐색하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0101.understand",
               "middleCode": "9체01-03",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.ff2a748be6a1a06b31db"
@@ -5328,8 +5328,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "체력을 측정해 수준에 맞는 운동 시도하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0102.perform",
+              "elementaryLabel": "체력을 측정해 수준에 맞는 운동 시도하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0102.understand",
               "middleCode": "9체01-04",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.c36d475eed0d03ac9732"
@@ -5337,8 +5337,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "건강 체력·운동 체력의 요소와 운동 방법 탐색하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0101.perform",
+              "elementaryLabel": "건강 체력·운동 체력의 요소와 운동 방법 탐색하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0101.understand",
               "middleCode": "9체01-05",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.db706974f34db618ea76"
@@ -5346,8 +5346,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "체력을 측정해 수준에 맞는 운동 시도하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0102.perform",
+              "elementaryLabel": "체력을 측정해 수준에 맞는 운동 시도하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0102.understand",
               "middleCode": "9체01-06",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.bbbeed0c0d2649e136f6"
@@ -5355,8 +5355,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "성장 발달의 특성과 운동의 관계 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0103.perform",
+              "elementaryLabel": "성장 발달의 특성과 운동의 관계 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0103.understand",
               "middleCode": "9체01-07",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.42e337591abd37c0c60c"
@@ -5364,8 +5364,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "운동·생활 위험을 예방하고 안전하게 대처하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0104.perform",
+              "elementaryLabel": "운동·생활 위험을 예방하고 안전하게 대처하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0104.understand",
               "middleCode": "9체01-08",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.a4e1ce15802cfdddf969"
@@ -5373,8 +5373,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "성장 발달의 특성과 운동의 관계 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0103.perform",
+              "elementaryLabel": "성장 발달의 특성과 운동의 관계 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0103.understand",
               "middleCode": "9체01-09",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.57edec05bb9a5a50ae3a"
@@ -5382,8 +5382,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "운동·생활 위험을 예방하고 안전하게 대처하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0104.perform",
+              "elementaryLabel": "운동·생활 위험을 예방하고 안전하게 대처하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0104.understand",
               "middleCode": "9체01-10",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.bb7d6b3de67bb9516f39"
@@ -5391,8 +5391,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "성장 발달의 특성과 운동의 관계 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0103.perform",
+              "elementaryLabel": "성장 발달의 특성과 운동의 관계 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0103.understand",
               "middleCode": "9체01-11",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.160260e2aff0f5c48765"
@@ -5400,8 +5400,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "운동·생활 위험을 예방하고 안전하게 대처하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0104.perform",
+              "elementaryLabel": "운동·생활 위험을 예방하고 안전하게 대처하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0104.understand",
               "middleCode": "9체01-12",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.f7976f6403f46f567fef"
@@ -5409,8 +5409,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "체력 운동을 끈기 있게 규칙적으로 수행하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0105.perform",
+              "elementaryLabel": "체력을 기르는 운동을 꾸준하고 규칙적으로 이어 가기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0105.understand",
               "middleCode": "9체01-13",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.efa0c8b2abccc6262bba"
@@ -5418,8 +5418,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 운동 내용 체계표 p.7",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "성장 차이를 공감하고 위험 상황에 침착하게 대처하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0106.perform",
+              "elementaryLabel": "자라면서 생기는 몸과 마음의 차이를 이해하고 위험에 차분히 맞서기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0106.understand",
               "middleCode": "9체01-14",
               "page": 7,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.47f5b9b436276ee61df0"
@@ -5427,8 +5427,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "기술형 스포츠의 의미와 유형 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0201.perform",
+              "elementaryLabel": "기술형 스포츠의 의미와 유형 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0201.understand",
               "middleCode": "9체02-01",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.4e1046c0bbd6c2104ecd"
@@ -5436,8 +5436,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "기술형 스포츠의 기본 기능 수행하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0202.perform",
+              "elementaryLabel": "기술형 스포츠의 기본 기능 수행하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0202.understand",
               "middleCode": "9체02-02",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.f5a2448dfd2fc0e2cb64"
@@ -5445,8 +5445,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "기술형 스포츠의 활동 방법과 기본 전략 적용하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0203.perform",
+              "elementaryLabel": "기술형 스포츠의 활동 방법과 기본 전략 적용하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0203.understand",
               "middleCode": "9체02-03",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.ec21c0f678244f2b68db"
@@ -5454,8 +5454,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "기술형 스포츠의 의미와 유형 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0201.perform",
+              "elementaryLabel": "기술형 스포츠의 의미와 유형 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0201.understand",
               "middleCode": "9체02-04",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.c380d210660924d5b5ea"
@@ -5463,8 +5463,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "기술형 스포츠의 기본 기능 수행하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0202.perform",
+              "elementaryLabel": "기술형 스포츠의 기본 기능 수행하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0202.understand",
               "middleCode": "9체02-05",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.b6503b26a4f9903e5bb6"
@@ -5472,8 +5472,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "기술형 스포츠의 활동 방법과 기본 전략 적용하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0203.perform",
+              "elementaryLabel": "기술형 스포츠의 활동 방법과 기본 전략 적용하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0203.understand",
               "middleCode": "9체02-06",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.4ca0993a129d4b283be5"
@@ -5481,8 +5481,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "기술형 스포츠의 의미와 유형 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0201.perform",
+              "elementaryLabel": "기술형 스포츠의 의미와 유형 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0201.understand",
               "middleCode": "9체02-07",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.fbb62a25b5fea8415595"
@@ -5490,8 +5490,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "기술형 스포츠의 기본 기능 수행하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0202.perform",
+              "elementaryLabel": "기술형 스포츠의 기본 기능 수행하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0202.understand",
               "middleCode": "9체02-08",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.5e469973f8be339db9ee"
@@ -5499,8 +5499,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "기술형 스포츠의 활동 방법과 기본 전략 적용하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0203.perform",
+              "elementaryLabel": "기술형 스포츠의 활동 방법과 기본 전략 적용하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0203.understand",
               "middleCode": "9체02-09",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.28f939dd8450a71f7ee0"
@@ -5508,8 +5508,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "전략형 스포츠의 의미와 유형 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0204.perform",
+              "elementaryLabel": "전략형 스포츠의 의미와 유형 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0204.understand",
               "middleCode": "9체02-10",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.4b8212509ff9e54fec62"
@@ -5517,8 +5517,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "전략형 스포츠의 기본 기능 수행하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0205.perform",
+              "elementaryLabel": "전략형 스포츠의 기본 기능 수행하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0205.understand",
               "middleCode": "9체02-11",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.7c541263b6e59c09d1e0"
@@ -5526,8 +5526,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "전략형 스포츠의 활동 방법과 기본 전략 적용하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0206.perform",
+              "elementaryLabel": "전략형 스포츠의 활동 방법과 기본 전략 적용하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0206.understand",
               "middleCode": "9체02-12",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.892002f26b6643633be8"
@@ -5535,8 +5535,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "전략형 스포츠의 의미와 유형 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0204.perform",
+              "elementaryLabel": "전략형 스포츠의 의미와 유형 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0204.understand",
               "middleCode": "9체02-13",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.d2f5e49e440eccc65e10"
@@ -5544,8 +5544,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "전략형 스포츠의 기본 기능 수행하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0205.perform",
+              "elementaryLabel": "전략형 스포츠의 기본 기능 수행하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0205.understand",
               "middleCode": "9체02-14",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.0bb97ed5cf84cedc8b3a"
@@ -5553,8 +5553,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "전략형 스포츠의 활동 방법과 기본 전략 적용하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0206.perform",
+              "elementaryLabel": "전략형 스포츠의 활동 방법과 기본 전략 적용하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0206.understand",
               "middleCode": "9체02-15",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.4449bc017b7f34bcbd87"
@@ -5562,8 +5562,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "전략형 스포츠의 의미와 유형 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0204.perform",
+              "elementaryLabel": "전략형 스포츠의 의미와 유형 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0204.understand",
               "middleCode": "9체02-16",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.c084855f27bbb4eed21f"
@@ -5571,8 +5571,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "전략형 스포츠의 기본 기능 수행하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0205.perform",
+              "elementaryLabel": "전략형 스포츠의 기본 기능 수행하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0205.understand",
               "middleCode": "9체02-17",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.058fe7d175694fac0f32"
@@ -5580,8 +5580,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "전략형 스포츠의 활동 방법과 기본 전략 적용하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0206.perform",
+              "elementaryLabel": "전략형 스포츠의 활동 방법과 기본 전략 적용하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0206.understand",
               "middleCode": "9체02-18",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.26c7bbbc0d6719ef257e"
@@ -5589,8 +5589,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "생태형 스포츠의 의미와 유형 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0207.perform",
+              "elementaryLabel": "생태형 스포츠의 의미와 유형 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0207.understand",
               "middleCode": "9체02-19",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.8425145dddaf2c35777a"
@@ -5598,8 +5598,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "생태형 스포츠의 기본 기능 수행하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0208.perform",
+              "elementaryLabel": "생태형 스포츠의 기본 기능 수행하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0208.understand",
               "middleCode": "9체02-20",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.791ea94dd2d20f3786ef"
@@ -5607,8 +5607,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "생태형 스포츠의 활동 방법과 기본 전략 적용하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0209.perform",
+              "elementaryLabel": "자연에서 즐기는 스포츠의 방법을 익혀 경기에서 기본 전략 쓰기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0209.understand",
               "middleCode": "9체02-21",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.56e6febd23b01c20778e"
@@ -5616,8 +5616,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "생태형 스포츠의 의미와 유형 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0207.perform",
+              "elementaryLabel": "생태형 스포츠의 의미와 유형 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0207.understand",
               "middleCode": "9체02-22",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.db3a55b043afdd52fcd8"
@@ -5625,8 +5625,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "생태형 스포츠의 기본 기능 수행하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0208.perform",
+              "elementaryLabel": "생태형 스포츠의 기본 기능 수행하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0208.understand",
               "middleCode": "9체02-23",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.f3f52440a684e36ad65d"
@@ -5634,8 +5634,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "생태형 스포츠의 활동 방법과 기본 전략 적용하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0209.perform",
+              "elementaryLabel": "자연에서 즐기는 스포츠의 방법을 익혀 경기에서 기본 전략 쓰기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0209.understand",
               "middleCode": "9체02-24",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.c9112e857ff08dd8cc6a"
@@ -5643,8 +5643,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "목표 달성 의지와 상대 기술 존중 실천하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0210.perform",
+              "elementaryLabel": "목표 달성 의지와 상대 기술 존중 실천하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0210.understand",
               "middleCode": "9체02-25",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.6442a49829b49a5860a2"
@@ -5652,8 +5652,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "팀원과 협력하고 구성원 배려하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0211.perform",
+              "elementaryLabel": "팀원과 협력하고 구성원 배려하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0211.understand",
               "middleCode": "9체02-26",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.e0950649e2c7367354e2"
@@ -5661,8 +5661,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 스포츠 내용 체계표 p.8",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "스포츠 환경을 아끼고 감사하는 태도 실천하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0212.perform",
+              "elementaryLabel": "스포츠 환경을 아끼고 감사하는 태도 실천하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0212.understand",
               "middleCode": "9체02-27",
               "page": 8,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.56452a32857d3f165972"
@@ -5670,8 +5670,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 표현 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "표현 활동의 의미와 유형 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0301.perform",
+              "elementaryLabel": "표현 활동의 의미와 유형 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0301.understand",
               "middleCode": "9체03-01",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.49987ebe00f41ceea117"
@@ -5679,8 +5679,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 표현 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "스포츠 표현의 응용 동작 익혀 표현하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0302.perform",
+              "elementaryLabel": "스포츠 표현의 응용 동작 익혀 표현하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0302.understand",
               "middleCode": "9체03-02",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.4d78bf7ea33636e3a814"
@@ -5688,8 +5688,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 표현 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "스포츠 표현 동작을 구성해 발표·감상하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0303.perform",
+              "elementaryLabel": "스포츠 표현 동작을 구성해 발표·감상하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0303.understand",
               "middleCode": "9체03-03",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.4cd134cbcdacbf067c4a"
@@ -5697,8 +5697,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 표현 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "표현 활동의 의미와 유형 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0301.perform",
+              "elementaryLabel": "표현 활동의 의미와 유형 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0301.understand",
               "middleCode": "9체03-04",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.844a3be3eb818fba3f2d"
@@ -5706,8 +5706,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 표현 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "전통 표현의 응용 동작을 문화적 특성과 함께 표현하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0304.perform",
+              "elementaryLabel": "전통 표현의 응용 동작을 문화적 특성과 함께 표현하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0304.understand",
               "middleCode": "9체03-05",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.dded21bf6f8a574d89e8"
@@ -5715,8 +5715,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 표현 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "전통 표현 동작을 구성해 발표·감상하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0305.perform",
+              "elementaryLabel": "전통 표현 동작을 구성해 발표·감상하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0305.understand",
               "middleCode": "9체03-06",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.382afdf0da8522c7a3f5"
@@ -5724,8 +5724,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 표현 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "표현 활동의 의미와 유형 파악하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0301.perform",
+              "elementaryLabel": "표현 활동의 의미와 유형 파악하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0301.understand",
               "middleCode": "9체03-07",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.47780c3493af22e6e36b"
@@ -5733,8 +5733,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 표현 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "현대 표현의 응용 동작을 자유롭게 표현하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0306.perform",
+              "elementaryLabel": "현대 표현의 응용 동작을 자유롭게 표현하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0306.understand",
               "middleCode": "9체03-08",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.07b248efbf33df56b0d7"
@@ -5742,8 +5742,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 표현 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "현대 표현 동작을 구성해 발표·감상하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0307.perform",
+              "elementaryLabel": "현대 표현 동작을 구성해 발표·감상하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0307.understand",
               "middleCode": "9체03-09",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.7712aa8469990d47d897"
@@ -5751,8 +5751,8 @@
             {
               "basis": "교육부 고시 제2022-33호 별책11 체육과 교육과정 표현 내용 체계표 p.9",
               "elementaryGradeBand": "5-6",
-              "elementaryLabel": "여러 표현 유형을 수용하고 움직임의 아름다움 추구하기 — 기술 수행과 적용",
-              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0308.perform",
+              "elementaryLabel": "여러 표현 유형을 수용하고 움직임의 아름다움 추구하기 — 움직임 원리와 안전 이해",
+              "elementaryTopicId": "kr.mt.physical-education.5-6.6che0308.understand",
               "middleCode": "9체03-10",
               "page": 9,
               "transitionId": "kr.learning-relation.2022.bridge.elementary.45ff0e8e8cdd6290a086"
@@ -6248,53 +6248,53 @@
           "gapScore": 46,
           "linkedEvidence": [
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.66 성취기준 적용 시 고려 사항",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.60 성취기준 적용 시 고려 사항",
               "highCode": "10공수1-01-01",
               "highTopicId": "kr.topic.2022.high.c349dd5d35bf5d2733da",
               "middleCode": "9수02-19",
               "middleLabel": "수학 — 다항식의 곱셈과 인수분해를 하기",
               "middleTopicId": "kr.topic.2022.middle.560573dafa16e540eae5",
-              "page": 66,
+              "page": 60,
               "transitionId": "kr.transition.cf51fb10c03c258718dee56d"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.66 성취기준 적용 시 고려 사항",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.60 성취기준 적용 시 고려 사항",
               "highCode": "10공수1-01-03",
               "highTopicId": "kr.topic.2022.high.07f007c5cdc9f0cbe6b0",
               "middleCode": "9수02-19",
               "middleLabel": "수학 — 다항식의 곱셈과 인수분해를 하기",
               "middleTopicId": "kr.topic.2022.middle.560573dafa16e540eae5",
-              "page": 66,
+              "page": 60,
               "transitionId": "kr.transition.9b49cd6de90c5b7c8cb1cedb"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.67 성취기준 적용 시 고려 사항",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.61 성취기준 적용 시 고려 사항",
               "highCode": "10공수1-02-01",
               "highTopicId": "kr.topic.2022.high.31cef5274230d1e62e9d",
               "middleCode": "9수01-07",
               "middleLabel": "수학 — 제곱근의 뜻과 성질을 알고, 제곱근의 대소 관계를 판단하기",
               "middleTopicId": "kr.topic.2022.middle.9d0aa38802820584d068",
-              "page": 67,
+              "page": 61,
               "transitionId": "kr.transition.5172edd171a19c6d704e3256"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.68 성취기준 적용 시 고려 사항",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.62 성취기준 적용 시 고려 사항",
               "highCode": "10공수1-02-09",
               "highTopicId": "kr.topic.2022.high.73963dfb7a57d146a082",
               "middleCode": "9수02-13",
               "middleLabel": "수학 — 미지수가 2개인 연립일차방정식을 풀 수 있고, 이를 활용하여 문제를 해결하기",
               "middleTopicId": "kr.topic.2022.middle.61f418bf4128414c5f93",
-              "page": 68,
+              "page": 62,
               "transitionId": "kr.transition.7cba32514433455345cea823"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.68 성취기준 적용 시 고려 사항",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.62 성취기준 적용 시 고려 사항",
               "highCode": "10공수1-03-01",
               "highTopicId": "kr.topic.2022.high.bd784e0bc799d14616df",
               "middleCode": "9수04-05",
               "middleLabel": "수학 — 경우의 수를 구하기",
               "middleTopicId": "kr.topic.2022.middle.ab16790d334c0ef1dda3",
-              "page": 68,
+              "page": 62,
               "transitionId": "kr.transition.261e192f5041bfa0731c2c2b"
             }
           ],
@@ -6407,13 +6407,13 @@
           "gapScore": 57,
           "linkedEvidence": [
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.73 성취기준 적용 시 고려 사항",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.67 성취기준 적용 시 고려 사항",
               "highCode": "10공수2-03-01",
               "highTopicId": "kr.topic.2022.high.e0786fdd098e55b7ce63",
               "middleCode": "9수02-14",
               "middleLabel": "수학 — 함수의 개념을 이해하고, 함숫값을 구하기",
               "middleTopicId": "kr.topic.2022.middle.6321a0bee182a2e77805",
-              "page": 73,
+              "page": 67,
               "transitionId": "kr.transition.e0c60a908d06d520e952ea90"
             }
           ],
@@ -6920,43 +6920,43 @@
           "gapScore": 47,
           "linkedEvidence": [
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.86 성취기준 적용 시 고려 사항",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.80 성취기준 적용 시 고려 사항",
               "highCode": "10기수1-01-01",
               "highTopicId": "kr.topic.2022.high.9c721d4cd3d18f401b50",
               "middleCode": "9수02-19",
               "middleLabel": "수학 — 다항식의 곱셈과 인수분해를 하기",
               "middleTopicId": "kr.topic.2022.middle.560573dafa16e540eae5",
-              "page": 86,
+              "page": 80,
               "transitionId": "kr.transition.5cda2bdb4fef2c2518ba45dc"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.87 성취기준 적용 시 고려 사항",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.81 성취기준 적용 시 고려 사항",
               "highCode": "10기수1-02-01",
               "highTopicId": "kr.topic.2022.high.a57c31a1c0d9f89bc307",
               "middleCode": "9수02-04",
               "middleLabel": "수학 — 일차방정식을 풀 수 있고, 이를 활용하여 문제를 해결하기",
               "middleTopicId": "kr.topic.2022.middle.841527cca63b9acf6959",
-              "page": 87,
+              "page": 81,
               "transitionId": "kr.transition.bceba80fe412b188c11141a8"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.87 성취기준 적용 시 고려 사항",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.81 성취기준 적용 시 고려 사항",
               "highCode": "10기수1-02-07",
               "highTopicId": "kr.topic.2022.high.3bd942df003bff1e3767",
               "middleCode": "9수02-13",
               "middleLabel": "수학 — 미지수가 2개인 연립일차방정식을 풀 수 있고, 이를 활용하여 문제를 해결하기",
               "middleTopicId": "kr.topic.2022.middle.61f418bf4128414c5f93",
-              "page": 87,
+              "page": 81,
               "transitionId": "kr.transition.74c5261552ff66fa7667f8a1"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.87 성취기준 적용 시 고려 사항",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.81 성취기준 적용 시 고려 사항",
               "highCode": "10기수1-03-01",
               "highTopicId": "kr.topic.2022.high.3aee88f36d59f9d5f5d9",
               "middleCode": "9수04-05",
               "middleLabel": "수학 — 경우의 수를 구하기",
               "middleTopicId": "kr.topic.2022.middle.ab16790d334c0ef1dda3",
-              "page": 87,
+              "page": 81,
               "transitionId": "kr.transition.ba0c337d3e6ba663eddcb561"
             }
           ],
@@ -7063,23 +7063,23 @@
           "gapScore": 53,
           "linkedEvidence": [
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.90 성취기준 적용 시 고려 사항",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.84 성취기준 적용 시 고려 사항",
               "highCode": "10기수2-01-02",
               "highTopicId": "kr.topic.2022.high.7b7d6f31ef2ea84923c2",
               "middleCode": "9수02-16",
               "middleLabel": "수학 — 일차함수의 그래프의 성질을 이해하고, 이를 활용하여 문제를 해결하기",
               "middleTopicId": "kr.topic.2022.middle.bfbbc93af425559f1f69",
-              "page": 90,
+              "page": 84,
               "transitionId": "kr.transition.792e274c8ae1e362e0afc95b"
             },
             {
-              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.92 성취기준 적용 시 고려 사항",
+              "basis": "교육부 고시 제2022-33호 별책8 수학과 교육과정 p.86 성취기준 적용 시 고려 사항",
               "highCode": "10기수2-03-01",
               "highTopicId": "kr.topic.2022.high.ca5b007d1a7584f9ee43",
               "middleCode": "9수02-14",
               "middleLabel": "수학 — 함수의 개념을 이해하고, 함숫값을 구하기",
               "middleTopicId": "kr.topic.2022.middle.6321a0bee182a2e77805",
-              "page": 92,
+              "page": 86,
               "transitionId": "kr.transition.35c8e579c79d1369cce92d91"
             }
           ],
@@ -9826,7 +9826,7 @@
               "highCode": "10통과1-03-05",
               "highTopicId": "kr.topic.2022.high.516be6f86e48c5c0072b",
               "middleCode": "9과02-01",
-              "middleLabel": "과학 — 세포는 생명 활동이 일어나는 기본 단위임을 이해하고, 세포의 구조와 기능의 관계를 추 론하기",
+              "middleLabel": "과학 — 세포는 생명 활동이 일어나는 기본 단위임을 이해하고, 세포의 구조와 기능의 관계를 추론하기",
               "middleTopicId": "kr.topic.2022.middle.5330651a2783aaef876b",
               "page": 81,
               "transitionId": "kr.transition.095aad2cbb99e81940383cae"
