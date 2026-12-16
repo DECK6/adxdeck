@@ -3,9 +3,9 @@
 // a grade picker + per-grade story. No external dependencies. Facts and codes
 // live only inside "자세한 근거 보기" folds or 교사 모드; the default screen is prose.
 
-import {entries, studyPath, homeActivity} from "./haru.js";
+import {entries, studyPath, homeActivity} from "./haru.js?v=20261217";
 
-const DATA_URL = "./guide-data.json";
+const DATA_URL = "./guide-data.json?v=20261217";
 
 // gapType → short parent-facing badge.
 const BADGE = {
