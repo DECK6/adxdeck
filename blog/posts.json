@@ -1,5 +1,24 @@
 [
   {
+    "slug": "when-word-error-rate-misses-an-order-quantity",
+    "file": "_built/when-word-error-rate-misses-an-order-quantity.md",
+    "title": "AI 받아쓰기 오류율은 같은데, 왜 한 주문만 잘못 출고될까",
+    "description": "받아쓰기 두 건이 똑같이 한 어절씩 틀렸는데, 하나는 말끝만 달라지고 다른 하나는 컵 여덟 상자가 더 출고됩니다. 다섯 어절짜리 주문으로 단어 오류율을 직접 계산하고 수량과 단위를 따로 검수하는 방법을 살펴봅니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "speech-recognition",
+      "evaluation",
+      "work-design"
+    ],
+    "date": "2026-12-17",
+    "modified": "2026-12-17",
+    "thumbnail": "images/when-word-error-rate-misses-an-order-quantity-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "one-product-photo-needs-different-alt-text",
     "file": "_built/one-product-photo-needs-different-alt-text.md",
     "title": "AI가 쓴 컵 사진 설명, 세 곳에 그대로 써도 될까",
