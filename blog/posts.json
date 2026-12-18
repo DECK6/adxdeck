@@ -1,5 +1,24 @@
 [
   {
+    "slug": "when-a-product-photo-turns-where-does-the-ai-box-go",
+    "file": "_built/when-a-product-photo-turns-where-does-the-ai-box-go.md",
+    "title": "제품 사진을 돌렸더니 AI 검사 상자가 빈 곳을 가리킨다",
+    "description": "제품 사진에서는 빨간 검사 스티커가 보이는데 AI가 표시한 사각형에는 아무것도 없습니다. 6×4 픽셀 예제로 사진의 EXIF 방향을 적용했을 때 스티커와 검사 좌표가 어떻게 움직이는지 확인합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "computer-vision",
+      "image-processing",
+      "work-design"
+    ],
+    "date": "2026-12-18",
+    "modified": "2026-12-18",
+    "thumbnail": "images/when-a-product-photo-turns-where-does-the-ai-box-go-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "when-word-error-rate-misses-an-order-quantity",
     "file": "_built/when-word-error-rate-misses-an-order-quantity.md",
     "title": "AI 받아쓰기 오류율은 같은데, 왜 한 주문만 잘못 출고될까",
