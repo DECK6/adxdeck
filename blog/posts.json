@@ -1,5 +1,24 @@
 [
   {
+    "slug": "when-ai-reads-a-product-code-as-a-number",
+    "file": "_built/when-ai-reads-a-product-code-as-a-number.md",
+    "title": "AI가 상품 코드 앞의 0을 지웠더니 두 품목이 하나가 됐다",
+    "description": "황동 나사 3개와 와셔 8개가 창고에 들어왔습니다. AI가 만든 집계표도 총 11개인데 품목 하나가 사라졌습니다. 짧은 CSV를 두 방식으로 읽어 보고, 상품 코드와 수량에 서로 다른 읽기 규칙이 필요한 이유를 확인합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "data-quality",
+      "automation",
+      "work-design"
+    ],
+    "date": "2026-12-19",
+    "modified": "2026-12-19",
+    "thumbnail": "images/when-ai-reads-a-product-code-as-a-number-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "when-a-product-photo-turns-where-does-the-ai-box-go",
     "file": "_built/when-a-product-photo-turns-where-does-the-ai-box-go.md",
     "title": "제품 사진을 돌렸더니 AI 검사 상자가 빈 곳을 가리킨다",
