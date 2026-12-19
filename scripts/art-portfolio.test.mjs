@@ -217,12 +217,15 @@ test('Gyeol alone lists the March 2027 exhibition without changing its 2026 film
   }
 });
 
-test('both artist bios match the localized Person metadata', () => {
-  const { bio, bioEn } = catalog.artist;
-  for (const [search, primary, translation] of [['', bio, bioEn], ['?lang=en', bioEn, bio]]) {
+test('the artist question and bio follow the page language and the bio matches the Person metadata', () => {
+  const { intro, introEn, bio, bioEn } = catalog.artist;
+  for (const [search, question, primary, translation] of [
+    ['', intro, bio, bioEn], ['?lang=en', introEn, bioEn, bio]
+  ]) {
     const page = galleryHarness('#artist', search);
     const schema = JSON.parse(page.element('script[type="application/ld+json"]').textContent);
     const person = schema['@graph'].find(item => item['@type'] === 'Person');
+    assert.equal(page.element('#artist-question').textContent, question);
     assert.equal(page.element('#artist-bio').textContent, primary);
     assert.equal(page.element('#artist-bio-en').textContent, translation);
     assert.equal(person.description, primary);

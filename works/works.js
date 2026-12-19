@@ -18,10 +18,10 @@ window.PORTFOLIO = {
     "alias": "DECK",
     "email": "deck@dexa.art",
     "website": "https://dexa.art/",
-    "intro": "인간의 앎은 공간, 빛, 소리로 물질화될 수 있는가.",
-    "introEn": "Can human knowing be materialized in space, light and sound?",
-    "bio": "육대근(DECK)은 「누스피어 레이어」라는 세계관 아래 실시간 시뮬레이션과 절차적 렌더링으로 작업하는 미디어 아티스트입니다. 직접 만든 시스템으로 움직임을 짓고, 소리와 빛이 서로에게 남기는 흔적을 바라봅니다.",
-    "bioEn": "Deck is a media artist working with real-time simulation and procedural rendering. Within his Noosphere Layer, he asks whether human knowing can be materialized in space, light and sound."
+    "intro": "디지털 풍경에서도 사람 냄새가 날까?",
+    "introEn": "Can a digital landscape feel human?",
+    "bio": "육대근(DECK)은 AI 시대에 사람의 온기와 자연의 생명력을 디지털 풍경으로 옮기는 미디어 아티스트입니다. 〈만석〉에서는 텅 빈 야구장의 두 좌석이 서로의 박자를 배웁니다. 〈결〉에서는 음악의 낮은 울림에 억새가 기울고, 그제야 바람이 보입니다. 그의 제너러티브 아트는 소리가 빛과 움직임으로 번지는 규칙을 직접 코드로 쓰는 데서 시작합니다. 그는 실시간 시뮬레이션으로 펼쳐지는 이 세계를 「누스피어 레이어」라 부릅니다.",
+    "bioEn": "Deck is a media artist who brings human warmth and the vitality of nature to digital landscapes in the age of AI. In Full House, two seats in an empty ballpark learn each other’s rhythm. In Gyeol, silver grass bends to the low notes of the music, and the wind comes into view. His generative art begins with the rules he writes in code to turn sound into light and motion. He calls the world that unfolds in these real-time simulations the Noosphere Layer."
   },
   "works": [
     {
