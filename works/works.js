@@ -20,8 +20,8 @@ window.PORTFOLIO = {
     "website": "https://dexa.art/",
     "intro": "인간의 앎은 공간, 빛, 소리로 물질화될 수 있는가.",
     "introEn": "Can human knowing be materialized in space, light and sound?",
-    "bio": "육대근(DECK)은 「누스피어 레이어」라는 세계관 아래 실시간 시뮬레이션과 절차적 렌더링으로 작업하는 미디어 아티스트입니다. 직접 만든 시스템으로 움직임을 짓고, 소리와 빛이 서로에게 남기는 흔적을 바라봅니다.",
-    "bioEn": "Deck is a media artist working with real-time simulation and procedural rendering. Within his Noosphere Layer, he asks whether human knowing can be materialized in space, light and sound."
+    "bio": "육대근(DECK)은 「누스피어 레이어」라는 세계관 아래 실시간 시뮬레이션과 절차적 렌더링으로 작업하는 미디어 아티스트입니다. 새 작품은 소리에서 시작합니다. Ableton Live에서 음악과 음향을 만들고, Blender로 빚은 공간을 Three.js로 옮깁니다. 한 음이 울리고 잦아드는 시간에 맞춰 빛과 형태의 움직임을 조율합니다.",
+    "bioEn": "Deck is a media artist working with real-time simulation and procedural rendering. Each new work in the world he calls Noosphere Layer begins with music and sound design in Ableton Live. He builds spaces in Blender and brings them into Three.js, where he choreographs the movement of light and form as each note swells and fades."
   },
   "works": [
     {

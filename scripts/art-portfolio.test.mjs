@@ -165,6 +165,19 @@ test('Weave publishes the actual monochrome preview without inventing a 6K maste
   assert.match(page.element('#viewer-specs').innerHTML, /1920 × 640/);
 });
 
+test('both artist bios describe the production process and match the localized Person metadata', () => {
+  const { bio, bioEn } = catalog.artist;
+  for (const [search, primary, translation] of [['', bio, bioEn], ['?lang=en', bioEn, bio]]) {
+    const page = galleryHarness('#artist', search);
+    const schema = JSON.parse(page.element('script[type="application/ld+json"]').textContent);
+    const person = schema['@graph'].find(item => item['@type'] === 'Person');
+    assert.match(primary, /Ableton Live.*Blender.*Three\.js/);
+    assert.equal(page.element('#artist-bio').textContent, primary);
+    assert.equal(page.element('#artist-bio-en').textContent, translation);
+    assert.equal(person.description, primary);
+  }
+});
+
 test('direct English links initialize the shell, artwork player and metadata in English', () => {
   const page = galleryHarness('#work=ink-breath', '?lang=en');
   assert.equal(page.document.documentElement.lang, 'en');
