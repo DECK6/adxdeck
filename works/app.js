@@ -127,7 +127,7 @@
         </button>
         <div class="card-info"><span class="card-index">${number(works.indexOf(work))}</span><div>
           <h3><button type="button" class="card-title" data-open="${escape(work.id)}">${escape(localized(work, 'title'))}${subtitle(work) ? `<span class="card-subtitle">${escape(subtitle(work))}</span>` : ''}</button></h3>
-          <p class="work-english" lang="${secondaryLocale}">${escape(secondaryTitle(work))}</p>
+          <p class="work-english" lang="${secondaryLocale}">${escape(secondaryTitle(work))}</p>${work.exhibition ? `<span class="work-exhibition">${escape(work.exhibition[pageLocale])}</span>` : ''}
         </div><div class="card-spec">${seriesByFilm.has(work.id) ? copy.seriesCount(seriesByFilm.get(work.id).works.length) : duration(work.duration)}<br>${work.sound ? 'Sound' : 'Silent'}${work.loop ? ' · Loop' : ''}</div></div>
       </article>`).join('');
     document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
@@ -153,7 +153,10 @@
 
   function renderDescription() {
     if (!currentWork) return;
-    $('#viewer-description').textContent = currentWork.description[descriptionLanguage];
+    $('#viewer-description').textContent = [
+      currentWork.exhibition?.[descriptionLanguage],
+      currentWork.description[descriptionLanguage]
+    ].filter(Boolean).join('\n\n');
     $('#viewer-description').lang = descriptionLanguage;
     document.querySelectorAll('[data-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === descriptionLanguage)));
   }

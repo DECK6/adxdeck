@@ -97,6 +97,11 @@ function galleryMetadata() {
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
 }
 
+function exhibitionLine(work, locale) {
+  const notice = work.exhibition?.[locale];
+  return notice ? `<span class="work-exhibition" id="exhibition-${esc(work.id)}">${esc(notice)}</span>` : '';
+}
+
 function galleryCard(work, index) {
   return `<article class="work-card" data-work="${esc(work.id)}">
           <a class="card-image" href="${esc(work.video)}" aria-label="${esc(work.title)} 전체 영상 보기">
@@ -105,7 +110,7 @@ function galleryCard(work, index) {
           </a>
           <div class="card-info"><span class="card-index">${number(index)}</span><div>
             <h3><a class="card-title" href="${esc(work.video)}">${esc(work.title)}<span class="card-subtitle">${esc(work.subtitle)}</span></a></h3>
-            <p class="work-english" lang="en">${esc(work.titleEn)}</p>
+            <p class="work-english" lang="en">${esc(work.titleEn)}</p>${exhibitionLine(work, 'ko')}
           </div><div class="card-spec">${seriesByFilm.has(work.id) ? `연작 · ${seriesByFilm.get(work.id).works.length}편` : duration(work.duration)}<br>${work.sound ? 'Sound' : 'Silent'}${work.loop ? ' · Loop' : ''}</div></div>
         </article>`;
 }
@@ -170,9 +175,9 @@ function card(work, index, en) {
   const seconds = Math.round(work.duration * 10) / 10;
   if (en) {
     const description = work.description.en.match(/^.*?[.!?](?:\s|$)/)?.[0].trim() || work.description.en;
-    return `<article class="work-card" data-home-film="${esc(work.id)}"><a class="work-image" href="${href}" aria-label="Watch ${title}">${still}</a><div class="work-copy"><p class="eyebrow">${String(index + 1).padStart(2, '0')} / Media art · ${work.year}</p><h3><a href="${href}">${title}</a></h3><p>${esc(description)}</p><p class="credit">Preview ${seconds} seconds · Sound · 6K original</p></div></article>`;
+    return `<article class="work-card" data-home-film="${esc(work.id)}"><a class="work-image" href="${href}" aria-label="Watch ${title}">${still}</a><div class="work-copy"><p class="eyebrow">${String(index + 1).padStart(2, '0')} / Media art · ${work.year}</p><h3><a href="${href}">${title}</a></h3><p>${esc(description)}</p>${exhibitionLine(work, 'en')}<p class="credit">Preview ${seconds} seconds · Sound · 6K original</p></div></article>`;
   }
-  return `<a class="work-card film-card" data-home-film="${esc(work.id)}" href="${href}" aria-label="${title} 전체 영상 보기"><div class="frame">${still}</div><div class="caption"><span class="title">${title}</span><span class="spec"><span>${esc(work.subtitle)}</span><span>${seconds}s · Sound</span></span><p class="desc">${esc(work.caption)}</p></div></a>`;
+  return `<a class="work-card film-card" data-home-film="${esc(work.id)}" href="${href}" aria-label="${title} 전체 영상 보기"${work.exhibition?.ko ? ` aria-describedby="exhibition-${esc(work.id)}"` : ''}><div class="frame">${still}</div><div class="caption"><span class="title">${title}</span><span class="spec"><span>${esc(work.subtitle)}</span><span>${seconds}s · Sound</span></span><p class="desc">${esc(work.caption)}</p>${exhibitionLine(work, 'ko')}</div></a>`;
 }
 let stale = false;
 function sync(file, updated) {

@@ -187,6 +187,36 @@ test('Full House opens its full 16:9 film in either language and the player adap
   }
 });
 
+test('Gyeol alone lists the March 2027 exhibition without changing its 2026 film date', () => {
+  const ko = '서울로미디어캔버스 · 2027년 3월부터 전시 예정';
+  const en = 'Seoullo Media Canvas · Exhibition scheduled from March 2027';
+  const film = catalog.works.find(work => work.id === 'gyeol');
+  assert.equal(film.year, 2026);
+  const grid = read('works/index.html').split('id="work-grid"')[1].split('</section>')[0];
+  assert.ok(grid.split('data-work="gyeol"')[1].split('</article>')[0].includes(ko));
+  for (const [search, home, notice, alternate] of [
+    ['', 'index.html', ko, en], ['?lang=en', 'en/index.html', en, ko]
+  ]) {
+    const cards = read(home).split('<!-- HOME_FILMS:START -->')[1].split('<!-- HOME_FILMS:END -->')[0];
+    assert.ok(cards.split('data-home-film="gyeol"')[1].split('data-home-film=')[0].includes(notice));
+    assert.equal(cards.split(notice).length, 2);
+    if (!search) assert.match(cards, /aria-describedby="exhibition-gyeol".*id="exhibition-gyeol"/);
+    const page = galleryHarness('#work=gyeol', search);
+    const gallery = page.element('#work-grid').innerHTML;
+    assert.ok(gallery.split('data-work="gyeol"')[1].split('</article>')[0].includes(notice));
+    assert.equal(gallery.split(notice).length, 2);
+    const description = page.element('#viewer-description');
+    assert.ok(description.textContent.includes(notice));
+    assert.ok(description.textContent.includes(film.description[search ? 'en' : 'ko']));
+    assert.match(page.element('#viewer-english').textContent, /2026$/);
+    page.descriptionLanguage(search ? 'ko' : 'en');
+    assert.ok(description.textContent.includes(alternate));
+    assert.ok(!description.textContent.includes(notice));
+    page.next();
+    assert.doesNotMatch(description.textContent, /서울로미디어캔버스|Seoullo Media Canvas/);
+  }
+});
+
 test('both artist bios match the localized Person metadata', () => {
   const { bio, bioEn } = catalog.artist;
   for (const [search, primary, translation] of [['', bio, bioEn], ['?lang=en', bioEn, bio]]) {

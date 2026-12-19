@@ -84,6 +84,10 @@ window.PORTFOLIO = {
       "subtitle": "바람이 지나간 들",
       "titleEn": "Gyeol — Wind over the Grass",
       "year": 2026,
+      "exhibition": {
+        "ko": "서울로미디어캔버스 · 2027년 3월부터 전시 예정",
+        "en": "Seoullo Media Canvas · Exhibition scheduled from March 2027"
+      },
       "group": "confluence",
       "caption": "음악이 바람이 되어 빽빽한 들판을 지난다. 은빛 억새와 핑크뮬리, 달빛의 갈대 사이로 보이지 않는 힘이 빛과 그늘의 결을 남긴다.",
       "description": {
