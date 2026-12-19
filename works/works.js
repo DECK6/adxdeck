@@ -9,7 +9,8 @@ window.PORTFOLIO = {
     "nakhwa",
     "gyeong",
     "joinery",
-    "weave"
+    "weave",
+    "full-house"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
   "artist": {
@@ -20,8 +21,8 @@ window.PORTFOLIO = {
     "website": "https://dexa.art/",
     "intro": "인간의 앎은 공간, 빛, 소리로 물질화될 수 있는가.",
     "introEn": "Can human knowing be materialized in space, light and sound?",
-    "bio": "육대근(DECK)은 「누스피어 레이어」라는 세계관 아래 실시간 시뮬레이션과 절차적 렌더링으로 작업하는 미디어 아티스트입니다. 새 작품은 소리에서 시작합니다. Ableton Live에서 음악과 음향을 만들고, Blender로 빚은 공간을 Three.js로 옮깁니다. 한 음이 울리고 잦아드는 시간에 맞춰 빛과 형태의 움직임을 조율합니다.",
-    "bioEn": "Deck is a media artist working with real-time simulation and procedural rendering. Each new work in the world he calls Noosphere Layer begins with music and sound design in Ableton Live. He builds spaces in Blender and brings them into Three.js, where he choreographs the movement of light and form as each note swells and fades."
+    "bio": "육대근(DECK)은 「누스피어 레이어」라는 세계관 아래 실시간 시뮬레이션과 절차적 렌더링으로 작업하는 미디어 아티스트입니다. 직접 만든 시스템으로 움직임을 짓고, 소리와 빛이 서로에게 남기는 흔적을 바라봅니다.",
+    "bioEn": "Deck is a media artist working with real-time simulation and procedural rendering. Within his Noosphere Layer, he asks whether human knowing can be materialized in space, light and sound."
   },
   "works": [
     {
@@ -239,6 +240,33 @@ window.PORTFOLIO = {
       "subtitleEn": "Elastic relief",
       "captionEn": "Forms shift beneath woven cloth in response to music. Light and shadow reveal deep channels and folds, making an unseen force visible through the moving surface.",
       "creditEn": "Concept, direction and programming by Deck · Cloth simulation and procedural rendering based on Three.js · Music made by the artist using Suno"
+    },
+    {
+      "id": "full-house",
+      "title": "만석",
+      "subtitle": "한 번의 박수, 두 번의 대답",
+      "titleEn": "Full House",
+      "year": 2026,
+      "group": "individual",
+      "caption": "빈 야구장에서 42번 좌석이 한 번 박수를 치면, 건너편 18번은 두 번의 박수로 답한다.",
+      "description": {
+        "ko": "한 사람이 친 박수를 만 번 복제하면 만 명이 응원한 걸까?\n\n비가 그친 야구장. 긁힌 42번 좌판이 탁 접히자 붉은 밑면이 번쩍인다. 같은 소리가 빈 관중석을 한 바퀴 돈다. 건너편 18번은 두 번 친다. 잠시 뒤 42번이 두 번, 18번이 한 번 친다.\n\n옛 동대문운동장이 있던 자리에 29,405석의 야구장을 상상했다. 아무도 앉지 않은 두 자리가 서로의 박자를 배운다.",
+        "en": "If we copy one person’s clap ten thousand times, have ten thousand people cheered?\n\nThe rain has stopped. Seat 42 snaps shut, flashing a scratched red underside. The same clap travels around the empty stands. Across the field, seat 18 claps twice. A moment later, 42 claps twice and 18 just once.\n\nOn the site of the former Dongdaemun Stadium in Seoul, Deck imagines a ballpark with 29,405 seats. Two empty seats learn each other’s rhythm."
+      },
+      "poster": "/works/assets/posters/full-house.jpg",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261219/full-house.mp4",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 30,
+      "duration": 150,
+      "sound": true,
+      "loop": false,
+      "credit": "구상·연출·프로그래밍·사운드 육대근(DECK) · Blender · Three.js · Surge XT",
+      "subtitleEn": "One clap, two in reply",
+      "captionEn": "In an empty ballpark, seat 42 claps once. Across the field, seat 18 answers with two claps.",
+      "creditEn": "Concept, direction, programming and sound by Deck · Blender · Three.js · Surge XT"
     }
   ],
   "homeFeatured": [

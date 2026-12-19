@@ -178,6 +178,7 @@
     video.pause();
     currentWork = work;
     $('#video-error').hidden = true;
+    video.style.aspectRatio = work.resolution.join(' / ');
     video.poster = work.poster;
     // Explicit MP4 type lets Safari select media served through download redirects.
     videoSource.src = work.video;

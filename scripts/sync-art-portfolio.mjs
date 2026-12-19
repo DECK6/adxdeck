@@ -180,6 +180,10 @@ for (const [file, en] of [['index.html', false], ['en/index.html', true], ['work
     const allWorks = /<a class="text-link portfolio-link" href="[^"]*">[\s\S]*?<\/a>/;
     if (!allWorks.test(updated)) throw new Error(`Missing all-works link: ${file}`);
     updated = updated.replace(allWorks, `<a class="text-link portfolio-link" href="/works/?lang=en">View all ${catalog.works.length} films <span aria-hidden="true">↗</span></a>`);
+  } else if (file === 'index.html') {
+    const allWorks = /(<a class="film-collection-link" href="\/works\/">미디어아트 )\d+(?=편 보기)/;
+    if (!allWorks.test(updated)) throw new Error(`Missing all-works link: ${file}`);
+    updated = updated.replace(allWorks, (_match, prefix) => prefix + catalog.works.length);
   }
   if (updated === old) continue;
   if (process.argv.includes('--check')) { console.error(`Stale portfolio content: ${file}`); stale = true; }
