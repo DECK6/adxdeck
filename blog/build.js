@@ -869,7 +869,9 @@ fs.writeFileSync(path.join(mediaArtDir, 'index.html'), mediaArtGuideHtml(postsPu
 const staticUrls = [
     { loc: `${SITE_URL}/`, priority: '1.0' },
     { loc: `${SITE_URL}/en/`, lastmod: '2026-10-24', priority: '0.9' },
-    { loc: `${SITE_URL}/works/`, lastmod: '2026-10-30', priority: '0.9' },
+    { loc: `${SITE_URL}/works/`, lastmod: '2026-12-19', priority: '0.9' },
+    { loc: `${SITE_URL}/works/sumgyeol/`, lastmod: '2026-12-19', priority: '0.8' },
+    { loc: `${SITE_URL}/works/sumgyeol/en/`, lastmod: '2026-12-19', priority: '0.8' },
     { loc: `${SITE_URL}/blog/`, priority: '0.9' },
     { loc: `${SITE_URL}/blog/media-art/`, lastmod: '2026-09-12', priority: '0.9' },
     { loc: `${SITE_URL}/blog/ax/`, lastmod: '2026-09-09', priority: '0.9' },

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
+import { renderSumgyeol } from './sumgyeol.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'works/works.js'), 'utf8'), context);
@@ -111,12 +112,17 @@ function galleryCard(work, index) {
 
 function projectCard(project, index, locale, homepage = false) {
   const en = locale === 'en';
-  const title = esc(en ? project.en.title : project.title);
+  const copy = en ? project.en : project;
+  const title = esc(copy.title);
   const image = esc(`/${project.image}`);
   const imageLabel = en ? `View full image of ${title}` : `${title} 이미지 크게 보기`;
-  const alt = esc(en ? project.en.imageAlt : `${project.title} 프로젝트 이미지`);
+  const alt = esc(copy.imageAlt || `${project.title} 프로젝트 이미지`);
+  const action = copy.url ? `<a class="text-link" href="${esc(copy.url)}">${esc(copy.action)} <span aria-hidden="true">→</span></a>` : '';
+  const classes = ['work-card', 'project-card'];
+  if (homepage && project.aspect === 'cinematic') classes.push('featured');
+  if (project.aspect === 'panorama') classes.push('panorama');
   const links = (project.links || []).map(link => `<a class="text-link" href="${esc(link.url)}">${esc(link.label)} <span aria-hidden="true">↗</span></a>`).join('');
-  return `<article class="work-card project-card${homepage && index === 0 ? ' featured' : ''}" data-project="${esc(project.id)}"><a class="${homepage ? 'work-image' : 'project-image'}" href="${image}" aria-label="${imageLabel}"><img src="${image}" alt="${alt}" loading="lazy" decoding="async"></a><div class="${homepage ? 'work-copy' : 'project-copy'}"><p class="eyebrow" lang="en">${number(index)} / ${esc(project.category)}</p><h3>${title}</h3><p>${esc(en ? project.en.description : project.description)}</p>${en ? `<p class="${homepage ? 'credit' : 'project-credit'}">${esc(project.en.credit)}</p>` : ''}${links}</div></article>`;
+  return `<article class="${classes.join(' ')}" data-project="${esc(project.id)}"><a class="${homepage ? 'work-image' : 'project-image'}" href="${copy.url ? esc(copy.url) : image}" aria-label="${copy.url ? title + ' · ' + esc(copy.action) : imageLabel}"><img src="${image}" alt="${alt}" loading="lazy" decoding="async"></a><div class="${homepage ? 'work-copy' : 'project-copy'}"><p class="eyebrow" lang="en">${number(index)} / ${esc(project.category)}</p><h3>${title}</h3><p>${esc(copy.description)}</p>${en ? `<p class="${homepage ? 'credit' : 'project-credit'}">${esc(copy.credit)}</p>` : ''}${action}${links}</div></article>`;
 }
 
 function replaceBlock(html, name, content) {
@@ -169,6 +175,17 @@ function card(work, index, en) {
   return `<a class="work-card film-card" data-home-film="${esc(work.id)}" href="${href}" aria-label="${title} 전체 영상 보기"><div class="frame">${still}</div><div class="caption"><span class="title">${title}</span><span class="spec"><span>${esc(work.subtitle)}</span><span>${seconds}s · Sound</span></span><p class="desc">${esc(work.caption)}</p></div></a>`;
 }
 let stale = false;
+function sync(file, updated) {
+  const target = path.join(root, file);
+  if (fs.existsSync(target) && fs.readFileSync(target, 'utf8') === updated) return;
+  if (process.argv.includes('--check')) { console.error(`Stale portfolio content: ${file}`); stale = true; }
+  else fs.writeFileSync(target, updated);
+}
+const concert = projects.find(project => project.id === 'project-09');
+for (const locale of ['ko', 'en']) {
+  const directory = (locale === 'en' ? concert.en.url : concert.url).slice(1);
+  sync(directory + 'index.html', renderSumgyeol(locale, concert, esc));
+}
 for (const [file, en] of [['index.html', false], ['en/index.html', true], ['works/index.html', false]]) {
   const target = path.join(root, file);
   const old = fs.readFileSync(target, 'utf8');
@@ -185,8 +202,13 @@ for (const [file, en] of [['index.html', false], ['en/index.html', true], ['work
     if (!allWorks.test(updated)) throw new Error(`Missing all-works link: ${file}`);
     updated = updated.replace(allWorks, (_match, prefix) => prefix + catalog.works.length);
   }
-  if (updated === old) continue;
-  if (process.argv.includes('--check')) { console.error(`Stale portfolio content: ${file}`); stale = true; }
-  else fs.writeFileSync(target, updated);
+  if (file !== 'works/index.html') {
+    const files = en ? ['works/home.css'] : ['works/home.css', 'script.js'];
+    for (const asset of files) {
+      const hash = createHash('sha256').update(fs.readFileSync(path.join(root, asset))).digest('hex').slice(0, 10);
+      updated = updated.replace(new RegExp(`((?:src|href)="/?${asset.replace('.', '\\.')}\\?v=)[^"]+`), (_match, prefix) => prefix + hash);
+    }
+  }
+  sync(file, updated);
 }
 if (stale) process.exitCode = 1;

@@ -9,7 +9,7 @@ const context = { window: {} };
 vm.runInNewContext(read('works/works.js'), context);
 const catalog = context.window.PORTFOLIO;
 const ids = ['ink-breath', 'gyeol', 'sand-pendulum'];
-const projectIds = ['project-08', 'project-01', 'project-02', 'project-04', 'project-05', 'project-06', 'project-07', 'project-03'];
+const projectIds = ['project-09', 'project-08', 'project-01', 'project-02', 'project-04', 'project-05', 'project-06', 'project-07', 'project-03'];
 
 test('both homepages show exactly the requested three films in order', () => {
   for (const file of ['index.html', 'en/index.html']) {
@@ -282,7 +282,7 @@ test('Korean remains the default and English filters keep the eight-work order a
   assert.match(read('works/index.html'), /<source id="viewer-video-source" type="video\/mp4">/);
 });
 
-test('both gallery languages display all eight homepage projects separately from the eight films', () => {
+test('both gallery languages display all nine homepage projects separately from the eight films', () => {
   for (const search of ['', '?lang=en']) {
     const page = galleryHarness('', search);
     const projects = page.element('#project-grid').innerHTML;
@@ -302,7 +302,7 @@ test('both gallery languages display all eight homepage projects separately from
       assert.match(projects, /Zandari Festa/);
       assert.match(projects, /Role: Creative direction/);
       assert.doesNotMatch(projects, /[가-힣]/);
-      assert.match(page.element('meta[name="description"]').getAttribute('content'), /8 films and 8 exhibitions and projects/);
+      assert.match(page.element('meta[name="description"]').getAttribute('content'), /8 films and 9 exhibitions and projects/);
     } else {
       assert.equal(page.copy('projects').innerHTML, '전시·프로젝트');
       assert.match(projects, /상상유랑/);
@@ -312,7 +312,7 @@ test('both gallery languages display all eight homepage projects separately from
   }
   const html = read('works/index.html');
   assert.match(html, /<a href="#projects"><span data-copy="projects">/);
-  assert.match(html, /미디어아트 영상 8편과 전시·프로젝트 8개/);
+  assert.match(html, /미디어아트 영상 8편과 전시·프로젝트 9개/);
 });
 
 test('English titles retain existing artist wording without repeating their subtitles', () => {
@@ -326,5 +326,49 @@ test('English titles retain existing artist wording without repeating their subt
     assert.doesNotMatch(card, /class="card-subtitle"/);
     const korean = galleryHarness('#work=' + id);
     assert.equal(korean.element('#viewer-subtitle').textContent, work.subtitle);
+  }
+});
+
+test('Sumgyeol leads the project archive with an Everyday I Fall in Love cover and a localized detail link', () => {
+  const project = JSON.parse(read('projects.json')).find(entry => entry.id === 'project-09');
+  assert.ok(project);
+  assert.equal(project.title, '숨결');
+  assert.equal(project.image, 'works/sumgyeol/posters/05.jpg');
+  assert.match(project.description, /하이진재즈블렌드 제 2회 정기 발표회.*함께 호흡하는 재즈의 숨결.*무대 아트 전반을 담당/);
+  assert.equal(project.url, '/works/sumgyeol/');
+  assert.ok(read('script.js').includes(project.url));
+  for (const [locale, search, detail] of [['ko', '', '/works/sumgyeol/'], ['en', '?lang=en', '/works/sumgyeol/en/']]) {
+    const markup = galleryHarness('', search).element('#project-grid').innerHTML;
+    const first = markup.match(/<article[^>]*data-project="project-09"[\s\S]*?<\/article>/)?.[0];
+    assert.ok(first, locale);
+    assert.ok(first.includes('src="/' + project.image + '"'));
+    assert.ok(first.split('href="' + detail + '"').length >= 3, 'cover and text should open the project');
+    assert.match(first, search ? /14 highlights/ : /14곡 하이라이트/);
+    if (search) assert.ok(read('en/index.html').includes('href="' + detail + '"'));
+  }
+});
+
+test('both stage-art pages present 14 ordered films, native links and an accessible song 05 player', () => {
+  for (const lang of ['ko', 'en']) {
+    const prefix = lang === 'ko' ? 'works/sumgyeol/' : 'works/sumgyeol/en/';
+    const html = read(prefix + 'index.html');
+    assert.ok(html.includes('<html lang="' + lang + '">'));
+    assert.ok(html.includes('rel="canonical" href="https://dexa.art/' + prefix + '"'));
+    assert.ok(read('sitemap.xml').includes('<loc>https://dexa.art/' + prefix + '</loc>'));
+    assert.match(html, lang === 'ko' ? /함께 호흡하는 재즈의 숨결/ : /The Breath of Jazz/);
+    assert.match(html, lang === 'ko' ? /무대 아트 전반/ : /stage art/i);
+    assert.match(html, /Everyday I Fall in Love/);
+    assert.match(html, /<video[^>]*controls[^>]*playsinline[^>]*preload="none"[^>]*poster="\/works\/sumgyeol\/posters\/05.jpg"/);
+    assert.match(html, /<source[^>]*sumgyeol-05\.mp4" type="video\/mp4">/);
+    const items = [...html.matchAll(/<a\b[^>]*data-song="(\d\d)"[^>]*>[\s\S]*?<\/a>/g)];
+    assert.deepEqual(items.map(m => m[1]), Array.from({ length: 14 }, (_, i) => String(i + 1).padStart(2, '0')));
+    for (const [card, id] of items) {
+      assert.ok(card.includes('href="https://github.com/DECK6/adxdeck/releases/download/stage-art-sumgyeol-20261219/sumgyeol-' + id + '.mp4"'));
+      assert.ok(card.includes('src="/works/sumgyeol/posters/' + id + '.jpg"'));
+      assert.ok(fs.statSync(path.join(root, 'works/sumgyeol/posters', id + '.jpg')).size > 1000);
+    }
+    assert.match(items[4][0], /Everyday I Fall in Love/);
+    assert.doesNotMatch(html, /\/Volumes\/|workers\.dev|\.mov\b|\.pdf\b|weave\.mp4|<video[^>]*autoplay/i);
+    if (lang === 'en') assert.doesNotMatch(html, /[가-힣]/);
   }
 });

@@ -1,5 +1,28 @@
 [
   {
+    "id": "project-09",
+    "section": "work",
+    "title": "숨결",
+    "englishTitle": "The Breath of Jazz",
+    "category": "Stage Art",
+    "description": "하이진재즈블렌드 제 2회 정기 발표회 〈함께 호흡하는 재즈의 숨결〉에서 무대 아트 전반을 담당했습니다. 팝티스트홀의 벽면과 천장을 잇는 열 개의 LED 화면에 열네 곡의 풍경을 펼쳤습니다.",
+    "url": "/works/sumgyeol/",
+    "action": "14곡 하이라이트 보기",
+    "imageAlt": "Everyday I Fall in Love의 종이 거리와 가로등이 펼쳐진 팝티스트홀 무대",
+    "en": {
+      "title": "The Breath of Jazz",
+      "description": "Deck created the stage art for all 14 songs in Hyejin Jazzblend’s second recital, bringing the walls and ceiling of Poptist Hall together across ten LED surfaces.",
+      "credit": "Stage art by Deck · Poptist Hall, 2026",
+      "imageAlt": "The paper streets and lampposts of Everyday I Fall in Love across the stage at Poptist Hall",
+      "url": "/works/sumgyeol/en/",
+      "action": "Watch all 14 highlights"
+    },
+    "tags": ["14곡 하이라이트", "Stage Art", "LED"],
+    "image": "works/sumgyeol/posters/05.jpg",
+    "size": "large",
+    "aspect": "panorama"
+  },
+  {
     "id": "project-08",
     "section": "work",
     "title": "Ultraviolet",

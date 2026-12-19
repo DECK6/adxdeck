@@ -467,6 +467,7 @@ document.addEventListener('DOMContentLoaded', function () {
 // Portfolio Data Fetching & Rendering
 // ==========================================
 const PORTFOLIO_DATA = [
+    {"id":"project-09","section":"work","title":"숨결","category":"Stage Art","description":"하이진재즈블렌드 제 2회 정기 발표회 〈함께 호흡하는 재즈의 숨결〉에서 무대 아트 전반을 담당했습니다.","tags":["14곡 하이라이트"],"url":"/works/sumgyeol/","image":"works/sumgyeol/posters/05.jpg","size":"large","aspect":"panorama"},
     {"id": "project-08", "section": "work", "title": "Ultraviolet", "englishTitle": "Rosalyn Song — Ultraviolet", "category": "Music Video Audiovisual", "description": "로잘린송 첫 정규앨범 ‘Psytechnography’ 타이틀곡 MV 오디오비주얼 참여 — Audio Visual: Deck (Yook Dae Geun).", "tags": ["Audiovisual", "Music Video", "Synesthesia", "Generative Visual"], "image": "rosalyn-ultraviolet-mv.jpg", "size": "large", "aspect": "cinematic", "links": [{"label": "Official Music Video", "url": "https://www.youtube.com/watch?v=ZTCMl5vlagk"}, {"label": "Visual-only · Psytechnographer", "url": "https://www.youtube.com/watch?v=AOcXbQCxDtM"}]},
     {"id": "project-01", "section": "work", "title": "상상유랑", "englishTitle": "le voyage dans l'imagenation", "category": "Immersive Exhibition", "description": "1채널 파일럿 전시, 458 갤러리 — 텍스트가 공간으로 확장되는 이머시브 전시", "tags": ["Media Art", "Interactive"], "icon": "view_in_ar", "color": "from-[#E50914]", "image": "sangsang.jpg", "size": "normal"},
     {"id": "project-02", "section": "work", "title": "PRECTXE", "englishTitle": "", "category": "Festival Production", "description": "Digital Media Art Festival General Production", "tags": ["Directing", "Production"], "icon": "festival", "color": "from-[#39FF14]", "image": "prectxe.png", "size": "large"},
@@ -498,7 +499,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
 async function loadProjects() {
     try {
-        const response = await fetch('projects.json');
+        const response = await fetch('projects.json', { cache: 'no-cache' });
         if (!response.ok) throw new Error('Fetch failed');
         const projects = await response.json();
         renderProjects(projects);
@@ -528,19 +529,20 @@ function renderProjects(projects) {
     if (workGrid) {
         workProjects.forEach((project) => {
             const spanClass = project.size === 'large' ? ' wide' : '';
-            const aspectClass = project.aspect === 'cinematic' ? ' cinematic' : '';
+            const aspectClass = project.aspect === 'cinematic' ? ' cinematic' : project.aspect === 'panorama' ? ' panorama' : '';
 
             // Image handling
             const mediaContent = project.image
-                ? `<img src="${project.image}" alt="${project.title}" loading="lazy">`
+                ? `<img src="${project.image}" alt="${project.imageAlt || project.title}" loading="lazy">`
                 : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--ink-text-dim);font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;text-align:center;padding:0 16px;">${project.category || ''}</div>`;
 
             const badge = project.url ? 'OPEN' : (project.size === 'large' ? 'FEATURED' : '');
             const spec2 = (project.tags && project.tags[0]) || project.englishTitle || '';
 
-            const clickAction = project.url ? `window.location.href='${project.url}'` : `openVideoModal('${project.id}')`;
+            const element = project.url ? 'a' : 'div';
+            const action = project.url ? `href="${project.url}"` : `onclick="openVideoModal('${project.id}')"`;
             const cardHTML = `
-            <div class="work-card${spanClass}${aspectClass}" onclick="${clickAction}">
+            <${element} class="work-card${spanClass}${aspectClass}" ${action}>
                 <div class="frame">${mediaContent}</div>
                 <div class="caption">
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
@@ -550,7 +552,7 @@ function renderProjects(projects) {
                     <span class="spec"><span>${project.category || ''}</span><span>${spec2}</span></span>
                     <p class="desc">${project.description}</p>
                 </div>
-            </div>`;
+            </${element}>`;
             workGrid.insertAdjacentHTML('beforeend', cardHTML);
         });
 

@@ -17,6 +17,7 @@ on:
       - 'scripts/portfolio-seo.test.mjs'
       - 'scripts/seo-readiness-check.js'
       - 'scripts/sync-art-portfolio.mjs'
+      - 'scripts/sumgyeol.mjs'
       - 'scripts/english-edition-regression.test.js'
       - 'osmu/**'
 
