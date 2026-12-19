@@ -15,18 +15,18 @@ test('both homepages show exactly the requested three films in order', () => {
   for (const file of ['index.html', 'en/index.html']) {
     const actual = [...read(file).matchAll(/data-home-film="([^"]+)"/g)].map(m => m[1]);
     assert.deepEqual(actual, ids, file);
-    const link = file.startsWith('en/') ? 'href="/works/?lang=en">View all 8 films' : 'href="/works/">미디어아트 8편 보기';
+    const link = file.startsWith('en/') ? 'href="/works/?lang=en">View all 9 films' : 'href="/works/">미디어아트 9편 보기';
     assert.ok(read(file).includes(link), file);
   }
 });
 
-test('the eight-film catalog has valid stills, public media, sound and individual loop settings', () => {
-  assert.equal(catalog.works.length, 8);
-  assert.equal(new Set(catalog.order).size, 8);
+test('the nine-film catalog has valid stills, public media, sound and individual loop settings', () => {
+  assert.equal(catalog.works.length, 9);
+  assert.equal(new Set(catalog.order).size, 9);
   for (const work of catalog.works) {
     assert.ok(catalog.order.includes(work.id));
     assert.ok(fs.existsSync(path.join(root, work.poster)), work.poster);
-    assert.match(work.video, /^https:\/\/github.com\/DECK6\/adxdeck\/releases\/download\/art-films-\d{8}\/[\w-]+\.mp4$/);
+    assert.match(work.video, /^https:\/\/github.com\/DECK6\/adxdeck\/releases\/download\/art-films-\d{8}(?:-resolution-of-shade)?\/[\w-]+\.mp4$/);
     assert.equal(work.sound, true);
     assert.ok(work.description.ko && work.description.en);
   }
@@ -126,7 +126,7 @@ function galleryHarness(hash = '', search = '') {
 test('the gallery replaces Yunseul and the whole seasonal series with the new ocean artwork', () => {
   const page = galleryHarness();
   const cards = [...page.element('#work-grid').innerHTML.matchAll(/data-work="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(cards, ['ink-breath','gyeol','sand-pendulum','breath-beneath-the-tide','nakhwa','gyeong','joinery','full-house']);
+  assert.deepEqual(cards, ['ink-breath','gyeol','sand-pendulum','breath-beneath-the-tide','nakhwa','gyeong','joinery','full-house','resolution-of-shade']);
   for (const id of ['weave','yunseul','four-seasons','spring','summer','autumn','winter']) {
     assert.ok(!catalog.works.some(w=>w.id===id));
     assert.doesNotMatch(read('works/index.html'), new RegExp('data-work="'+id+'"'));
@@ -163,29 +163,37 @@ test('the retired Weave film is absent from public pages, metadata and both lang
   }
 });
 
-test('Full House opens its full 16:9 film in either language and the player adapts on navigation', () => {
-  for (const [search, title] of [['', '만석'], ['?lang=en', 'Full House']]) {
-    const page = galleryHarness('#work=full-house', search);
-    const video = page.element('#viewer-video');
-    const source = page.element('#viewer-video-source').src;
-    assert.equal(page.element('#viewer').open, true);
-    assert.equal(page.element('#viewer-title').textContent, title);
-    assert.equal(page.element('#viewer-position').textContent, '08 / 08');
-    assert.match(source, /\/full-house\.mp4$/);
-    assert.equal(page.element('#download-preview').href, source);
-    assert.equal(video.poster, '/works/assets/posters/full-house.jpg');
-    assert.equal(video.style.aspectRatio, '3840 / 2160');
-    assert.equal(video.playCount, 0);
-    assert.equal(video.loop, false);
-    assert.equal(video.muted, false);
-    assert.match(page.element('#viewer-specs').innerHTML, /3840 × 2160.*30 fps.*02:30/);
-    assert.match(page.element('#viewer-description').textContent, /42.*18/);
-    assert.match(page.element('#viewer-credits').textContent, /Blender.*Three\.js.*Surge XT/);
-    page.next();
-    assert.equal(page.location.hash, '#work=ink-breath');
-    assert.equal(video.style.aspectRatio, '6144 / 2048');
-  }
-});
+for (const film of [
+  { id: 'full-house', titles: ['만석', 'Full House'], position: '08 / 09', description: [/42.*18/, /42.*18/],
+    credits: /Blender.*Three\.js.*Surge XT/, next: 'resolution-of-shade', aspect: '3840 / 2160' },
+  { id: 'resolution-of-shade', titles: ['그늘의 해상도', 'The Resolution of Shade'], position: '09 / 09', description: [/한강/, /Han River/],
+    credits: /Ableton Live.*Blender.*Three\.js/, next: 'ink-breath', aspect: '6144 / 2048' }
+]) {
+  test(film.titles[1] + ' opens in both languages and the player adapts on navigation', () => {
+    for (const [index, title] of film.titles.entries()) {
+      const page = galleryHarness('#work=' + film.id, index ? '?lang=en' : '');
+      const video = page.element('#viewer-video');
+      const source = page.element('#viewer-video-source').src;
+      assert.equal(page.element('#viewer').open, true);
+      assert.equal(page.element('#viewer-title').textContent, title);
+      assert.equal(page.element('#viewer-position').textContent, film.position);
+      assert.ok(source.endsWith('/' + film.id + '.mp4'));
+      assert.equal(page.element('#download-preview').href, source);
+      assert.equal(video.poster, '/works/assets/posters/' + film.id + '.jpg');
+      assert.equal(page.element('#download-poster').href, video.poster);
+      assert.equal(video.style.aspectRatio, '3840 / 2160');
+      assert.equal(video.playCount, 0);
+      assert.equal(video.loop, false);
+      assert.equal(video.muted, false);
+      assert.match(page.element('#viewer-specs').innerHTML, /3840 × 2160.*30 fps.*02:30/);
+      assert.match(page.element('#viewer-description').textContent, film.description[index]);
+      assert.match(page.element('#viewer-credits').textContent, film.credits);
+      page.next();
+      assert.equal(page.location.hash, '#work=' + film.next);
+      assert.equal(video.style.aspectRatio, film.aspect);
+    }
+  });
+}
 
 test('Gyeol alone lists the March 2027 exhibition without changing its 2026 film date', () => {
   const ko = '서울로미디어캔버스 · 2027년 3월부터 전시 예정';
@@ -297,7 +305,7 @@ test('description-only language changes preserve playback and the page language'
   }
 });
 
-test('Korean remains the default and English filters keep the eight-work order and file durations', () => {
+test('Korean remains the default and English filters keep the nine-work order and file durations', () => {
   const korean = galleryHarness('#work=gyeol', '?lang=unknown');
   assert.equal(korean.document.documentElement.lang, 'ko');
   assert.equal(korean.element('#viewer-title').textContent, '결');
@@ -310,19 +318,19 @@ test('Korean remains the default and English filters keep the eight-work order a
   assert.deepEqual(Array.from(catalog.order, id => {
     const work = catalog.works.find(work => work.id === id);
     return [id, work.duration];
-  }), [['ink-breath',59.5],['gyeol',60],['sand-pendulum',60],['breath-beneath-the-tide',90],['nakhwa',60],['gyeong',60],['joinery',60],['full-house',150]]);
+  }), [['ink-breath',59.5],['gyeol',60],['sand-pendulum',60],['breath-beneath-the-tide',90],['nakhwa',60],['gyeong',60],['joinery',60],['full-house',150],['resolution-of-shade',150]]);
   assert.match(english.copy('collectionContext').innerHTML, /current preview files/);
   assert.match(read('works/index.html'), /<source id="viewer-video-source" type="video\/mp4">/);
 });
 
-test('both gallery languages display all nine homepage projects separately from the eight films', () => {
+test('both gallery languages display all nine homepage projects separately from the nine films', () => {
   for (const search of ['', '?lang=en']) {
     const page = galleryHarness('', search);
     const projects = page.element('#project-grid').innerHTML;
     assert.deepEqual([...projects.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]), projectIds);
     assert.doesNotMatch(projects, /<details\b|<[^>]*\shidden(?:\s|=|>)/);
-    assert.equal(page.element('#filter-count').textContent, '08 FILMS');
-    assert.equal((page.element('#work-grid').innerHTML.match(/data-work=/g) || []).length, 8);
+    assert.equal(page.element('#filter-count').textContent, '09 FILMS');
+    assert.equal((page.element('#work-grid').innerHTML.match(/data-work=/g) || []).length, 9);
     const beforeFilter = projects;
     page.filter('confluence');
     assert.equal(page.element('#project-grid').innerHTML, beforeFilter);
@@ -335,7 +343,7 @@ test('both gallery languages display all nine homepage projects separately from 
       assert.match(projects, /Zandari Festa/);
       assert.match(projects, /Role: Creative direction/);
       assert.doesNotMatch(projects, /[가-힣]/);
-      assert.match(page.element('meta[name="description"]').getAttribute('content'), /8 films and 9 exhibitions and projects/);
+      assert.match(page.element('meta[name="description"]').getAttribute('content'), /9 films and 9 exhibitions and projects/);
     } else {
       assert.equal(page.copy('projects').innerHTML, '전시·프로젝트');
       assert.match(projects, /상상유랑/);
@@ -345,7 +353,7 @@ test('both gallery languages display all nine homepage projects separately from 
   }
   const html = read('works/index.html');
   assert.match(html, /<a href="#projects"><span data-copy="projects">/);
-  assert.match(html, /미디어아트 영상 8편과 전시·프로젝트 9개/);
+  assert.match(html, /미디어아트 영상 9편과 전시·프로젝트 9개/);
 });
 
 test('English titles retain existing artist wording without repeating their subtitles', () => {

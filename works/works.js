@@ -9,7 +9,8 @@ window.PORTFOLIO = {
     "nakhwa",
     "gyeong",
     "joinery",
-    "full-house"
+    "full-house",
+    "resolution-of-shade"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
   "artist": {
@@ -243,6 +244,33 @@ window.PORTFOLIO = {
       "subtitleEn": "One clap, two in reply",
       "captionEn": "In an empty ballpark, seat 42 claps once. Across the field, seat 18 answers with two claps.",
       "creditEn": "Concept, direction, programming and sound by Deck · Blender · Three.js · Surge XT"
+    },
+    {
+      "id": "resolution-of-shade",
+      "title": "그늘의 해상도",
+      "subtitle": "한쪽 빛으로 읽는 서울",
+      "titleEn": "The Resolution of Shade",
+      "year": 2026,
+      "group": "individual",
+      "caption": "그늘이 흰 자기판을 지나면 기와 사이의 골이 드러나고, 다리 아래 매끈한 자리가 한강으로 보이기 시작한다.",
+      "description": {
+        "ko": "처음 본 마당에는 장독이 몇 개였을까?\n\n흰 자기판 양쪽에서 낮게 빛이 들어온다. 한쪽 빛이 가려지자 기왓골마다 가느다란 그림자가 생기고 처마 아래 장독이 드러난다. 골목을 따라 남산을 넘으면 다리의 그림자가 방향을 바꾼다. 다리 아래 매끈하게 비워 둔 자리가 한강이다.\n\n두 그늘이 겹치면 방금 본 동네가 사라진다. 서로 다른 순간에 본 풍경이 기억 속에서 한 장의 서울로 이어진다. 처음의 마당으로 돌아왔을 때, 빛은 반대편에서 든다.",
+        "en": "How many earthenware jars were in the courtyard the first time you saw it?\n\nTwo low beams of light fall across a slab of white porcelain. One is blocked. A fine shadow forms between each pair of roof tiles, and jars emerge beneath the eaves. The alleys lead over Namsan. The shadow of a bridge slips from one side of its piers to the other. The smooth stretch of porcelain beneath it becomes the Han River.\n\nWhere the two shadows overlap, a whole neighbourhood disappears. Only in memory do these glimpses of Seoul fit together. When we return to the courtyard, the light comes from the other side."
+      },
+      "poster": "/works/assets/posters/resolution-of-shade.jpg",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261219-resolution-of-shade/resolution-of-shade.mp4",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 30,
+      "duration": 150,
+      "sound": true,
+      "loop": false,
+      "credit": "구상·연출·프로그래밍·음악 육대근(DECK) · Ableton Live · Blender · Three.js",
+      "subtitleEn": "Seoul in raking light",
+      "captionEn": "As shade moves across white porcelain, the ridges of a tiled roof appear. A smooth expanse beneath a bridge becomes the Han River.",
+      "creditEn": "Concept, direction, programming and music by Deck · Ableton Live · Blender · Three.js"
     }
   ],
   "homeFeatured": [
