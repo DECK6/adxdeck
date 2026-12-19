@@ -15,18 +15,18 @@ test('both homepages show exactly the requested three films in order', () => {
   for (const file of ['index.html', 'en/index.html']) {
     const actual = [...read(file).matchAll(/data-home-film="([^"]+)"/g)].map(m => m[1]);
     assert.deepEqual(actual, ids, file);
-    const link = file.startsWith('en/') ? 'href="/works/?lang=en">View all 9 films' : 'href="/works/">미디어아트 9편 보기';
+    const link = file.startsWith('en/') ? 'href="/works/?lang=en">View all 10 films' : 'href="/works/">미디어아트 10편 보기';
     assert.ok(read(file).includes(link), file);
   }
 });
 
-test('the nine-film catalog has valid stills, public media, sound and individual loop settings', () => {
-  assert.equal(catalog.works.length, 9);
-  assert.equal(new Set(catalog.order).size, 9);
+test('the ten-film catalog has valid stills, public media, sound and individual loop settings', () => {
+  assert.equal(catalog.works.length, 10);
+  assert.equal(new Set(catalog.order).size, 10);
   for (const work of catalog.works) {
     assert.ok(catalog.order.includes(work.id));
     assert.ok(fs.existsSync(path.join(root, work.poster)), work.poster);
-    assert.match(work.video, /^https:\/\/github.com\/DECK6\/adxdeck\/releases\/download\/art-films-\d{8}(?:-resolution-of-shade)?\/[\w-]+\.mp4$/);
+    assert.match(work.video, /^https:\/\/github.com\/DECK6\/adxdeck\/releases\/download\/art-films-\d{8}(?:-resolution-of-shade|-the-habit-of-a-path)?\/[\w-]+\.mp4$/);
     assert.equal(work.sound, true);
     assert.ok(work.description.ko && work.description.en);
   }
@@ -126,7 +126,7 @@ function galleryHarness(hash = '', search = '') {
 test('the gallery replaces Yunseul and the whole seasonal series with the new ocean artwork', () => {
   const page = galleryHarness();
   const cards = [...page.element('#work-grid').innerHTML.matchAll(/data-work="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(cards, ['ink-breath','gyeol','sand-pendulum','breath-beneath-the-tide','nakhwa','gyeong','joinery','full-house','resolution-of-shade']);
+  assert.deepEqual(cards, ['ink-breath','gyeol','sand-pendulum','breath-beneath-the-tide','nakhwa','gyeong','joinery','full-house','resolution-of-shade','the-habit-of-a-path']);
   for (const id of ['weave','yunseul','four-seasons','spring','summer','autumn','winter']) {
     assert.ok(!catalog.works.some(w=>w.id===id));
     assert.doesNotMatch(read('works/index.html'), new RegExp('data-work="'+id+'"'));
@@ -164,10 +164,12 @@ test('the retired Weave film is absent from public pages, metadata and both lang
 });
 
 for (const film of [
-  { id: 'full-house', titles: ['만석', 'Full House'], position: '08 / 09', description: [/42.*18/, /42.*18/],
+  { id: 'full-house', titles: ['만석', 'Full House'], position: '08 / 10', time: '02:30', description: [/42.*18/, /42.*18/],
     credits: /Blender.*Three\.js.*Surge XT/, next: 'resolution-of-shade', aspect: '3840 / 2160' },
-  { id: 'resolution-of-shade', titles: ['그늘의 해상도', 'The Resolution of Shade'], position: '09 / 09', description: [/한강/, /Han River/],
-    credits: /Ableton Live.*Blender.*Three\.js/, next: 'ink-breath', aspect: '6144 / 2048' }
+  { id: 'resolution-of-shade', titles: ['그늘의 해상도', 'The Resolution of Shade'], position: '09 / 10', time: '02:30', description: [/한강/, /Han River/],
+    credits: /Ableton Live.*Blender.*Three\.js/, next: 'the-habit-of-a-path', aspect: '3840 / 2160' },
+  { id: 'the-habit-of-a-path', titles: ['길의 버릇', 'The Habit of a Path'], position: '10 / 10', time: '02:06', description: [/창신동.*첫눈/, /first snow.*Changsin-dong/],
+    credits: /Ableton Live.*Blender.*Three\.js.*WBDS v6.*Fukuchi.*Fukuchi.*Duarte.*10\.6084\/m9\.figshare\.5722711\.v6.*CC BY 4\.0/, next: 'ink-breath', aspect: '6144 / 2048' }
 ]) {
   test(film.titles[1] + ' opens in both languages and the player adapts on navigation', () => {
     for (const [index, title] of film.titles.entries()) {
@@ -185,7 +187,7 @@ for (const film of [
       assert.equal(video.playCount, 0);
       assert.equal(video.loop, false);
       assert.equal(video.muted, false);
-      assert.match(page.element('#viewer-specs').innerHTML, /3840 × 2160.*30 fps.*02:30/);
+      assert.match(page.element('#viewer-specs').innerHTML, new RegExp('3840 × 2160.*30 fps.*' + film.time));
       assert.match(page.element('#viewer-description').textContent, film.description[index]);
       assert.match(page.element('#viewer-credits').textContent, film.credits);
       page.next();
@@ -305,7 +307,7 @@ test('description-only language changes preserve playback and the page language'
   }
 });
 
-test('Korean remains the default and English filters keep the nine-work order and file durations', () => {
+test('Korean remains the default and English filters keep the ten-work order and file durations', () => {
   const korean = galleryHarness('#work=gyeol', '?lang=unknown');
   assert.equal(korean.document.documentElement.lang, 'ko');
   assert.equal(korean.element('#viewer-title').textContent, '결');
@@ -318,19 +320,19 @@ test('Korean remains the default and English filters keep the nine-work order an
   assert.deepEqual(Array.from(catalog.order, id => {
     const work = catalog.works.find(work => work.id === id);
     return [id, work.duration];
-  }), [['ink-breath',59.5],['gyeol',60],['sand-pendulum',60],['breath-beneath-the-tide',90],['nakhwa',60],['gyeong',60],['joinery',60],['full-house',150],['resolution-of-shade',150]]);
+  }), [['ink-breath',59.5],['gyeol',60],['sand-pendulum',60],['breath-beneath-the-tide',90],['nakhwa',60],['gyeong',60],['joinery',60],['full-house',150],['resolution-of-shade',150],['the-habit-of-a-path',126]]);
   assert.match(english.copy('collectionContext').innerHTML, /current preview files/);
   assert.match(read('works/index.html'), /<source id="viewer-video-source" type="video\/mp4">/);
 });
 
-test('both gallery languages display all nine homepage projects separately from the nine films', () => {
+test('both gallery languages display all nine homepage projects separately from the ten films', () => {
   for (const search of ['', '?lang=en']) {
     const page = galleryHarness('', search);
     const projects = page.element('#project-grid').innerHTML;
     assert.deepEqual([...projects.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]), projectIds);
     assert.doesNotMatch(projects, /<details\b|<[^>]*\shidden(?:\s|=|>)/);
-    assert.equal(page.element('#filter-count').textContent, '09 FILMS');
-    assert.equal((page.element('#work-grid').innerHTML.match(/data-work=/g) || []).length, 9);
+    assert.equal(page.element('#filter-count').textContent, '10 FILMS');
+    assert.equal((page.element('#work-grid').innerHTML.match(/data-work=/g) || []).length, 10);
     const beforeFilter = projects;
     page.filter('confluence');
     assert.equal(page.element('#project-grid').innerHTML, beforeFilter);
@@ -343,7 +345,7 @@ test('both gallery languages display all nine homepage projects separately from 
       assert.match(projects, /Zandari Festa/);
       assert.match(projects, /Role: Creative direction/);
       assert.doesNotMatch(projects, /[가-힣]/);
-      assert.match(page.element('meta[name="description"]').getAttribute('content'), /9 films and 9 exhibitions and projects/);
+      assert.match(page.element('meta[name="description"]').getAttribute('content'), /10 films and 9 exhibitions and projects/);
     } else {
       assert.equal(page.copy('projects').innerHTML, '전시·프로젝트');
       assert.match(projects, /상상유랑/);
@@ -353,7 +355,7 @@ test('both gallery languages display all nine homepage projects separately from 
   }
   const html = read('works/index.html');
   assert.match(html, /<a href="#projects"><span data-copy="projects">/);
-  assert.match(html, /미디어아트 영상 9편과 전시·프로젝트 9개/);
+  assert.match(html, /미디어아트 영상 10편과 전시·프로젝트 9개/);
 });
 
 test('English titles retain existing artist wording without repeating their subtitles', () => {

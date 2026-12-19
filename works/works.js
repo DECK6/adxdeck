@@ -10,7 +10,8 @@ window.PORTFOLIO = {
     "gyeong",
     "joinery",
     "full-house",
-    "resolution-of-shade"
+    "resolution-of-shade",
+    "the-habit-of-a-path"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
   "artist": {
@@ -271,6 +272,33 @@ window.PORTFOLIO = {
       "subtitleEn": "Seoul in raking light",
       "captionEn": "As shade moves across white porcelain, the ridges of a tiled roof appear. A smooth expanse beneath a bridge becomes the Han River.",
       "creditEn": "Concept, direction, programming and music by Deck · Ableton Live · Blender · Three.js"
+    },
+    {
+      "id": "the-habit-of-a-path",
+      "title": "길의 버릇",
+      "subtitle": "창신동의 첫눈",
+      "titleEn": "The Habit of a Path",
+      "year": 2026,
+      "group": "individual",
+      "caption": "첫눈 위에서 두 사람이 서로에게 길을 내준다. 뒤에 온 사람들은 그 굽이까지 따라 걷는다.",
+      "description": {
+        "ko": "서울 창신동, 밤새 첫눈이 쌓인 봉제 골목. 마주 오던 두 사람이 서로 길을 터 주려다 같은 쪽으로 비킨다. 반대쪽으로 다시, 또 함께. 한 사람이 잠깐 기다리는 사이 다른 사람이 눈 위로 크게 돌아간다.\n\n뒤따르는 발이 그 굽이를 거듭 밟는다. 처음 두 사람이 신었던 신발의 무늬는 지워져도 그들이 서로를 위해 비워 둔 자리는 남는다.\n\n한참 뒤 한 사람이 온다. 마주 오는 이가 없는데도, 걸음은 거기서 조금 휜다.\n\n길은 비켜 가는 법을 배웠다. 그 이유도 배웠을까?",
+        "en": "The first snow of the season has settled overnight along a narrow lane in Seoul’s Changsin-dong garment district. Two strangers step aside to let each other pass. They choose the same side. They try the other way. Again, together. One waits while the other takes a wide arc through fresh snow.\n\nMore feet follow the bend. The first two sets of tread marks disappear. The small patch of snow the strangers left for each other remains.\n\nMuch later, someone walks down the lane alone. With no one coming the other way, their steps still veer a little at the same spot.\n\nThe path has learned to step aside. Has it learned why?"
+      },
+      "poster": "/works/assets/posters/the-habit-of-a-path.jpg",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261220-the-habit-of-a-path/the-habit-of-a-path.mp4",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 30,
+      "duration": 126,
+      "sound": true,
+      "loop": false,
+      "credit": "구상·연출·프로그래밍·음악 육대근(DECK) · Ableton Live · Blender · Three.js · 보행 자료 WBDS v6에서 접지 구간 48개를 선별해 정규화했다. Claudiane Fukuchi, Reginaldo Fukuchi, Marcos Duarte · DOI 10.6084/m9.figshare.5722711.v6 · CC BY 4.0",
+      "subtitleEn": "First snow in Changsin-dong",
+      "captionEn": "Two strangers step aside in fresh snow to let each other pass. Those who come later follow the bend they leave behind.",
+      "creditEn": "Concept, direction, programming and music by Deck · Ableton Live · Blender · Three.js · Gait timing adapted from 48 selected and normalized stance curves in WBDS v6 by Claudiane Fukuchi, Reginaldo Fukuchi and Marcos Duarte · DOI 10.6084/m9.figshare.5722711.v6 · CC BY 4.0"
     }
   ],
   "homeFeatured": [
