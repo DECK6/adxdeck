@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>음성인식용 WAV를 16 kHz로 바꿨더니 1초가 3초가 됐다 | DEXA Blog</title>
+    <meta name="description" content="음성인식에 넣을 두 WAV 파일은 모두 16 kHz입니다. 그런데 한쪽은 1초짜리 녹음이 3초로 늘어났습니다. FFmpeg로 만든 시험음에서 프레임 수와 신호의 시작 시각을 확인하고, 받아쓰기 전에 무엇을 검사할지 짚어 봅니다." />
+    <link rel="canonical" href="https://dexa.art/blog/posts/when-a-16-khz-audio-file-plays-three-times-as-long/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="음성인식용 WAV를 16 kHz로 바꿨더니 1초가 3초가 됐다" />
+    <meta property="og:description" content="음성인식에 넣을 두 WAV 파일은 모두 16 kHz입니다. 그런데 한쪽은 1초짜리 녹음이 3초로 늘어났습니다. FFmpeg로 만든 시험음에서 프레임 수와 신호의 시작 시각을 확인하고, 받아쓰기 전에 무엇을 검사할지 짚어 봅니다." />
+    <meta property="og:url" content="https://dexa.art/blog/posts/when-a-16-khz-audio-file-plays-three-times-as-long/" />
+    <meta property="og:image" content="https://dexa.art/blog/images/when-a-16-khz-audio-file-plays-three-times-as-long-cover.png" />
+    <meta property="og:site_name" content="DEXA" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta property="article:modified_time" content="2026-12-20" />
+    <meta property="article:author" content="육대근" />
+    <meta property="article:tag" content="AI" />
+    <meta property="article:tag" content="speech-recognition" />
+    <meta property="article:tag" content="audio" />
+    <meta property="article:tag" content="work-design" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="음성인식용 WAV를 16 kHz로 바꿨더니 1초가 3초가 됐다" />
+    <meta name="twitter:description" content="음성인식에 넣을 두 WAV 파일은 모두 16 kHz입니다. 그런데 한쪽은 1초짜리 녹음이 3초로 늘어났습니다. FFmpeg로 만든 시험음에서 프레임 수와 신호의 시작 시각을 확인하고, 받아쓰기 전에 무엇을 검사할지 짚어 봅니다." />
+    <meta name="twitter:image" content="https://dexa.art/blog/images/when-a-16-khz-audio-file-plays-three-times-as-long-cover.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ko-KR","headline":"음성인식용 WAV를 16 kHz로 바꿨더니 1초가 3초가 됐다","description":"음성인식에 넣을 두 WAV 파일은 모두 16 kHz입니다. 그런데 한쪽은 1초짜리 녹음이 3초로 늘어났습니다. FFmpeg로 만든 시험음에서 프레임 수와 신호의 시작 시각을 확인하고, 받아쓰기 전에 무엇을 검사할지 짚어 봅니다.","image":"https://dexa.art/blog/images/when-a-16-khz-audio-file-plays-three-times-as-long-cover.png","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"육대근"},"publisher":{"@type":"Organization","name":"DEXA","logo":{"@type":"ImageObject","url":"https://dexa.art/dexa_logo.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dexa.art/blog/posts/when-a-16-khz-audio-file-plays-three-times-as-long/"},"articleSection":"AI · AX","keywords":"AI, speech-recognition, audio, work-design"}</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/dexa-theme.css" />
+</head>
+<body>
+    <!-- SHARED_NAV_START -->
+<nav class="dx-nav">
+        <a href="/" class="dx-nav-brand">
+            <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
+                <g stroke-linejoin="round">
+                    <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
+                    <path d="M60 20 79 53H41Z" fill="#17181B"></path>
+                    <path d="M36 57 55 90H17Z" fill="#17181B"></path>
+                    <path d="M84 57 103 90H65Z" fill="#FF5A1F"></path>
+                    <path d="M60 51 79 84H41Z" fill="#F5F1E6" stroke="#17181B" stroke-width="3.5"></path>
+                </g>
+            </svg>
+            <span class="wordmark">DEXA<span class="dot">.</span></span>
+            <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
+        </a>
+        <div class="dx-nav-links">
+            <a href="/">HOME</a>
+            <a href="/#studio">STUDIO</a>
+            <a href="/#solutions">SOLUTIONS</a>
+            <a href="/blog/" class="active" aria-current="page">BLOG</a>
+            <a href="/about-deck.html">ABOUT</a>
+            <a href="/#contact">CONTACT</a>
+        </div>
+        <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+    <!-- Mobile Navigation -->
+    <nav id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/">HOME</a>
+        <a href="/#studio">STUDIO</a>
+        <a href="/#solutions">SOLUTIONS</a>
+        <a href="/blog/" class="active" aria-current="page">BLOG</a>
+        <a href="/about-deck.html">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+    </nav>
+    <!-- SHARED_NAV_END -->
+    <main style="padding:128px 24px 96px;">
+        <article style="max-width:720px;margin:0 auto;">
+            <div style="margin-bottom:40px;">
+                <a href="/blog/" class="btn-ghost" style="padding-left:0;">← Back to Blog</a>
+                <div class="dx-meta" style="margin-top:20px;">
+                    <span class="dx-badge">AI · AX</span>
+                    <span class="dx-date">Article · 2026.12.20</span>
+                </div>
+            </div>
+            <div class="prose">
+                <h1>음성인식용 WAV를 16 kHz로 바꿨더니 1초가 3초가 됐다</h1>
+                <p style="color:var(--muted);font-size:17px;">음성인식에 넣을 두 WAV 파일은 모두 16 kHz입니다. 그런데 한쪽은 1초짜리 녹음이 3초로 늘어났습니다. FFmpeg로 만든 시험음에서 프레임 수와 신호의 시작 시각을 확인하고, 받아쓰기 전에 무엇을 검사할지 짚어 봅니다.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;"><span class="dx-tag-chip">AI</span><span class="dx-tag-chip">speech-recognition</span><span class="dx-tag-chip">audio</span><span class="dx-tag-chip">work-design</span></div>
+<p><img src="/blog/images/when-a-16-khz-audio-file-plays-three-times-as-long-cover.png" alt="녹음기와 초시계를 나란히 놓아 녹음의 재생 시간을 표현한 개념 표지" loading="lazy"></p>
+<p><em>표지는 GPT Image 2로 제작한 개념 이미지입니다.</em></p>
+<p>회의 녹음을 받아쓰는 시스템에서 검수자는 문장을 누르면 원음의 해당 구간을 듣는다. 여기서는 시스템이 16 kHz 모노 PCM을 받는다고 가정한다. 현장에서 받은 녹음은 48 kHz다. 변환한 WAV를 열었을 때 속성 창에 ‘16,000 Hz’가 찍힌다. 이제 문장 옆의 재생 버튼을 눌러도 원본에서 같은 순간이 들릴까?</p>
+<h2>같은 16 kHz 파일이 서로 다른 길이가 되는 이유</h2>
+<p>PCM 오디오의 샘플레이트는 1초에 몇 개의 오디오 프레임을 재생하는지 나타낸다. 모노에서는 한 프레임에 샘플 하나가 들어간다. 따라서 48,000프레임을 48,000 Hz로 재생하면 1초다. <strong>같은 48,000프레임을 초당 16,000프레임으로 읽으라고만 바꾸면 재생에 3초가 걸린다.</strong> 원래 0.25초에 시작하던 소리도 0.75초에 시작한다.</p>
+<p>원래 길이를 보존하려면 1초의 신호를 새 샘플레이트에 맞는 16,000프레임으로 다시 만들어야 한다. 이 과정을 리샘플링이라고 한다. FFmpeg에서 <code>asetrate</code>는 PCM 샘플을 그대로 둔 채 재생률을 바꾼다. <code>aresample</code>은 신호를 출력 샘플레이트에 맞게 변환한다. 두 명령으로 파일을 만들어 보면 차이는 재생 시간에 드러난다. <a href="https://ffmpeg.org/ffmpeg-filters.html#asetrate">FFmpeg asetrate 문서</a> · <a href="https://ffmpeg.org/ffmpeg-filters.html#aresample">FFmpeg aresample 문서</a></p>
+<h2>1초 파일 안에 짧은 신호를 심어 확인하기</h2>
+<p>말소리는 어느 순간에 시작했다고 볼지 사람마다 다를 수 있다. 시험용 녹음에는 시간을 아는 짧은 신호를 썼다. 아래 첫 명령은 0.25초 길이의 600 Hz 음 앞에 250밀리초의 무음을 붙이고, 뒤를 무음으로 채워 전체가 1초인 모노 WAV를 만든다. 다음 두 명령은 같은 원본으로 비교 파일을 한 개씩 만든다. 빈 작업 폴더에서 실행하면 된다.</p>
+<pre><code class="language-sh">ffmpeg -v error -f lavfi -i &quot;sine=frequency=600:sample_rate=48000:duration=0.25&quot; -af &quot;adelay=250,apad&quot; -t 1 -c:a pcm_s16le source.wav
+ffmpeg -v error -i source.wav -af asetrate=16000 -c:a pcm_s16le relabeled.wav
+ffmpeg -v error -i source.wav -af aresample=16000 -c:a pcm_s16le resampled.wav</code></pre>
+<div class="table-scroll"><table><thead><tr><th>다시 연 파일</th><th>샘플레이트</th><th>오디오 프레임 수</th><th>재생 시간</th><th>신호 시작 시각</th></tr></thead><tbody><tr><td>원본</td><td>48,000 Hz</td><td>48,000</td><td>1.00초</td><td>0.25초</td></tr><tr><td>재생률만 변경</td><td>16,000 Hz</td><td>48,000</td><td>3.00초</td><td>0.75초</td></tr><tr><td>리샘플링</td><td>16,000 Hz</td><td>16,000</td><td>1.00초</td><td>0.25초</td></tr></tbody></table></div>
+<p>세 파일을 다시 열어 프레임 수를 샘플레이트로 나눠 재생 시간을 구했다. 신호 시작 시각은 10밀리초 단위로 나눈 구간에서 소리가 잡히기 시작한 때다. 재생률만 바꾼 파일에서는 원본과 PCM 바이트가 같았는데도 소리가 늦게 나왔다. 리샘플링한 파일은 프레임 수가 줄었지만 신호는 원래 시각에 나타났다. 필터가 있는 변환의 경계를 한 샘플 단위까지 같다고 가정할 필요 없이, 이 시험에서는 두 경우를 충분히 가려낼 수 있다. <a href="https://docs.python.org/3/library/wave.html#wave.Wave_read.getnframes">Python wave의 프레임 수·샘플레이트 조회</a></p>
+<h2>받아쓰기 결과와 원음을 다시 연결할 때</h2>
+<p>이제 검수 화면에서 같은 신호를 다시 찾아보자. 재생률만 바꾼 시험음에서 신호가 나타난 시각은 0.75초다. 이 숫자를 그대로 원본 플레이어에 넘기면 원본의 0.75초는 이미 신호가 끝난 뒤다. 검수자가 듣는 것은 무음이다. 음성인식 모델을 호출하지 않고도, 파일 변환만으로 구간 링크가 어긋날 수 있음을 재현한 셈이다.</p>
+<p>실제 회의 파일을 점검할 때는 먼저 모델 입력과 검수 화면이 각각 어느 파일을 읽는지 확인한다. 원본을 재생하는 화면이라면 변환 전후의 <strong>길이와 시간 기준점</strong>이 맞는지 함께 본다. 전체 길이가 같아도 앞의 무음을 잘라 내고 뒤에 같은 길이의 패딩을 붙였다면 중간의 발화 위치는 달라진다. 긴 파일을 나눠 처리한다면 각 조각의 시작 시각이 원본 기준인지, 잘라낸 조각의 0초 기준인지도 기록해야 한다.</p>
+<p>위 시험은 변환 뒤에도 시간이 보존됐는지 확인하는 방법이다. 실제 받아쓰기 정확도는 업무에서 쓰는 녹음과 기준 문장으로 따로 측정한다. 전사 결과가 어긋난 날, 모델을 바꾸기 전에 같은 파일에서 같은 순간을 듣고 있는지부터 확인하면 조사할 범위를 줄일 수 있다.</p>
+            </div>
+            <aside class="panel-card" style="padding:24px;margin-top:40px;" aria-label="AX 실무 읽기 안내">
+                <span class="dx-kicker">AI · AX / NEXT STEP</span>
+                <h2 style="font-size:22px;margin:12px 0;">도구에서 업무 전환으로</h2>
+                <p style="color:var(--muted);line-height:1.7;">이 글의 주제를 업무 설계, 지식 관리, 자동화, 검증과 연결해 보세요. 특정 도구에 한정되지 않는 읽기 경로를 정리했습니다.</p>
+                <a class="btn-ghost" href="/blog/ax/">AX 실무 가이드 보기 →</a>
+            </aside>
+            <nav class="spec-list" style="margin-top:64px;" aria-label="Post navigation">
+                <a id="prev-post" href="/blog/posts/when-ai-reads-a-product-code-as-a-number/" class="spec-row" style="text-decoration:none;"><span class="k">← PREV</span><span>AI가 상품 코드 앞의 0을 지웠더니 두 품목이 하나가 됐다</span></a>
+                <span></span>
+            </nav>
+        </article>
+    </main>
+    <!-- SHARED_FOOTER_START -->
+<footer class="dx-footer">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px;">
+            <img src="/dexa_logo_light.svg" alt="DEXA" style="height:48px;width:auto;">
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;border-top:1px solid var(--line);padding-top:32px;margin-bottom:32px;">
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Sitemap</h4>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted);">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/#studio">Studio</a></li>
+                    <li><a href="/#solutions">Solutions</a></li>
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Legal</h4>
+                <ul style="list-style:none;margin:0;padding:0;">
+                    <!-- Placeholders -->
+                </ul>
+            </div>
+        </div>
+        <p class="dx-footer-note" style="margin:0;">
+            Where AI Meets Art.<br />
+            © 2025 DEXA. All rights reserved.<br />
+            (formerly ADX Worklab)
+        </p>
+    </footer>
+    <!-- SHARED_FOOTER_END -->
+    <script src="/blog/blog.js"></script>
+</body>
+</html>

@@ -1,5 +1,24 @@
 [
   {
+    "slug": "when-a-16-khz-audio-file-plays-three-times-as-long",
+    "file": "_built/when-a-16-khz-audio-file-plays-three-times-as-long.md",
+    "title": "음성인식용 WAV를 16 kHz로 바꿨더니 1초가 3초가 됐다",
+    "description": "음성인식에 넣을 두 WAV 파일은 모두 16 kHz입니다. 그런데 한쪽은 1초짜리 녹음이 3초로 늘어났습니다. FFmpeg로 만든 시험음에서 프레임 수와 신호의 시작 시각을 확인하고, 받아쓰기 전에 무엇을 검사할지 짚어 봅니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "speech-recognition",
+      "audio",
+      "work-design"
+    ],
+    "date": "2026-12-20",
+    "modified": "2026-12-20",
+    "thumbnail": "images/when-a-16-khz-audio-file-plays-three-times-as-long-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "when-ai-reads-a-product-code-as-a-number",
     "file": "_built/when-ai-reads-a-product-code-as-a-number.md",
     "title": "AI가 상품 코드 앞의 0을 지웠더니 두 품목이 하나가 됐다",
