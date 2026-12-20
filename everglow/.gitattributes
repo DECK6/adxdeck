@@ -1,0 +1,2 @@
+# Preserve upstream GLSL strings inside the generated Three.js bundle.
+/app.js -whitespace linguist-generated=true
