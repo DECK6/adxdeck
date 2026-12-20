@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{max-width:47rem;margin:0 auto;padding:0 clamp(1.2rem,5vw,3rem);font:1.02rem/1.84 Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;color:#263f39;background:#fffdf8}
+header,footer{display:flex;gap:.65rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1.2rem 0;font-size:.94rem}
+header{border-bottom:1px solid #d1dbd0}
+header a:first-child{display:flex;align-items:center;gap:.55rem;font-size:1.17rem;letter-spacing:-.05em;text-decoration:none;font-weight:800}
+footer{margin-top:3rem;border-top:1px solid #d1dbd0;padding-bottom:3rem}
+a{color:#126050;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #af5325;outline-offset:4px}
+.date{margin:2.7rem 0 .3rem;font-size:.88rem;color:#53695f}
+h1,h2,dt{color:#163f36;line-height:1.45;letter-spacing:-.04em}
+h1{margin:0;font:700 clamp(1.95rem,6vw,2.55rem)/1.42 "Iowan Old Style","AppleMyungjo",serif}
+h2{font-size:1.36rem;margin:2.3rem 0 .6rem}
+.lead{background:#ebf2e9;padding:1.05rem 1.25rem;border-radius:4px}
+p{margin:.7rem 0}
+dt{font-weight:700;margin:1.15rem 0 .25rem}
+dd{margin:0}
+ul{padding-left:1.2rem}
+li{margin:1rem 0}
+@media print{header,footer{display:none}body{background:white;font-size:11pt}h2,dt{break-after:avoid}}
