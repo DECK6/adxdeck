@@ -35,7 +35,7 @@
     sans-serif;
   letter-spacing: -0.03em;
   color: var(--milk);
-  background: #041327;
+  background: #040515;
 }
 * {
   box-sizing: border-box;
@@ -134,42 +134,35 @@ svg {
   position: fixed;
   z-index: -1;
   overflow: hidden;
-  background: #051529;
+  background: #040515;
 }
 .valley {
   background:
-    linear-gradient(180deg, rgba(2, 6, 19, 0.25), transparent 37%, rgba(2, 11, 24, 0.19)),
-    url('./assets/midnight.webp') center center/100% 100% no-repeat;
+    radial-gradient(ellipse 52% 70% at var(--cx) var(--cy), #141b4757, #06081a22 62%, #03040f73),
+    url('./assets/midnight.webp?v=light1') center/cover,
+    #030410;
 }
 .moonlight {
-  background:
-    radial-gradient(ellipse 37% 72% at var(--cx) 54%, #638aa436, transparent 78%),
-    linear-gradient(90deg, rgba(1, 11, 25, 0.66), rgba(4, 16, 32, 0.4) 32%, transparent 59%);
+  background: radial-gradient(
+    ellipse calc(var(--h) * 0.37) calc(var(--h) * 0.6) at var(--cx) var(--cy),
+    #8b665c19 0%,
+    transparent 90%
+  );
   transition: opacity 0.5s;
 }
 .snowpool {
   position: absolute;
-  top: calc(var(--cy) + var(--h) * 0.461);
+  top: calc(var(--cy) + var(--h) * 0.448);
   left: var(--cx);
-  width: calc(var(--h) * 0.91);
-  height: calc(var(--h) * 0.149);
+  width: calc(var(--h) * 1.35);
+  height: calc(var(--h) * 0.21);
   transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse, #ffca7f94 0%, #efbc7f5e 29%, #bde4fd24 50%, transparent 70%);
+  background: radial-gradient(ellipse, #ffaa4b28, #8154bd12 45%, transparent 71%);
   mix-blend-mode: screen;
-  filter: blur(3px);
 }
 .shade {
   pointer-events: none;
-  background:
-    linear-gradient(
-      0deg,
-      rgba(1, 9, 21, 0.87),
-      rgba(1, 13, 28, 0.27) 11%,
-      transparent 24%,
-      transparent 80%,
-      rgba(0, 8, 21, 0.27)
-    ),
-    radial-gradient(ellipse at 52% 46%, transparent 52%, #0107174a 98%);
+  background: radial-gradient(ellipse at var(--cx) var(--cy), transparent 54%, #03031250 94%);
 }
 .still {
   position: absolute;
@@ -641,7 +634,7 @@ textarea {
   flex: 1;
   font-size: 13px;
   border: 1px solid #ffffff35;
-  background: #04132773;
+  background: #04051573;
   flex-direction: column;
   gap: 4px;
 }
@@ -831,25 +824,8 @@ noscript {
   #audio svg {
     width: 16px;
   }
-  .valley {
-    background-size: auto 67%;
-    background-position: 53% 0;
-    background-image:
-      linear-gradient(180deg, transparent 65%, #041327 98%), url('./assets/midnight.webp');
-  }
   .shade {
-    background: linear-gradient(
-      180deg,
-      #03112495,
-      transparent 14%,
-      transparent 49%,
-      #0413275e 56%,
-      #041327ed 67%,
-      #041327 75%
-    );
-  }
-  .moonlight {
-    background: radial-gradient(ellipse at 50% 32%, #618cca38, transparent 73%);
+    background: linear-gradient(180deg, transparent 50%, #04051580 61%, #040515e0 83%);
   }
   #copy {
     top: max(59svh, 346px);
@@ -1120,7 +1096,7 @@ noscript {
 #heading:focus {
   outline: none;
 }
-.pinned {
+.still .pinned {
   position: absolute;
   width: 7%;
   height: auto;
