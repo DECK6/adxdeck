@@ -1,5 +1,24 @@
 [
   {
+    "slug": "which-day-gets-the-ai-support-tickets-at-midnight",
+    "file": "_built/which-day-gets-the-ai-support-tickets-at-midnight.md",
+    "title": "AI 상담 일보에서 자정에 넘어간 두 건은 어느 날 실적일까",
+    "description": "같은 AI 상담 기록에서 12월 20일 상담원 이관이 두 건으로도, 한 건도 없는 것으로도 집계됩니다. 서울 자정을 사이에 둔 가상 티켓 네 건으로 일보의 날짜 경계를 확인합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "analytics",
+      "time-zones",
+      "work-design"
+    ],
+    "date": "2026-12-21",
+    "modified": "2026-12-21",
+    "thumbnail": "images/which-day-gets-the-ai-support-tickets-at-midnight-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "when-a-16-khz-audio-file-plays-three-times-as-long",
     "file": "_built/when-a-16-khz-audio-file-plays-three-times-as-long.md",
     "title": "음성인식용 WAV를 16 kHz로 바꿨더니 1초가 3초가 됐다",
