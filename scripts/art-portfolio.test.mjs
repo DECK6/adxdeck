@@ -73,6 +73,8 @@ test('the studio opens with the featured film and gives the lab and blog first-l
     const allIds = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
     assert.equal(new Set(allIds).size, allIds.length, 'No duplicate IDs on ' + file);
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
+    const portrait = html.match(/<img src="\/works\/assets\/images\/artist\.jpg"[^>]*>/)?.[0] || '';
+    assert.match(portrait, /width="640" height="640"/, 'Reserve portrait space before loading the Contact anchor');
     assert.ok(html.includes('id="contact-form"') && html.includes('role="alert"'));
   }
 });
