@@ -75,6 +75,7 @@
   let currentWork = null;
   let descriptionLanguage = pageLocale;
   let previousFocus = null;
+  let openerTop = null;
   let previousHash = '';
 
   document.documentElement.lang = pageLocale;
@@ -196,6 +197,7 @@
     const opening = !dialog.open;
     if (opening) {
       previousFocus = opener || document.activeElement;
+      openerTop = home && opener ? opener.getBoundingClientRect().top : null;
       previousHash = location.hash.startsWith('#work=') ? '' : location.hash;
     }
     video.pause();
@@ -241,7 +243,22 @@
     if (autoplay) video.play().catch(() => {}); // Native controls remain available when autoplay is blocked.
   }
 
-  function closeWork() { if (dialog.open) dialog.close(); }
+  // Restore the home URL while the background is still inert. Otherwise an
+  // initial #works fragment can move focus and scroll away from the chosen card.
+  let returning = false;
+  function closeWork() {
+    if (!dialog.open || returning) return;
+    if (home && history.state?.homeViewer && location.hash.startsWith('#work=')) {
+      returning = true;
+      history.back();
+    } else dialog.close();
+  }
+  dialog.addEventListener('cancel', event => {
+    if (home && history.state?.homeViewer && event.cancelable) {
+      event.preventDefault();
+      closeWork();
+    }
+  });
   dialog.addEventListener('close', () => {
     video.pause();
     videoSource.removeAttribute('src');
@@ -249,11 +266,17 @@
     currentWork = null;
     document.body.classList.remove('viewer-open');
     if (location.hash.startsWith('#work=')) {
-      if (home && history.state?.homeViewer) history.back();
-      else history.replaceState(null, '', location.pathname + location.search + previousHash);
+      history.replaceState(null, '', location.pathname + location.search + previousHash);
     }
     updateLanguageLinks();
-    if (previousFocus && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
+    if (previousFocus?.isConnected) {
+      // WebKit may already have scrolled the document to the initial section.
+      if (openerTop !== null && location.hash === previousHash) {
+        const drift = previousFocus.getBoundingClientRect().top - openerTop;
+        if (Math.abs(drift) > 1) window.scrollBy({ top: drift, behavior: 'instant' });
+      }
+      previousFocus.focus({ preventScroll: true });
+    }
   });
   dialog.addEventListener('click', event => { if (event.target === dialog) closeWork(); });
   $('#close-viewer').addEventListener('click', closeWork);
@@ -286,6 +309,7 @@
     if (languageButton) { descriptionLanguage = languageButton.dataset.language; renderDescription(); }
   });
   function followHash() {
+    returning = false;
     if (location.hash.startsWith('#work=')) {
       try { openWork(decodeURIComponent(location.hash.slice(6)), { autoplay: false, updateUrl: false }); } catch { /* Ignore malformed fragment. */ }
     } else if (dialog.open) closeWork();

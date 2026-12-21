@@ -125,11 +125,23 @@ async function checkHome(locale) {
   await find('#close-viewer').click();
   assert.equal(await find('#hero-preview').getAttribute('src'), null);
   await page.waitForFunction(() => !location.hash);
+  // On a fresh fragment URL, native history traversal can refocus the section.
+  await page.goto(home + '?from=works#works');
+  await page.evaluate(() => document.fonts.ready);
+  const last = find('[data-home-film]').last();
+  await last.evaluate(link => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const startY = await page.evaluate(() => scrollY);
+  await last.click();
+  await find('#close-viewer').click();
+  await page.waitForFunction(() => location.hash === '#works' &&
+    !document.querySelector('#viewer').open && !document.querySelector('#viewer-video-source').hasAttribute('src'));
+  assert.ok(await last.evaluate(link => document.activeElement === link));
+  assert.ok(Math.abs(await page.evaluate(() => scrollY) - startY) < 2);
   await page.goto(home + '#studio');
   await page.waitForFunction(() => location.hash === '#studio');
   assert.equal(await find('[data-page-language]').getAttribute('href'), en ? '/#about' : '/en/#works');
   assert.deepEqual(errors, []);
-  console.log('PASS', locale, 'mock inquiry, manual deep link playback and reduced motion');
+  console.log('PASS', locale, 'mock inquiry, manual deep link playback, reduced motion, card position and focus');
   await context.close();
 }
 
