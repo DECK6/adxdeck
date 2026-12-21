@@ -14,6 +14,27 @@
     "summary": {"type": "string"},
     "limitations": {"type": "array", "items": {"type": "string"}},
     "reportMarkdown": {"type": "string"},
+    "preCollectedHolds": {
+      "type": "array",
+      "description": "Read-only screened intake records. Excluded from normal radar items and application state.",
+      "items": {
+        "type": "object",
+        "required": ["title", "reason"],
+        "anyOf": [{"required": ["id"]}, {"required": ["officialUrl"]}],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1},
+          "summary": {"type": "string"},
+          "nextAction": {"type": "string"},
+          "status": {"enum": ["hold", "closed"]},
+          "officialUrl": {"type": ["string", "null"], "format": "uri"},
+          "checkedAt": {"type": ["string", "null"]},
+          "deadlineAt": {"type": ["string", "null"], "format": "date-time"},
+          "deadlineDate": {"type": ["string", "null"], "format": "date"}
+        }
+      }
+    },
     "items": {
       "type": "array",
       "items": {

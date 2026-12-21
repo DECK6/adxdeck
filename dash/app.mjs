@@ -1,8 +1,8 @@
-import {unlockDashboard,openWithKey,escapeHtml as e,safeUrl,itemBucket,isUrgent,deadlineText,renderMarkdown,kstDate,reasonOf,holdKind,bucketLabel,orgKey,busyOn} from './core.mjs?v=189d0a30';
-import {deriveSigningKey,stateRequest,applyState,isArchived,applicationLabel,resultLabels,toggleComparison,comparisonTable,visibleSelection} from './state.mjs?v=189d0a30';
+import {unlockDashboard,openWithKey,escapeHtml as e,safeUrl,itemBucket,isUrgent,deadlineText,renderMarkdown,kstDate,reasonOf,holdKind,bucketLabel,orgKey,busyOn} from './core.mjs?v=e996b76d';
+import {deriveSigningKey,stateRequest,applyState,isArchived,applicationLabel,resultLabels,toggleComparison,comparisonTable,visibleSelection,holdInboxItems,holdInboxRows,holdInboxReason} from './state.mjs?v=e996b76d';
 
 const $=id=>document.getElementById(id);
-const filters=[['review','검토 가능'],['check','확인 필요'],['awaiting','발표 대기'],['submitted','지원 완료'],['hold','보류'],['waiting','모집 대기'],['excluded','제외'],['all','전체']];
+const filters=[['review','검토 가능'],['check','확인 필요'],['awaiting','발표 대기'],['submitted','지원 완료'],['waiting','모집 대기'],['excluded','제외'],['all','전체']];
 // Non-radar tabs render into their own panels; radar tabs share #radar-panel.
 const panels={overview:'overview-panel',applications:'applications-panel',receivables:'receivables-panel',revenue:'revenue-panel',nara:'nara-panel'};
 const REPLY_LABELS={none:'회신 없음',acknowledged:'접수 확인',meeting:'미팅 제안',documents:'추가 서류 요청',selected:'선정',not_selected:'미선정',withdrawn:'취소',paid:'지급 확인'};
@@ -102,7 +102,7 @@ function lock(){
  $('nara-host').replaceChildren();closeDialog();
  epoch++;authKey?.fill(0);authKey=null;payload=null;activeId=null;envelope=null;apiUrl=null;records=[];ready=false;runs=[];runsAt=0;
  filter='review';search='';selectedId=null;compareIds=[];visibleItems=[];tabStates.clear();saving.clear();hiddenSources.clear();orgFilter=null;
- for(const id of ['tabs','cards','stats','urgent','limitations','radar-title','radar-summary','run-status','updated','occurrence','detail-content','detail-nav','dialog-label','filters','result-count','today','comparison-bar','sync-message','radar-run','overview-run','overview-summary','overview-updated','overview-stats','timeline','timeline-sources','timeline-org','overview-kpis','overview-actions','applications-stats','applications-groups','receivables-summary','receivables-updated','receivables-stats','receivables-table','revenue-title','revenue-summary','revenue-updated','revenue-content'])$(id).replaceChildren();
+ for(const id of ['tabs','cards','hold-list','stats','urgent','limitations','radar-title','radar-summary','run-status','updated','occurrence','detail-content','detail-nav','dialog-label','filters','result-count','today','comparison-bar','sync-message','radar-run','overview-run','overview-summary','overview-updated','overview-stats','timeline','timeline-sources','timeline-org','overview-kpis','overview-actions','applications-stats','applications-groups','receivables-summary','receivables-updated','receivables-stats','receivables-table','revenue-title','revenue-summary','revenue-updated','revenue-content'])$(id).replaceChildren();
  for(const panel of Object.values(panels))$(panel).hidden=true;$('radar-panel').hidden=false;
  $('search').value='';$('workspace').hidden=true;$('gate').hidden=false;$('password').value='';$('remember').checked=false;$('gate-message').classList.remove('error');$('gate-message').textContent='대시보드가 잠겼습니다.';$('password').focus();
 }
@@ -153,6 +153,9 @@ function renderRadar(){
  const limits=r.limitations||[];$('limitations').hidden=!limits.length;$('limitations').innerHTML=limits.length?`<details><summary>확인 범위와 남은 조건 ${limits.length}건</summary><ul>${limits.map(l=>`<li>${e(l)}</li>`).join('')}</ul></details>`:'';
  const urgent=working.filter(i=>isUrgent(i,now));$('urgent').hidden=!urgent.length;$('urgent').innerHTML=`<span class="urgent-label">● 7일 이내 ${urgent.length}건</span><div class="urgent-items">${urgent.map(i=>`<button data-item="${e(i.id)}">${e(i.title)}<small>${e(deadlineText(i))}</small></button>`).join('')}</div>`;
  $('filters').innerHTML=filters.map(([key,label])=>`<button type="button" data-filter="${key}" aria-pressed="${filter===key}">${label}</button>`).join('');
+ const holdCount=holdInboxItems(r).length;
+ $('hold-toggle').textContent=`보류함 · ${holdCount}`;
+ $('hold-toggle').setAttribute('aria-pressed',String(filter==='hold'));
  $('archive-toggle').textContent=`보관함 · ${r.items.length-working.length}`;$('archive-toggle').setAttribute('aria-pressed',String(filter==='archive'));
  $('report-button').hidden=!r.reportMarkdown;$('occurrence').textContent=r.occurrenceId;renderCards();renderRunControls();
 }
@@ -282,8 +285,26 @@ function reasonLine(i){const r=reasonOf(i);if(!r||i.applicationStatus==='submitt
 const busy=i=>!ready||saving.has(activeId+':'+i.id);
 function submittedControl(i){return `<label class="submission-check"><input type="checkbox" data-submit="${e(i.id)}" aria-label="${e(i.title)} 지원 완료" ${i.applicationStatus==='submitted'?'checked':''} ${busy(i)?'disabled':''}><span>${saving.has(activeId+':'+i.id)?'저장 중…':'지원 완료'}</span></label>`;}
 function holdControl(i){if(i.applicationStatus==='submitted')return '';const held=i.applicationStatus==='on_hold';return `<button type="button" class="hold-button${held?' active':''}" data-hold="${e(i.id)}" aria-pressed="${held}" ${busy(i)?'disabled':''}>${held?'보류 해제':'보류로'}</button>`;}
+function renderHoldList(r){
+ const rows=holdInboxItems(r).filter(({item})=>!search||[item.title,item.organization,item.summary,holdInboxReason(item)].join(' ').toLocaleLowerCase().includes(search));
+ visibleItems=rows.filter(row=>row.kind==='tracked').map(row=>row.item);
+ const isScreened=row=>row.kind==='pre-collected'||(row.item.status==='excluded'&&row.item.applicationStatus!=='on_hold');
+ const tracked=rows.filter(row=>!isScreened(row));
+ const screened=rows.filter(isScreened);
+ const groups=[['보류',tracked],['사전 수집·선별',screened]];
+ $('result-count').textContent=`보류함 ${rows.length}건`;
+ $('empty').hidden=rows.length>0;
+ $('hold-list').innerHTML=groups.filter(([,items])=>items.length).map(([label,items])=>
+  `<section class="hold-group"><h3>${label} <small>${items.length}</small></h3><ul>${holdInboxRows(items)}</ul></section>`).join('');
+}
 function renderCards(){
  const r=radar();if(!r)return;const now=new Date();
+ const inHoldInbox=filter==='hold';
+ $('cards').hidden=inHoldInbox;
+ $('hold-list').hidden=!inHoldInbox;
+ $('comparison-bar').hidden=inHoldInbox;
+ if(inHoldInbox){$('cards').replaceChildren();renderHoldList(r);return;}
+ $('hold-list').replaceChildren();
  visibleItems=r.items.filter(i=>{
   if((filter==='archive')!==isArchived(i,now))return false;
   if(filter!=='archive'&&filter!=='all'&&(filter==='awaiting'?!(i.applicationStatus==='submitted'&&i.resultStatus==='awaiting'):filter==='check'?!(itemBucket(i,now)==='review'&&holdKind(i)==='check'):itemBucket(i,now)!==filter))return false;
@@ -306,7 +327,7 @@ function openDialog(label,html,wide=false){$('dialog-label').textContent=label;$
 function closeDialog(){if($('detail').open)$('detail').close();}
 function itemDetail(i,r){
  const href=safeUrl(i.officialUrl),kind=holdKind(i),{label}=bucketLabel(i);
- return `<div class="inspector-heading"><p class="eyebrow">${e(i.organization||r.title)}</p><h2>${e(i.title)}</h2></div><div class="card-tags">${tagsOf(i)}</div><div class="application-control">${submittedControl(i)}${holdControl(i)}<strong>${e(applicationLabel(i))}</strong>${i.stateSource==='dashboard-user'?'<small>마스터가 직접 확인한 지원 상태</small>':''}${i.replyStatus&&i.replyStatus!=='none'?`<small>회신: ${e(REPLY_LABELS[i.replyStatus]||i.replyStatus)}${i.replyAt?' · '+e(replyDate(i.replyAt)):''}${i.replyNote?' · '+e(i.replyNote):''}</small>`:''}</div>${i.applicationStatus!=='submitted'&&reasonOf(i)?`<div class="reason-box ${kind==='blocker'||kind==='user'?'reason-hold':''}"><span class="eyebrow">${e(label)} · 사유</span><p>${e(reasonOf(i))}</p></div>`:''}<p>${e(i.summary)}</p>${href?`<a class="official-link" href="${e(href)}" target="_blank" rel="noopener noreferrer">공식 공고 열기 ↗</a>`:''}<dl><dt>마감</dt><dd>${e(deadlineText(i))}${i.deadlineLabel?'<br>'+e(i.deadlineLabel):''}</dd>${(i.fields||[]).map(f=>`<dt>${e(f.label)}</dt><dd>${e(f.value)}</dd>`).join('')}${i.checkedAt&&Number.isFinite(Date.parse(i.checkedAt))?`<dt>근거 확인 시점</dt><dd>${e(i.checkedAt.includes('T')?dateTime(i.checkedAt):i.checkedAt+' · 시각 미확인')}</dd>`:''}</dl><div class="next-action"><span class="eyebrow">다음 확인</span><p>${e(i.applicationStatus==='submitted'?(i.resultStatus==='awaiting'?'재지원하지 않고 발표·회신을 기다립니다.':resultLabels[i.resultStatus]+' 결과 확인'):i.nextAction||'공식 조건을 확인해 주세요.')}</p></div>`;
+ return `<div class="inspector-heading"><p class="eyebrow">${e(i.organization||r.title)}</p><h2>${e(i.title)}</h2></div><div class="card-tags">${tagsOf(i)}</div><div class="application-control">${submittedControl(i)}${holdControl(i)}<strong>${e(applicationLabel(i))}</strong>${i.stateSource==='dashboard-user'?'<small>마스터가 직접 확인한 지원 상태</small>':''}${i.replyStatus&&i.replyStatus!=='none'?`<small>회신: ${e(REPLY_LABELS[i.replyStatus]||i.replyStatus)}${i.replyAt?' · '+e(replyDate(i.replyAt)):''}${i.replyNote?' · '+e(i.replyNote):''}</small>`:''}</div>${i.applicationStatus!=='submitted'&&(reasonOf(i)||kind==='user')?`<div class="reason-box ${kind==='blocker'||kind==='user'?'reason-hold':''}"><span class="eyebrow">${e(label)} · 사유</span><p>${e(kind==='user'?holdInboxReason(i):reasonOf(i))}</p></div>`:''}<p>${e(i.summary)}</p>${href?`<a class="official-link" href="${e(href)}" target="_blank" rel="noopener noreferrer">공식 공고 열기 ↗</a>`:''}<dl><dt>마감</dt><dd>${e(deadlineText(i))}${i.deadlineLabel?'<br>'+e(i.deadlineLabel):''}</dd>${(i.fields||[]).map(f=>`<dt>${e(f.label)}</dt><dd>${e(f.value)}</dd>`).join('')}${i.checkedAt&&Number.isFinite(Date.parse(i.checkedAt))?`<dt>근거 확인 시점</dt><dd>${e(i.checkedAt.includes('T')?dateTime(i.checkedAt):i.checkedAt+' · 시각 미확인')}</dd>`:''}</dl><div class="next-action"><span class="eyebrow">다음 확인</span><p>${e(i.applicationStatus==='submitted'?(i.resultStatus==='awaiting'?'재지원하지 않고 발표·회신을 기다립니다.':resultLabels[i.resultStatus]+' 결과 확인'):i.nextAction||'공식 조건을 확인해 주세요.')}</p></div>`;
 }
 function renderDetail(){
  if(!dialogKind||!['item','compare'].includes(dialogKind))return;const r=radar();if(!r){closeDialog();return;}
@@ -319,7 +340,24 @@ function renderDetail(){
  $('detail-nav').innerHTML=`<span>${idx>=0?`${idx+1}/${visibleItems.length}`:''}</span><button type="button" data-step="-1" ${idx<=0?'disabled':''} aria-label="이전 항목">← 이전</button><button type="button" data-step="1" ${idx<0||idx>=visibleItems.length-1?'disabled':''} aria-label="다음 항목">다음 →</button>`;
  openDialog(`${r.title} / 상세`,itemDetail(i,r));
 }
-function chooseItem(id){selectedId=id;dialogKind='item';renderCards();renderDetail();}
+function openPreCollected(item,r){
+ dialogKind='pre-collected';
+ const href=safeUrl(item.officialUrl),summary=item.summary||'';
+ const checked=item.checkedAt&&Number.isFinite(Date.parse(item.checkedAt))
+  ?(item.checkedAt.includes('T')?dateTime(item.checkedAt):item.checkedAt):'';
+ const deadline=item.deadlineAt||item.deadlineDate?deadlineText(item):'';
+ $('detail-nav').replaceChildren();
+ openDialog(r.title+' / 사전 수집',`<div class="inspector-heading"><p class="eyebrow">${item.status==='closed'?'사전 수집 · 마감':'사전 수집 보류'}</p><h2>${e(item.title)}</h2></div>${summary?`<p>${e(summary)}</p>`:''}<div class="reason-box reason-hold"><span class="eyebrow">보류 사유</span><p>${e(holdInboxReason(item))}</p></div>${href?`<a class="official-link" href="${e(href)}" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a>`:''}${deadline||checked?`<dl>${deadline?`<dt>마감</dt><dd>${e(deadline)}</dd>`:''}${checked?`<dt>근거 확인</dt><dd>${e(checked)}</dd>`:''}</dl>`:''}${item.nextAction?`<div class="next-action"><span class="eyebrow">다음 확인</span><p>${e(item.nextAction)}</p></div>`:''}`);
+}
+$('hold-list').addEventListener('click',event=>{
+ const b=event.target.closest('[data-hold-detail]'),r=radar();
+ if(!b||!r)return;
+ const entry=holdInboxItems(r).find(({kind,item})=>kind===b.dataset.holdDetail&&item.id===b.dataset.holdId);
+ if(!entry)return;
+ if(entry.kind==='pre-collected'){openPreCollected(entry.item,r);return;}
+ selectedId=entry.item.id;dialogKind='item';renderDetail();
+});
+function chooseItem(id){selectedId=id;dialogKind='item';if(filter!=='hold')renderCards();renderDetail();}
 $('cards').addEventListener('click',event=>{const b=event.target.closest('[data-item]');if(b){chooseItem(b.dataset.item);return;}if(event.target.closest('button,input,label,a,select,textarea'))return;const row=event.target.closest('[data-row]');if(row)chooseItem(row.dataset.row);});
 $('urgent').addEventListener('click',event=>{const b=event.target.closest('[data-item]');if(b)chooseItem(b.dataset.item);});
 $('comparison-bar').addEventListener('click',event=>{const b=event.target.closest('[data-remove]');if(b){compareIds=toggleComparison(compareIds,b.dataset.remove);renderCards();}});
@@ -340,7 +378,7 @@ async function saveState(id,applicationStatus,resultStatus){
   if(!payload||attempt!==epoch)return;records=records.filter(x=>!(x.radarId===radarId&&x.itemId===id));records.push(data.record);
   const finalResult=['selected','not_selected','withdrawn'].includes(r.items.find(i=>i.id===id)?.resultStatus);
   // The item moves to its new bucket; the list the master is working in stays exactly where it is.
-  message(applicationStatus==='submitted'?(finalResult?'지원 완료로 저장했습니다. 확인된 결과는 유지합니다.':'지원 완료 · 발표 대기로 저장했습니다.'):applicationStatus==='on_hold'?'마스터 보류로 저장했습니다. 보류 필터로 옮겨졌고 알림에서는 빠집니다.':'미지원으로 저장했습니다. 마감 건은 보관함에 보관됩니다.');
+  message(applicationStatus==='submitted'?(finalResult?'지원 완료로 저장했습니다. 확인된 결과는 유지합니다.':'지원 완료 · 발표 대기로 저장했습니다.'):applicationStatus==='on_hold'?'마스터 보류로 저장했습니다. 이 분야의 보류함에서 볼 수 있습니다.':'미지원으로 저장했습니다. 마감 건은 보관함에 보관됩니다.');
  }catch(error){
   if(!payload||attempt!==epoch)return;
   if(error.status===409)await loadState(attempt);
@@ -349,6 +387,7 @@ async function saveState(id,applicationStatus,resultStatus){
 }
 function chooseFilter(value){filter=value;selectedId=null;renderRadar();}
 $('filters').addEventListener('click',event=>{const b=event.target.closest('[data-filter]');if(b)chooseFilter(b.dataset.filter);});
+$('hold-toggle').addEventListener('click',()=>chooseFilter(filter==='hold'?'review':'hold'));
 $('archive-toggle').addEventListener('click',()=>chooseFilter(filter==='archive'?'review':'archive'));
 $('search').addEventListener('input',event=>{search=event.target.value.trim().toLocaleLowerCase();selectedId=null;renderCards();});
 $('report-button').addEventListener('click',()=>{dialogKind='report';$('detail-nav').innerHTML='';openDialog(radar().title+' / 전체 보고서',renderMarkdown(radar().reportMarkdown));});

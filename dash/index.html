@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://dexa-radar-state.dexa-art.workers.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
   <meta name="theme-color" content="#F5F1E6">
   <title>DEXA · Radar</title>
-  <link rel="stylesheet" href="./styles.css?v=189d0a30">
-  <script type="module" src="./app.mjs?v=189d0a30"></script>
+  <link rel="stylesheet" href="./styles.css?v=e996b76d">
+  <script type="module" src="./app.mjs?v=e996b76d"></script>
 </head>
 <body>
   <a class="skip" href="#workspace">본문으로</a>
@@ -65,13 +65,13 @@
         <div id="stats" class="stats" aria-label="현재 항목 집계"></div>
         <div id="urgent" class="urgent" hidden></div>
         <div class="list-toolbar"><div id="filters" class="filters" role="group" aria-label="상태 필터"></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="항목 검색" placeholder="이름·기관·내용 검색"></label></div>
-        <div class="result-heading"><p id="result-count" role="status" aria-live="polite"></p><div><button id="archive-toggle" class="button-quiet" aria-pressed="false">보관함</button><button id="report-button" class="button-quiet" hidden>전체 보고서 ↗</button></div></div>
+        <div class="result-heading"><p id="result-count" role="status" aria-live="polite"></p><div><button id="hold-toggle" class="button-quiet" type="button" aria-pressed="false" aria-controls="hold-list">보류함</button><button id="archive-toggle" class="button-quiet" aria-pressed="false">보관함</button><button id="report-button" class="button-quiet" hidden>전체 보고서 ↗</button></div></div>
         <div id="comparison-bar" class="comparison-bar"></div>
-        <div id="browse" class="browse"><div id="cards" class="cards"></div><p id="empty" class="empty" hidden>이 조건에 맞는 항목이 없습니다.</p></div>
+        <div id="browse" class="browse"><div id="cards" class="cards"></div><div id="hold-list" class="hold-list" aria-label="이 분야의 보류함" hidden></div><p id="empty" class="empty" hidden>이 조건에 맞는 항목이 없습니다.</p></div>
         <footer class="dashboard-footer"><span>확인 시점의 정보입니다. 세부 조건은 공식 공고와 함께 확인해 주세요.</span><span id="occurrence"></span></footer>
       </section>
     </main>
   </div>
-  <dialog id="detail"><div class="dialog-head"><span id="dialog-label" class="eyebrow"></span><div id="detail-nav" class="detail-nav"></div><button id="close-detail" class="button-quiet" aria-label="닫기">닫기 ×</button></div><div id="detail-content"></div></dialog>
+  <dialog id="detail" aria-labelledby="dialog-label"><div class="dialog-head"><span id="dialog-label" class="eyebrow"></span><div id="detail-nav" class="detail-nav"></div><button id="close-detail" class="button-quiet" aria-label="닫기">닫기 ×</button></div><div id="detail-content"></div></dialog>
 </body>
 </html>

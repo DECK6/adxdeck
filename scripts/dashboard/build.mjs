@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {encryptDashboard,openCallsAdapter,sanitizeRadar} from './lib.mjs';
+import {encryptDashboard,openCallsAdapter,sanitizeRadar,hasPrivateExportText} from './lib.mjs';
 import {latestRevenuePlan,sanitizeRevenue} from './revenue.mjs';
 import {readVaultJson,applyReplies,sanitizeReceivables} from './ledgers.mjs';
 import {sanitizeCalendar} from './calendar.mjs';
@@ -92,7 +92,7 @@ export function assertSingleHome(radars) {
 
 export function assertPrivateExport(radars) {
   const text=JSON.stringify(radars);
-  if(/\/(?:Users|Volumes|home)\/|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:010|011)[ -]?\d{3,4}[ -]?\d{4}|BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY/i.test(text))throw Error('Private path/contact/credential found in export');
+  if(hasPrivateExportText(text))throw Error('Private path/contact/credential found in export');
   for(const radar of radars)for(const item of radar.items){
     if(!item.officialUrl)continue;
     const u=new URL(item.officialUrl);
@@ -100,12 +100,44 @@ export function assertPrivateExport(radars) {
   }
 }
 
+// Attach only intake records belonging to the adapter being published.
+export function loadPreCollectedHolds(source) {
+  const folder=path.dirname(source.path),occurrence=source.data.occurrenceId;
+  const readSameRun=name=>{
+    const file=path.join(folder,name);
+    if(!fs.existsSync(file))return null;
+    const raw=json(file);
+    return raw.occurrence_id===occurrence?raw:null;
+  };
+  const rows=Array.isArray(source.data.preCollectedHolds)?[...source.data.preCollectedHolds]:[];
+  const sidecar=readSameRun('pre-collected-holds.v1.json');
+  if(Array.isArray(sidecar?.items))rows.push(...sidecar.items);
+  if(source.data.id==='commissions'){
+    const legacy=readSameRun('candidate-state.json');
+    for(const group of [legacy?.screenedNotQualified,legacy?.discoveryOnly]){
+      if(!Array.isArray(group))continue;
+      for(const row of group){
+        if(!row||typeof row!=='object')continue;
+        rows.push({id:row.id||row.discoveryId||row.facts?.discoveryId,title:row.title||row.facts?.title,
+          reason:row.reason,summary:row.summary||row.scope||row.facts?.budget,officialUrl:row.officialUrl,
+          checkedAt:row.checkedAt,nextAction:row.nextAction,status:row.status,
+          deadlineAt:row.deadlineAt||row.facts?.deadlineAt,deadlineDate:row.deadlineDate||row.facts?.deadlineDate});
+      }
+    }
+  }
+  return rows;
+}
+
+export function attachPreCollectedHolds(source) {
+  return {...source.data,preCollectedHolds:loadPreCollectedHolds(source)};
+}
+
 export async function build({vault=DEFAULT_VAULT,keyFile=DEFAULT_KEY,out=path.join(ROOT,'dash/data.enc.json')}={}) {
   const key=readKeyConfig(keyFile);
   const {syncState}=await import('./sync-state.mjs');
   const state=await syncState({vault,keyConfig:key});
   const sources=[latestOpenCalls(vault),findLatestAdapter(path.join(vault,'60-actions/runs/lecture-opportunity-radar'),'lecture-radar.v1.json'),optionalAdapter(path.join(vault,'60-actions/runs/grant-radar'),'grant-radar.v1.json'),optionalAdapter(path.join(vault,'60-actions/runs/commission-opportunity-radar'),'commission-radar.v1.json')].filter(Boolean);
-  const radars=applyReplies(applyLinkOverrides(sources.map(s=>sanitizeRadar(applyState(s.data,state.records))),readLinkOverrides(vault)),readVaultJson(vault,'60-actions/runs/radar-dashboard/replies/latest.json')).map(sanitizeRadar);
+  const radars=applyReplies(applyLinkOverrides(sources.map(s=>sanitizeRadar(applyState(attachPreCollectedHolds(s),state.records))),readLinkOverrides(vault)),readVaultJson(vault,'60-actions/runs/radar-dashboard/replies/latest.json')).map(sanitizeRadar);
   assertSingleHome(radars);
   const receivablesRaw=readVaultJson(vault,'60-actions/runs/radar-dashboard/receivables/latest.json'),receivables=receivablesRaw?sanitizeReceivables(receivablesRaw):null;
   const calendarRaw=readVaultJson(vault,'60-actions/runs/radar-dashboard/calendar/latest.json'),calendar=calendarRaw?sanitizeCalendar(calendarRaw):null;

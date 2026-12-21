@@ -1,7 +1,7 @@
 import {withKoreanAnalysis} from './analysis.mjs';
 import {sanitizeRevenue} from './revenue.mjs';
 import {sanitizeReceivables,REPLY_STATUSES} from './ledgers.mjs';
-import {webcrypto, pbkdf2Sync, randomBytes} from 'node:crypto';
+import {webcrypto, pbkdf2Sync, randomBytes, createHash} from 'node:crypto';
 import {safeUrl} from '../../dash/core.mjs';
 
 export const ITERATIONS=600000;
@@ -12,6 +12,46 @@ const applications=new Set(['not_applied','preparing','submitted','on_hold','can
 const text=(value,max=8000)=>typeof value==='string'?value.slice(0,max):'';
 const dateOnly=value=>typeof value==='string'&&/^\d{4}-\d\d-\d\d$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
 const iso=value=>typeof value==='string'&&/^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(value)&&Number.isFinite(Date.parse(value));
+
+export const hasPrivateExportText=value=>/\/(?:Users|Volumes|home)\/|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:010|011)[ -]?\d{3,4}[ -]?\d{4}|BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY/i.test(value);
+
+function intakeUrl(url) {
+  const href=safeUrl(url);
+  if(!href)return null;
+  const u=new URL(href);
+  if(u.username||u.password||[...u.searchParams.keys()].some(k=>/^(?:access_token|refresh_token|token|auth|password|secret|signature|sig|session|credential|downloadToken)$/i.test(k)))return null;
+  return href;
+}
+
+function intakeUrlKey(href) {
+  if(!href)return null;
+  const u=new URL(href);
+  u.hash='';
+  for(const key of [...u.searchParams.keys()])if(/^utm_|^(?:fbclid|gclid)$/i.test(key))u.searchParams.delete(key);
+  u.searchParams.sort();
+  return u.hostname.replace(/^www\./,'')+u.pathname.replace(/\/$/,'')+u.search;
+}
+
+function sanitizePreCollected(input,items) {
+  const ids=new Set(items.map(item=>item.id));
+  const urls=new Set(items.map(item=>intakeUrlKey(item.officialUrl)).filter(Boolean));
+  if(!Array.isArray(input))return [];
+  const kept=[];
+  for(const row of input){
+    const title=text(row?.title,500).trim(),reason=text(row?.reason,1400).trim();
+    const officialUrl=intakeUrl(row?.officialUrl),urlKey=intakeUrlKey(officialUrl);
+    if(!title||!reason||(row.officialUrl&&!officialUrl)||(!urlKey&&!row.id))continue;
+    const id=text(row.id,120).trim()||'intake-'+createHash('sha256').update(urlKey).digest('hex').slice(0,20);
+    if(ids.has(id)||(urlKey&&urls.has(urlKey)))continue;
+    const keptRow={id,title,reason,officialUrl,summary:text(row.summary,1400).trim(),
+      nextAction:text(row.nextAction,1200).trim(),status:row.status==='closed'?'closed':'hold',
+      checkedAt:iso(row.checkedAt)||dateOnly(row.checkedAt)?row.checkedAt:null,
+      deadlineAt:iso(row.deadlineAt)?row.deadlineAt:null,deadlineDate:dateOnly(row.deadlineDate)?row.deadlineDate:null};
+    if(hasPrivateExportText(JSON.stringify(keptRow)))continue;
+    ids.add(id);if(urlKey)urls.add(urlKey);kept.push(keptRow);
+  }
+  return kept;
+}
 
 export function sanitizeRadar(input) {
   if(!versions.has(input?.schemaVersion))throw Error('Invalid radar schemaVersion');
@@ -30,7 +70,7 @@ export function sanitizeRadar(input) {
     if(item.stateUpdatedAt!=null&&!iso(item.stateUpdatedAt))throw Error('Invalid stateUpdatedAt');
     return {id:text(item.id,120),reason:text(item.reason,400),holdKind:['blocker','check'].includes(item.holdKind)?item.holdKind:null,replyStatus:REPLY_STATUSES.includes(item.replyStatus)?item.replyStatus:null,replyAt:item.replyAt==null?null:text(item.replyAt,40),replyNote:text(item.replyNote,300),title:text(item.title,500),organization:text(item.organization,500),track:item.track==null?null:text(item.track,100),grade:['A','B','C'].includes(item.grade)?item.grade:null,status:item.status,applicationStatus:item.applicationStatus,applicationStatusLabel:text(item.applicationStatusLabel,500),resultStatus:item.resultStatus??(item.applicationStatus==='submitted'?'awaiting':null),stateUpdatedAt:item.stateUpdatedAt??null,stateSource:text(item.stateSource,100),stateRevision:Number.isSafeInteger(item.stateRevision)&&item.stateRevision>=0?item.stateRevision:0,deadlineAt:item.deadlineAt??null,deadlineDate:item.deadlineDate??null,deadlineLabel:text(item.deadlineLabel,500),checkedAt:item.checkedAt==null?null:text(item.checkedAt,100),officialUrl:safeUrl(item.officialUrl),summary:text(item.summary),highlights:Array.isArray(item.highlights)?item.highlights.filter(f=>typeof f?.label==='string'&&typeof f?.value==='string').map(f=>({label:text(f.label,100),value:text(f.value)})):[],nextAction:text(item.nextAction),fields:Array.isArray(item.fields)?item.fields.filter(f=>typeof f?.label==='string'&&typeof f?.value==='string').map(f=>({label:text(f.label,100),value:text(f.value)})):[]};
   });
-  return {schemaVersion:'radar.v1',id:input.id,title:text(input.title,100),updatedAt:input.updatedAt,occurrenceId:text(input.occurrenceId,300),runStatus:input.runStatus,summary:text(input.summary),limitations:Array.isArray(input.limitations)?input.limitations.map(x=>text(x,3000)):[],reportMarkdown:text(input.reportMarkdown,300000),items};
+  return {schemaVersion:'radar.v1',id:input.id,title:text(input.title,100),updatedAt:input.updatedAt,occurrenceId:text(input.occurrenceId,300),runStatus:input.runStatus,summary:text(input.summary),limitations:Array.isArray(input.limitations)?input.limitations.map(x=>text(x,3000)):[],reportMarkdown:text(input.reportMarkdown,300000),items,preCollectedHolds:sanitizePreCollected(input.preCollectedHolds,items)};
 }
 
 export async function makeKeyConfig(password) {
@@ -83,5 +123,5 @@ export function openCallsAdapter(state,receipt,reportMarkdown,analysis) {
     if(entry&&!items.some(i=>i.id===entry.id)){const customFields=customFieldsOf(p.fields);items.push({...entry,fields:[...entry.fields,...customFields],customFields,status:'information',applicationStatus:'submitted',applicationStatusLabel:'지원 완료 · 발표·회신 대기',resultStatus:'awaiting',stateSource:'verified-record',stateUpdatedAt:p.recorded_time||null,checkedAt:p.recorded_time||null,deadlineAt:null,deadlineDate:null,deadlineLabel:'제출 완료 · 중복 지원 불필요'});}
   }
   const reviewed=items.map(item=>withKoreanAnalysis(item,state.candidates.find(c=>c.id===item.id)||{id:item.id,title:item.title},analysis));
-  return sanitizeRadar({schemaVersion:'open-call-radar.v1',id:'open-calls',title:'공모 레이더',updatedAt:state.generated_at,occurrenceId:state.occurrence_id,runStatus:receipt.purpose_status,summary:'미디어아트·AI 아트 공모의 자격, 권리, 마감과 지원 상태를 함께 확인합니다.',limitations:analysis?.limitationsKo||[...new Set((receipt.limits||[]).map(l=>/[가-힣]/.test(l)?l:'기존 조사에서 미확인 조건이 남아 있습니다. 공식 세부 규정을 재확인해 주세요.'))],items:reviewed,reportMarkdown});
+  return sanitizeRadar({schemaVersion:'open-call-radar.v1',id:'open-calls',title:'공모 레이더',updatedAt:state.generated_at,occurrenceId:state.occurrence_id,runStatus:receipt.purpose_status,summary:'미디어아트·AI 아트 공모의 자격, 권리, 마감과 지원 상태를 함께 확인합니다.',limitations:analysis?.limitationsKo||[...new Set((receipt.limits||[]).map(l=>/[가-힣]/.test(l)?l:'기존 조사에서 미확인 조건이 남아 있습니다. 공식 세부 규정을 재확인해 주세요.'))],items:reviewed,preCollectedHolds:state.preCollectedHolds,reportMarkdown});
 }

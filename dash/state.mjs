@@ -1,4 +1,4 @@
-import {escapeHtml as e,deadlineText,kstDate,reasonOf} from './core.mjs?v=189d0a30';
+import {escapeHtml as e,deadlineText,kstDate,reasonOf,holdKind} from './core.mjs?v=e996b76d';
 
 export const resultLabels={awaiting:'발표 대기',selected:'선정',not_selected:'미선정',withdrawn:'취소'};
 export function applicationLabel(item){
@@ -27,6 +27,35 @@ export function applyState(radar,records){
     next.applicationStatusLabel=applicationLabel(next);return next;
   })};
 }
+// Keep expired and already-screened records visible here without changing their normal radar status.
+export function holdInboxItems(radar) {
+  const tracked=radar.items.filter(item=>!['submitted','cancelled'].includes(item.applicationStatus)
+    && (item.applicationStatus==='on_hold'||holdKind(item)==='blocker'||item.status==='excluded'));
+  return [
+    ...tracked.map(item=>({kind:'tracked',item})),
+    ...(radar.preCollectedHolds||[]).map(item=>({kind:'pre-collected',item})),
+  ];
+}
+
+export function holdInboxReason(item) {
+  if(item.applicationStatus==='on_hold'&&item.status!=='hold')return '마스터 보류';
+  return reasonOf(item)||'보류 사유 미기록';
+}
+
+const compactHoldText=(value,limit)=>{
+  const clean=String(value??'').replace(/\s+/g,' ').trim();
+  const chars=[...clean];
+  return chars.length>limit?chars.slice(0,limit-1).join('')+'…':clean;
+};
+export function holdInboxRows(entries) {
+  return entries.map(({kind,item})=>{
+    const reason=holdInboxReason(item);
+    const summary=item.summary?.trim()||item.organization||(kind==='pre-collected'?'사전 수집 후보':'');
+    const shortSummary=summary===reason?'':compactHoldText(summary,110);
+    return `<li><button type="button" class="hold-row" data-hold-detail="${kind}" data-hold-id="${e(item.id)}" aria-haspopup="dialog"><strong>${e(item.title)}</strong>${shortSummary?`<span class="hold-row-summary">${e(shortSummary)}</span>`:''}<span class="hold-row-reason"><span>사유</span> ${e(compactHoldText(reason,120))}</span></button></li>`;
+  }).join('');
+}
+
 export function visibleSelection(selectedId,items){return items.some(i=>i.id===selectedId)?selectedId:items[0]?.id||null;}
 export function toggleComparison(ids,id){return ids.includes(id)?ids.filter(x=>x!==id):ids.length<3?[...ids,id]:ids;}
 export function comparisonTable(items){
