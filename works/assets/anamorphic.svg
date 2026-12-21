@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="232" viewBox="0 0 440 232" fill="none">
+  <defs>
+    <linearGradient id="screen"><stop stop-color="#5ee7f3" stop-opacity="0"/><stop offset=".57" stop-color="#5ee7f3" stop-opacity=".22"/><stop offset="1" stop-color="#5ee7f3" stop-opacity=".02"/></linearGradient>
+    <path id="edge" d="M68 79 211 38q22-6 44 2l117 39"/>
+    <g id="ring"><path d="M-52 0a52 52 0 1 1 104 0 52 52 0 1 1-104 0Z"/></g>
+  </defs>
+  <path fill="url(#screen)" d="M68 79 211 38q22-6 44 2l117 39v119l-117-39q-22-8-44-2L68 198Z"/>
+  <g stroke="#acc0c6" stroke-width=".8" stroke-opacity=".6">
+    <use href="#edge"/><use href="#edge" y="30"/><use href="#edge" y="60"/><use href="#edge" y="90"/><use href="#edge" y="119"/>
+    <path d="M68 79v119M104 69v119M140 59v119M176 48v119M211 38v119M233 35v119M255 40v119M294 53v119M333 66v119M372 79v119"/>
+  </g>
+  <g transform="translate(227 109)" stroke="#5ee7f3" stroke-width="1.2">
+    <use href="#ring" fill="#122529"/>
+    <g transform="rotate(-27)" stroke-width=".85">
+      <ellipse rx="41" ry="52"/><ellipse rx="22" ry="52"/><path d="M0-52V52"/>
+      <path d="M-51-6Q0 22 51-6M-44-27Q0-8 44-27M-30-42Q0-33 30-42M-50 15Q0 43 50 15M-40 33Q0 54 40 33"/>
+    </g>
+  </g>
+  <path stroke="#5ee7f3" d="M68 198 211 157q22-6 44 2l117 39"/>
+</svg>

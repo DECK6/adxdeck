@@ -219,6 +219,7 @@
     "title": "AX Camp",
     "subtitle": "Corporate / Executive",
     "description": "임원·실무진 대상 기업 AI 전환(AX) 캠프 — 생성형 AI 실무부터 조직 워크플로 재설계까지.",
+    "descriptionEn": "Workshops for executives and teams on applying generative AI to everyday work and redesigning workflows.",
     "courseId": "Course 01",
     "tags": [
       "AX",
@@ -231,6 +232,7 @@
     "title": "AI Agent & Automation",
     "subtitle": "Agent Workflow",
     "description": "AI 에이전트·MCP 기반 업무 자동화 — 반복 업무를 에이전트 워크플로로 전환하는 실무 강의.",
+    "descriptionEn": "Hands-on sessions with AI agents and MCP for automating repetitive tasks.",
     "courseId": "Course 02",
     "tags": [
       "Agent",
@@ -243,11 +245,60 @@
     "title": "Agent Knowledge Management",
     "subtitle": "Master Class",
     "description": "AI와 함께 일하는 지식 시스템 설계 — AKM 방법론 기반 에이전트 지식관리 마스터클래스.",
+    "descriptionEn": "A masterclass in designing a shared knowledge system for people and AI with AKM.",
     "courseId": "Course 03",
     "tags": [
       "AKM",
       "PKM"
     ]
+  },
+  {
+    "id": "dev-17",
+    "section": "dev",
+    "title": "DEXA Dome Lab",
+    "category": "Fulldome · macOS",
+    "year": "2026",
+    "description": "풀돔 영상을 만들고, 관객석에 앉았을 때 돔 천장에 장면이 어떻게 펼쳐지는지 미리 살펴보는 제작 도구입니다.",
+    "descriptionEn": "Create fulldome films and preview how a scene stretches across the dome from different seats in the audience.",
+    "detail": "돔마스터, 관객석, 공연장, 3D 월드의 네 시점에서 장면과 렌즈를 조정합니다. 시점을 저장하고 PNG, HAP·HAP Q, H.264로 내보낼 수 있습니다.",
+    "detailEn": "Switch between the dome master, audience, venue and 3D world views. Adjust the lens, save viewpoints and export PNG, HAP, HAP Q or H.264.",
+    "badge": "R&D",
+    "tags": [
+      "Fulldome",
+      "Metal"
+    ]
+  },
+  {
+    "id": "dev-02",
+    "section": "dev",
+    "title": "Anamorphic Sim",
+    "category": "TypeScript · WebGL",
+    "year": "2026",
+    "description": "곡면 미디어월에 맞춰 아나모픽 영상을 설계하고, 관람 위치에 따른 입체감을 시뮬레이션합니다.",
+    "descriptionEn": "Plan and simulate anamorphic video for curved LED walls, from AI imagery to screen output.",
+    "tags": [
+      "LED",
+      "Anamorphic"
+    ],
+    "badge": "R&D",
+    "size": "normal",
+    "url": "/anamorphic-sim/"
+  },
+  {
+    "id": "dev-09",
+    "section": "dev",
+    "title": "Ringsplat",
+    "category": "Python · 3DGS",
+    "year": "2026",
+    "description": "360° 파노라마에서 몰입형 입체 공간을 만들어 다양한 이머시브 전시에 활용합니다.",
+    "descriptionEn": "Turn 360° panoramas into three-dimensional environments for immersive exhibitions.",
+    "tags": [
+      "3DGS",
+      "Apple Silicon"
+    ],
+    "url": "/ringsplat/",
+    "size": "normal",
+    "repo": "https://github.com/DECK6/ringsplat"
   },
   {
     "id": "dev-16",
@@ -256,6 +307,8 @@
     "category": "Webcam · Realtime CV",
     "year": "2026",
     "description": "웹캠 인터랙티브 13종 — 깊이와 가림을 강화한 오프액시스 창문, 영상 조각을 잡아 배치하는 핑거프레임, 빛의 반사·군집·성장망·직물·공중 악기까지. 신규 실험은 마우스로도 체험 가능. 모든 영상 처리는 브라우저 로컬에서.",
+    "descriptionEn": "Use your camera or mouse to move light, weave fabric and play instruments in the browser.",
+    "summary": "카메라나 마우스로 빛을 움직이고, 실을 엮고, 허공에서 악기를 연주합니다.",
     "tags": [
       "MediaPipe",
       "WebGL"
@@ -272,6 +325,8 @@
     "category": "GLSL · WebGL2 · Shader Catalog",
     "year": "2026",
     "description": "500종으로 확장 중인 순수 GLSL 프래그먼트 셰이더 카탈로그 — 실시간 프리뷰, 라이브 코드 편집, 결정적 시드와 전체 소스 제공",
+    "descriptionEn": "Edit fragment shaders and see your changes in real time. Explore the source behind each effect.",
+    "summary": "셰이더 코드를 고치며 빛과 색이 어떻게 달라지는지 실시간으로 살펴봅니다.",
     "tags": [
       "GLSL",
       "WebGL2"
@@ -288,6 +343,8 @@
     "category": "Generative Art · Creative Coding",
     "year": "2026",
     "description": "500종 제너러티브 아트를 브라우저에서 감상하고 시드로 변주하며 소스 코드까지 가져가는 크리에이티브 코딩 카탈로그",
+    "descriptionEn": "Explore generative artworks, vary their seeds and take the code into your own projects.",
+    "summary": "제너러티브 아트의 시드를 바꿔 보고 작품의 소스 코드를 가져갈 수 있습니다.",
     "tags": [
       "p5.js",
       "Three.js"
@@ -304,6 +361,8 @@
     "category": "Motion · Effect Catalog",
     "year": "2026",
     "description": "500종 모션 이펙트를 브라우저에서 실시간 미리보고 코드로 가져가는 카탈로그 — Remotion·HyperFrames 내보내기",
+    "descriptionEn": "Preview motion effects in the browser and export them to Remotion or HyperFrames.",
+    "summary": "브라우저에서 모션 효과를 시험하고 Remotion과 HyperFrames로 내보냅니다.",
     "tags": [
       "Remotion",
       "WebGL"
@@ -320,6 +379,7 @@
     "category": "Markdown · Agent OS",
     "year": "2026",
     "description": "도구 불문 마크다운 지식 OS — 에이전트 지식관리(AKM) 레퍼런스 구현",
+    "descriptionEn": "A Markdown-based knowledge system for people and AI agents.",
     "tags": [
       "Agent",
       "PKM"
@@ -329,27 +389,13 @@
     "badge": "FEATURED"
   },
   {
-    "id": "dev-02",
-    "section": "dev",
-    "title": "Anamorphic Sim",
-    "category": "TypeScript · WebGL",
-    "year": "2026",
-    "description": "콘텐츠 사각지대의 미디어월에도 입체감 있는 영상을 — AI 영상 가이드부터 시뮬레이션·UV 출력까지 이어주는 아나모픽 제작 도구",
-    "tags": [
-      "LED",
-      "Anamorphic"
-    ],
-    "badge": "R&D",
-    "size": "normal",
-    "url": "/anamorphic-sim/"
-  },
-  {
     "id": "dev-03",
     "section": "dev",
     "title": "Bentroom",
     "category": "C++ · openFrameworks",
     "year": "2026",
     "description": "휘어진 공간을 위한 범용 이머시브 미디어 엔진 — 곡면·다면 공간 투사와 상영을 하나의 도구로",
+    "descriptionEn": "An immersive media engine for curved screens and multi-surface projections.",
     "tags": [
       "Immersive",
       "Projection"
@@ -364,6 +410,7 @@
     "category": "TypeScript · Ontology",
     "year": "2026",
     "description": "행사 유형, 예상 인파, 베뉴, 지자체 조건을 입력해 MICE·옥외행사 안전 적용성을 확인하는 오프라인 온톨로지 기반 웹 시뮬레이터.",
+    "descriptionEn": "An offline planning tool for reviewing venue and crowd requirements for public events.",
     "tags": [
       "MICE Safety",
       "Ontology"
@@ -378,6 +425,7 @@
     "category": "JavaScript · Ontology",
     "year": "2026",
     "description": "한국 2022 개정 초등 교육과정 학습 온톨로지 — 학습 주제 1,956개를 연결한 인터랙티브 학습 지도",
+    "descriptionEn": "An interactive map of the Korean elementary curriculum and connections between topics.",
     "tags": [
       "Education",
       "Ontology"
@@ -392,6 +440,7 @@
     "category": "JavaScript · Ontology",
     "year": "2026",
     "description": "2022 개정 중학교·고등학교 교육과정 학습 온톨로지 — 초등 학습 지도의 중등 확장",
+    "descriptionEn": "Curriculum maps for middle and high school in Korea.",
     "tags": [
       "Education",
       "Ontology"
@@ -406,6 +455,7 @@
     "category": "JavaScript · Ontology",
     "year": "2026",
     "description": "2022 개정 교육과정 학교급 전환 갭 온톨로지 — 전환기 길잡이 인터랙티브 맵",
+    "descriptionEn": "A map of the knowledge gaps students may encounter when moving between school levels.",
     "tags": [
       "Education",
       "Ontology"
@@ -420,6 +470,7 @@
     "category": "TypeScript · MCP",
     "year": "2026",
     "description": "한국 K-12 학습 경로·선수 개념을 검증하는 MCP 서버",
+    "descriptionEn": "An MCP server for checking K–12 learning paths and prerequisites in Korea.",
     "tags": [
       "MCP",
       "Education"
@@ -428,27 +479,13 @@
     "size": "normal"
   },
   {
-    "id": "dev-09",
-    "section": "dev",
-    "title": "ringsplat",
-    "category": "Python · 3DGS",
-    "year": "2026",
-    "description": "360 파노라마를 구면 가우시안으로 재구성한 웹 체험. 실사풍 정원을 둘러보세요.",
-    "tags": [
-      "3DGS",
-      "Apple Silicon"
-    ],
-    "url": "/ringsplat/",
-    "size": "normal",
-    "repo": "https://github.com/DECK6/ringsplat"
-  },
-  {
     "id": "dev-10",
     "section": "dev",
     "title": "Obsidian Galaxy Graph",
     "category": "TypeScript · Three.js",
     "year": "2026",
     "description": "옵시디언 볼트를 반투명 3D 은하 그래프로 렌더링하는 이머시브 그래프 플러그인",
+    "descriptionEn": "An Obsidian plugin that turns a vault into an immersive 3D galaxy of linked notes.",
     "tags": [
       "Obsidian",
       "3D"
@@ -463,6 +500,7 @@
     "category": "JavaScript · GovTech · LLM",
     "year": "2026",
     "description": "나라장터 입찰 탐색기 — 나라장터 용역 공고와 사전규격을 다중 조건으로 탐색하고, HWP·HWPX·DOCX·PDF·ZIP 첨부까지 분석해 지역·실적·면허 등 자격요건과 회사 적합도를 판정하는 로컬 입찰 워크스페이스. 관심 공고 저장, 마감·모니터링 알림, 공고별 AI 질의와 전체 첨부 기반 제안서 초안 생성을 한 흐름으로 연결한다.",
+    "descriptionEn": "Search Korean public tenders, review attachments and track relevant opportunities.",
     "tags": [
       "Public Procurement",
       "Document AI"
@@ -477,6 +515,7 @@
     "category": "TypeScript · MCP · RAG",
     "year": "2026",
     "description": "제안서 초안 생성기 — RFP와 회사 프로필을 바탕으로 제안서 아카이브에서 유사 사례와 전략·콘셉트·수행방법론·KPI 패턴을 검색해 PPT 장표별 구성안을 만드는 MCP 기반 초안 생성 시스템. HWP·HWPX·PDF를 구조화하고 사업 유형별 목차, 타깃 페르소나, 근거·검증 메모를 결합해 작성 에이전트가 재사용 가능한 제안 논리를 제공한다.",
+    "descriptionEn": "Draft proposal outlines from a request for proposals and prior project documents.",
     "tags": [
       "Proposal Automation",
       "Knowledge Base"

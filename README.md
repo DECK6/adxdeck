@@ -1,6 +1,29 @@
 # ADX Work Lab - Multi-Page Website
 
-## 개요
+## DEXA 홈과 작품 목록 관리
+
+[한국어 홈](https://dexa.art/)과 [영문 홈](https://dexa.art/en/)은 대표 영상으로 시작합니다. Works와 Exhibitions에 이어 Dev Lab, 최근 글 세 편, About, Contact를 보여 줍니다. [작품 포트폴리오](https://dexa.art/works/)와 개별 작품의 `#work=작품ID` 주소도 유지합니다.
+
+- `works/works.js`에서 대표작, 공개 영상 순서와 한영 설명을 관리합니다. `preview`에는 첫 화면에서 반복할 짧은 무음 파일의 경로를 넣습니다. 값이 없으면 포스터를 표시합니다.
+- `projects.json`에서 전시, 개발 프로젝트와 교육 내용을 관리합니다. Dev Lab은 DEXA Dome Lab, Anamorphic Sim, Ringsplat을 먼저 보여 주고 전체 목록을 펼칠 수 있습니다.
+- `node blog/build.js`로 작품 목록과 두 홈, [블로그](blog/BLOG-GUIDE.md)를 함께 생성합니다. 한국어 홈의 `SHARED_NAV`와 `SHARED_FOOTER`를 바꾸면 블로그 목록과 개별 글에도 반영됩니다. 생성된 작품과 최근 글 영역은 원본에서 수정합니다.
+
+저장소 루트에서 생성 결과와 회귀 테스트를 확인합니다.
+
+```sh
+node scripts/sync-art-portfolio.mjs --check
+node scripts/seo-readiness-check.js
+node --test scripts/*.test.js scripts/*.test.mjs
+```
+
+Playwright와 WebKit이 있는 환경에서 로컬 사이트 주소를 지정해 홈과 영화 재생을 확인할 수 있습니다. 홈 검사는 문의 폼 요청을 브라우저에서 가로채며, 영상 검사는 공개된 실제 영상에 접근합니다.
+
+```sh
+ART_SITE_URL=http://127.0.0.1:4383 node scripts/check-art-home.mjs
+ART_SITE_URL=http://127.0.0.1:4383 node scripts/check-art-video-playback.mjs
+```
+
+## 이전 ADX Work Lab 사이트 기록
 
 ADX Work Lab 웹사이트가 단일 페이지에서 다중 페이지 구조로 성공적으로 재구성되었습니다. 이 재구성을 통해 비즈니스 정보와 개인 정보를 명확하게 분리하여 더 나은 사용자 경험을 제공합니다.
 

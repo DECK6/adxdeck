@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="232" viewBox="0 0 440 232" fill="none">
+  <defs>
+    <radialGradient id="light" cy="92%" r="84%"><stop stop-color="#5ee7f3" stop-opacity=".28"/><stop offset="1" stop-color="#5ee7f3" stop-opacity=".025"/></radialGradient>
+    <g id="meridians">
+      <path d="M93 161a127 127 0 0 1 254 0"/>
+      <ellipse cx="220" cy="161" rx="127" ry="32"/>
+      <path d="M110 177C106 105 154 34 220 34s114 71 110 143M156 189C147 111 181 34 220 34s73 77 64 155M220 34v159"/>
+    </g>
+  </defs>
+  <path fill="url(#light)" d="M93 161a127 127 0 0 1 254 0 127 32 0 0 1-254 0"/>
+  <g stroke="#acc0c6" stroke-opacity=".68" stroke-width=".85">
+    <use href="#meridians"/>
+    <path d="M110 145C119 85 167 34 220 34s101 51 110 111M156 133c6-53 33-99 64-99s58 46 64 99" opacity=".4"/>
+    <ellipse cx="220" cy="123" rx="121" ry="29"/>
+    <ellipse cx="220" cy="87" rx="103" ry="23"/>
+    <ellipse cx="220" cy="57" rx="73" ry="14"/>
+  </g>
+  <path stroke="#5ee7f3" stroke-width="1.3" d="M93 161a127 32 0 0 0 254 0M220 161V34"/>
+  <path fill="#5ee7f3" fill-opacity=".11" d="m220 161 63-110a127 127 0 0 0-126 0Z"/>
+  <circle cx="220" cy="161" r="4" fill="#5ee7f3"/>
+  <circle cx="220" cy="161" r="9" stroke="#5ee7f3" stroke-opacity=".6"/>
+</svg>

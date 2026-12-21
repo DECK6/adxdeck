@@ -8,16 +8,82 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const context = { window: {} };
 vm.runInNewContext(read('works/works.js'), context);
 const catalog = context.window.PORTFOLIO;
-const ids = ['ink-breath', 'gyeol', 'sand-pendulum'];
+const ids = Array.from(catalog.order);
 const projectIds = ['project-09', 'project-08', 'project-01', 'project-02', 'project-04', 'project-05', 'project-06', 'project-07', 'project-03'];
 
-test('both homepages show exactly the requested three films in order', () => {
+test('both homepages expose the ordered Works catalog with localized permanent links', () => {
   for (const file of ['index.html', 'en/index.html']) {
-    const actual = [...read(file).matchAll(/data-home-film="([^"]+)"/g)].map(m => m[1]);
-    assert.deepEqual(actual, ids, file);
-    const link = file.startsWith('en/') ? 'href="/works/?lang=en">View all 10 films' : 'href="/works/">미디어아트 10편 보기';
-    assert.ok(read(file).includes(link), file);
+    const html = read(file);
+    const entries = [...html.matchAll(/<a\b[^>]*data-home-film="([^"]+)"[^>]*>/g)];
+    assert.deepEqual(entries.map(m => m[1]), ids, file);
+    const route = file.startsWith('en/') ? '/works/?lang=en' : '/works/';
+    assert.ok(html.includes('href="' + route + '"'), file);
+    for (const [link, id] of entries) {
+      assert.ok(link.includes('href="' + route + '#work=' + id + '"'), file + ' ' + id);
+      assert.ok(link.includes('data-open="' + id + '"'), file + ' ' + id);
+    }
   }
+});
+
+test('the studio opens with the featured film and gives the lab and blog first-level navigation', () => {
+  const projects = JSON.parse(read('projects.json'));
+  const posts = JSON.parse(read('blog/posts.json'));
+  const expectedNavigation = ['#works', '#portfolio', '#devlab', '/blog/', '#about', '#contact'];
+  for (const file of ['index.html', 'en/index.html']) {
+    const html = read(file);
+    const nav = html.match(/<div class="dx-nav-links">([\s\S]*?)<\/div>/)?.[1] || '';
+    assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), expectedNavigation, file);
+    assert.match(nav, />DEV LAB<\/a>/);
+    const sections = ['hero', 'works', 'portfolio', 'devlab', 'blog-preview', 'about', 'contact'];
+    const positions = sections.map(id => html.indexOf('id="' + id + '"'));
+    assert.ok(positions.every((n,i) => n >= 0 && (!i || n > positions[i - 1])), file + ' ' + positions);
+    const hero = html.slice(positions[0], positions[1]);
+    assert.ok(hero.includes('data-open="' + catalog.featured + '"'));
+    const video = hero.match(/<video\b[^>]*>/)?.[0] || '';
+    for (const attribute of ['muted', 'playsinline', 'loop', 'preload="none"', 'poster="/works/assets/posters/ink-breath.jpg"']) {
+      assert.ok(video.includes(attribute), file + ' ' + attribute);
+    }
+    assert.doesNotMatch(video, /\bautoplay\b/);
+    const preview = video.match(/data-preview="(\/works\/[^"]+\.mp4)(?:\?[^"]+)?"/)?.[1];
+    assert.ok(preview && fs.statSync(path.join(root, preview)).size < 4000000, 'local muted preview for ' + file);
+    assert.ok(hero.includes('id="preview-toggle"'));
+    assert.ok(html.includes('id="viewer"') && html.includes('src="/works/app.js?v='));
+    assert.doesNotMatch(html, /src="(?:\/?script\.js|.*?p5\.min\.js|\/?hero-art\.js)/);
+    for (const id of ['studio','solutions','intro','research','work']) assert.ok(html.includes('id="' + id + '"'), id);
+    assert.deepEqual([...html.matchAll(/data-project="([^"]+)"/g)].map(m => m[1]), projectIds);
+    const lab = html.slice(positions[3],positions[4]);
+    const devIds = source => [...source.matchAll(/data-dev="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(devIds(lab.split('<details class="lab-archive"')[0]), ['dev-17', 'dev-02', 'dev-09']);
+    assert.match(lab, /DEXA Dome Lab[\s\S]+Anamorphic Sim[\s\S]+Ringsplat/);
+    assert.doesNotMatch(lab, /\/Volumes\/|\/Users\/|\.(?:zip|dmg|app|mov)\b/i);
+    assert.deepEqual([...lab.matchAll(/<img src="([^"]+)"/g)].map(m => m[1]), [
+      '/works/assets/dome.svg', '/works/assets/anamorphic.svg', '/works/assets/ringsplat.svg'
+    ]);
+    const archive = lab.split('<details class="lab-archive"')[1];
+    for (const id of ['dev-16', 'dev-15', 'dev-14', 'dev-13']) assert.ok(devIds(archive).includes(id));
+    assert.deepEqual(devIds(lab).sort(), projects.filter(p => p.section === 'dev').map(p => p.id).sort());
+    for (const p of projects.filter(p => p.section === 'dev')) {
+      for (const url of [p.url,p.repo].filter(Boolean)) assert.ok(lab.includes('href="' + url + '"'), url);
+    }
+    const blog = html.slice(positions[4], positions[5]);
+    assert.deepEqual([...blog.matchAll(/href="\/blog\/posts\/([^/]+)\/"/g)].map(m => m[1]), posts.slice(0,3).map(post => post.slug));
+    for (const p of projects.filter(p => p.section === 'academy')) assert.ok(html.slice(positions[5]).includes(p.title.replace('&', '&amp;')),p.title);
+    assert.match(html, /href="\/blog\/ax\/"/);
+    assert.match(html, /href="mailto:deck@dexa\.art/);
+    const allIds = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(allIds).size, allIds.length, 'No duplicate IDs on ' + file);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1);
+    assert.ok(html.includes('id="contact-form"') && html.includes('role="alert"'));
+  }
+});
+
+test('Dome Lab, Anamorphic Sim and Ringsplat lead the dev archive in that order', () => {
+  const lab = JSON.parse(read('projects.json')).filter(p => p.section === 'dev');
+  assert.deepEqual(lab.slice(0, 3).map(p => p.title), ['DEXA Dome Lab', 'Anamorphic Sim', 'Ringsplat']);
+  assert.equal(new Set(lab.map(p => p.id)).size, lab.length);
+  assert.equal(lab[1].url, '/anamorphic-sim/');
+  assert.equal(lab[2].url, '/ringsplat/');
+  assert.equal(lab.length, 17);
 });
 
 test('the ten-film catalog has valid stills, public media, sound and individual loop settings', () => {
@@ -210,7 +276,8 @@ test('Gyeol alone lists the March 2027 exhibition without changing its 2026 film
     const cards = read(home).split('<!-- HOME_FILMS:START -->')[1].split('<!-- HOME_FILMS:END -->')[0];
     assert.ok(cards.split('data-home-film="gyeol"')[1].split('data-home-film=')[0].includes(notice));
     assert.equal(cards.split(notice).length, 2);
-    if (!search) assert.match(cards, /aria-describedby="exhibition-gyeol".*id="exhibition-gyeol"/);
+    const gyeolCard = cards.split('data-home-film="gyeol"')[1].split('</article>')[0];
+    assert.match(gyeolCard, /aria-describedby="exhibition-gyeol".*id="exhibition-gyeol"/s);
     const page = galleryHarness('#work=gyeol', search);
     const gallery = page.element('#work-grid').innerHTML;
     assert.ok(gallery.split('data-work="gyeol"')[1].split('</article>')[0].includes(notice));
@@ -379,7 +446,7 @@ test('Sumgyeol leads the project archive with an Everyday I Fall in Love cover a
   assert.equal(project.image, 'works/sumgyeol/posters/05.jpg');
   assert.match(project.description, /하이진재즈블렌드 제 2회 정기 발표회.*함께 호흡하는 재즈의 숨결.*무대 아트 전반을 담당/);
   assert.equal(project.url, '/works/sumgyeol/');
-  assert.ok(read('script.js').includes(project.url));
+  assert.ok(read('index.html').includes('href="' + project.url + '"'));
   for (const [locale, search, detail] of [['ko', '', '/works/sumgyeol/'], ['en', '?lang=en', '/works/sumgyeol/en/']]) {
     const markup = galleryHarness('', search).element('#project-grid').innerHTML;
     const first = markup.match(/<article[^>]*data-project="project-09"[\s\S]*?<\/article>/)?.[0];

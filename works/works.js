@@ -167,6 +167,7 @@ window.PORTFOLIO = {
     },
     {
       "id": "ink-breath",
+      "preview": "/works/assets/ink-breath-preview.mp4",
       "title": "먹의 호흡",
       "subtitle": "두 폭의 산수, 한 호흡",
       "titleEn": "Ink Breath",
@@ -300,11 +301,6 @@ window.PORTFOLIO = {
       "captionEn": "Two strangers step aside in fresh snow to let each other pass. Those who come later follow the bend they leave behind.",
       "creditEn": "Concept, direction, programming and music by Deck · Ableton Live · Blender · Three.js · Gait timing adapted from 48 selected and normalized stance curves in WBDS v6 by Claudiane Fukuchi, Reginaldo Fukuchi and Marcos Duarte · DOI 10.6084/m9.figshare.5722711.v6 · CC BY 4.0"
     }
-  ],
-  "homeFeatured": [
-    "ink-breath",
-    "gyeol",
-    "sand-pendulum"
   ],
   "series": []
 };

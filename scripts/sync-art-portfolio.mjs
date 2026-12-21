@@ -7,18 +7,14 @@ const root = path.resolve(import.meta.dirname, '..');
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'works/works.js'), 'utf8'), context);
 const catalog = context.window.PORTFOLIO;
-const projects = JSON.parse(fs.readFileSync(path.join(root, 'projects.json'), 'utf8')).filter(project => project.section === 'work');
+const entries = JSON.parse(fs.readFileSync(path.join(root, 'projects.json'), 'utf8'));
+const projects = entries.filter(project => project.section === 'work');
 for (const project of projects) {
   if (!project.en?.title || !project.en.description || !project.en.credit || !project.en.imageAlt) {
     throw new Error(`Missing English project metadata: ${project.id}`);
   }
 }
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const selected = catalog.homeFeatured.map(id => {
-  const work = catalog.works.find(work => work.id === id);
-  if (!work) throw new Error(`Missing homepage film: ${id}`);
-  return work;
-});
 const byId = new Map(catalog.works.map(work => [work.id, work]));
 const seriesByFilm = new Map((catalog.series || []).flatMap(series => series.works.map(id => [id, series])));
 const collection = catalog.order
@@ -162,23 +158,126 @@ function galleryPage(html) {
     html = html.replace(element, (_match, open, close) => `${open}${esc(value)}${close}`);
   }
   html = html.replace(/<a\b[^>]*\bid="materials-link"[^>]*>/, tag => tag.replace(/href="[^"]*"/, `href="${esc(catalog.materialsUrl)}"`));
-  for (const file of ['styles.css', 'works.js', 'app.js']) {
-    const hash = createHash('sha256').update(fs.readFileSync(path.join(root, 'works', file))).digest('hex').slice(0, 10);
-    html = html.replace(new RegExp(`((?:src|href)="${file.replace('.', '\\.')}\\?v=)[^"]+`), `$1${hash}`);
+  for (const file of ['styles.css', 'viewer.css', 'works.js', 'app.js']) {
+    const hash = assetHash('works/' + file);
+    html = html.replace(new RegExp(`((?:src|href)="${file.replace('.', '\\.')}\\?v=)[^"]+`), (_match, prefix) => prefix + hash);
   }
   return html;
 }
-function card(work, index, en) {
-  const title = esc(en ? work.titleEn : work.title);
-  const href = `/works/${en ? '?lang=en' : ''}#work=${encodeURIComponent(work.id)}`;
-  const still = `<img src="${esc(work.poster)}" alt="${title}" width="1920" height="640" loading="lazy">`;
-  const seconds = Math.round(work.duration * 10) / 10;
-  if (en) {
-    const description = work.description.en.match(/^.*?[.!?](?:\s|$)/)?.[0].trim() || work.description.en;
-    return `<article class="work-card" data-home-film="${esc(work.id)}"><a class="work-image" href="${href}" aria-label="Watch ${title}">${still}</a><div class="work-copy"><p class="eyebrow">${String(index + 1).padStart(2, '0')} / Media art · ${work.year}</p><h3><a href="${href}">${title}</a></h3><p>${esc(description)}</p>${exhibitionLine(work, 'en')}<p class="credit">Preview ${seconds} seconds · Sound · 6K original</p></div></article>`;
-  }
-  return `<a class="work-card film-card" data-home-film="${esc(work.id)}" href="${href}" aria-label="${title} 전체 영상 보기"${work.exhibition?.ko ? ` aria-describedby="exhibition-${esc(work.id)}"` : ''}><div class="frame">${still}</div><div class="caption"><span class="title">${title}</span><span class="spec"><span>${esc(work.subtitle)}</span><span>${seconds}s · Sound</span></span><p class="desc">${esc(work.caption)}</p>${exhibitionLine(work, 'ko')}</div></a>`;
+
+// Generate the home and the dedicated gallery from the same public catalog.
+const homeRoute = en => en ? '/works/?lang=en' : '/works/';
+const filmLink = (work, en) => `${homeRoute(en)}#work=${encodeURIComponent(work.id)}`;
+const homeTitle = (work, en) => esc(en ? work.titleEn : work.title);
+const playIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5 20 12 7 19.5Z" fill="currentColor"/></svg>';
+const count = values => String(values.length).padStart(2, '0');
+
+function assetHash(file) {
+  return createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 10);
 }
+
+function homeHero(en) {
+  const title = homeTitle(featured, en);
+  const label = en ? 'Watch full film' : '전체 영상 보기';
+  const media = featured.preview
+    ? `<video id="hero-preview" muted playsinline loop preload="none" poster="${esc(featured.poster)}" data-preview="${esc(featured.preview)}?v=${assetHash(featured.preview)}" aria-hidden="true"></video>`
+    : `<img src="${esc(featured.poster)}" alt="" fetchpriority="high">`;
+  return `<div class="hero-scene" aria-hidden="true">${media}</div>
+        <div class="hero-caption">
+          <p class="hero-credit" lang="en">${en ? 'DECK' : esc(featured.titleEn)} <span></span> ${esc(featured.year)}</p>
+          <h1 id="hero-title">${title}</h1>
+          <a class="hero-watch" data-open="${esc(featured.id)}" href="${filmLink(featured,en)}" aria-label="${en ? 'Watch full film · ' + title : title + ' 전체 영상 보기'}">
+            <span class="hero-play">${playIcon}</span>${label} <span class="mono">${duration(featured.duration)}</span>
+          </a>
+        </div>
+        <div class="scene-actions">
+          <button id="preview-toggle" type="button" hidden aria-label="${en ? 'Play preview' : '미리보기 재생'}">
+            <svg class="pause-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path stroke="currentColor" stroke-width="2.4" d="M6 3v12M12 3v12"/></svg>
+            ${playIcon}
+          </button>
+          <a class="scroll-link" href="#works" aria-label="${en ? 'Browse all works' : '작품 목록으로'}"><span>Works</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        </div>`;
+}
+
+function homeFilm(work, index, en) {
+  const locale = en ? 'en' : 'ko';
+  const title = homeTitle(work, en);
+  const [w, h] = work.resolution;
+  const id = esc(work.id);
+  const notice = work.exhibition?.[locale] ? ` aria-describedby="exhibition-${id}"` : '';
+  return `<article class="work-card film-tile ${w / h > 2 ? 'panoramic' : 'landscape'}">
+          <a data-home-film="${id}" data-open="${id}" href="${filmLink(work, en)}" aria-label="${en ? 'Watch ' + title : title + ' 전체 영상 보기'}"${notice}>
+            <div class="film-still"><img src="${esc(work.poster)}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"><span class="film-play">${playIcon}</span></div>
+            <div class="film-label">
+              <span class="mono">${number(index)}</span>
+              <div><h3>${title}</h3><p lang="${en ? 'ko' : 'en'}">${esc(en ? work.title : work.titleEn)}</p>${exhibitionLine(work, locale)}</div>
+              <span class="mono">${duration(work.duration)}</span>
+            </div>
+          </a>
+        </article>`;
+}
+
+function homeLab(en) {
+  const dev = entries.filter(item => item.section === 'dev');
+  const summary = item => esc(en ? item.descriptionEn || item.category : item.summary || item.description);
+  const repo = item => item.repo ? `<a class="repo" href="${esc(item.repo)}" aria-label="${esc(item.title)} GitHub">GitHub ↗</a>` : '';
+  const featuredIds = ['dev-17', 'dev-02', 'dev-09'];
+  const cards = featuredIds.map((id, index) => {
+    const item = dev.find(item => item.id === id);
+    if (!item) throw new Error('Missing featured Dev Lab project ' + id);
+    const label = index === 1 ? (en ? 'Explore the tool' : '소개와 시연 보기') : (en ? 'Explore in 360°' : '360° 체험하기');
+    const action = item.url
+      ? `<a class="lab-go" href="${esc(item.url)}">${label} <span aria-hidden="true">↗</span></a>${repo(item)}`
+      : `<details id="dome-lab">
+              <summary>${en ? 'Tool overview' : '도구 소개'} <span class="expand-mark" aria-hidden="true">+</span></summary>
+              <p>${esc(en ? item.detailEn : item.detail)}</p>
+              <a class="text-link" href="#contact">${en ? 'Contact the studio' : '제작 문의'} ↘</a>
+            </details>`;
+    return `<article class="lab-feature" data-dev="${esc(id)}">
+            <img src="/works/assets/${['dome', 'anamorphic', 'ringsplat'][index]}.svg" alt="" width="440" height="232" loading="lazy">
+            <p class="eyebrow">${esc(item.category)}</p>
+            <h3>${esc(item.title)}</h3>
+            <p>${summary(item)}</p>
+            <div class="lab-actions">${action}</div>
+          </article>`;
+  });
+  const rows = dev.filter(item => !featuredIds.includes(item.id)).map(item => {
+    const title = esc(item.title);
+    const link = item.url ? `<a href="${esc(item.url)}">${title} <span aria-hidden="true">↗</span></a>` : title;
+    return `<article class="lab-item" data-dev="${esc(item.id)}">
+            <h3>${link}</h3>
+            <p>${summary(item)}</p>${repo(item) || `<span class="lab-category">${esc(item.category)}</span>`}
+          </article>`;
+  });
+  return `<div class="lab-features">
+          ${cards.join('\n          ')}
+        </div>
+        <details class="lab-archive">
+          <summary><span class="when-closed">${en ? `View all ${dev.length} projects` : `개발 프로젝트 ${dev.length}개 전체 보기`}</span><span class="when-open">${en ? 'Show featured projects only' : '대표 프로젝트만 보기'}</span><span aria-hidden="true" class="expand-mark">+</span></summary>
+          ${rows.join('\n          ')}
+        </details>`;
+}
+
+function homePage(html, en, dialog) {
+  html = replaceBlock(html, 'HOME_FEATURED', homeHero(en));
+  html = replaceBlock(html, 'HOME_FILMS', collection.map((work, i) => homeFilm(work, i, en)).join('\n        '));
+  html = replaceBlock(html, 'HOME_PROJECTS', projects.map((project, i) => projectCard(project, i, en ? 'en' : 'ko', true)).join('\n        '));
+  html = replaceBlock(html, 'HOME_LAB', homeLab(en));
+  html = replaceBlock(html, 'HOME_ACADEMY', entries.filter(p => p.section === 'academy').map(p =>
+    `<div><h4>${esc(p.title)}</h4><p>${esc(en ? p.descriptionEn : p.description)}</p></div>`).join('\n          '));
+  html = replaceBlock(html, 'HOME_VIEWER', dialog);
+  html = html.replace(/(<sup id="work-count">)\d+/, (_, tag) => tag + count(collection))
+             .replace(/(<sup id="project-count">)\d+/, (_, tag) => tag + count(projects))
+             .replace(/(<link rel="preload" as="image" href=")[^"]+"/, (_, tag) => tag + esc(featured.poster) + '"')
+             .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+"/g, (_, tag) => tag + esc(new URL(featured.poster, canonical).href) + '"');
+  for (const file of ['works/home.css', 'works/viewer.css', 'works/works.js', 'works/app.js', 'works/home.js', 'en/script.js']) {
+    const prefix = `"/${file}?v=`;
+    if (!html.includes(prefix)) throw new Error(`Missing homepage asset: ${file}`);
+    html = html.replace(new RegExp(`${prefix.replace(/[.?]/g, '\\$&')}[^"]+`), () => prefix + assetHash(file));
+  }
+  return html;
+}
+
 let stale = false;
 function sync(file, updated) {
   const target = path.join(root, file);
@@ -191,29 +290,11 @@ for (const locale of ['ko', 'en']) {
   const directory = (locale === 'en' ? concert.en.url : concert.url).slice(1);
   sync(directory + 'index.html', renderSumgyeol(locale, concert, esc));
 }
-for (const [file, en] of [['index.html', false], ['en/index.html', true], ['works/index.html', false]]) {
-  const target = path.join(root, file);
-  const old = fs.readFileSync(target, 'utf8');
-  const pattern = /<!-- HOME_FILMS:START -->[\s\S]*?<!-- HOME_FILMS:END -->/;
-  if (file !== 'works/index.html' && !pattern.test(old)) throw new Error(`Missing homepage markers: ${file}`);
-  let updated = file === 'works/index.html' ? galleryPage(old) : old.replace(pattern, () => `<!-- HOME_FILMS:START -->\n        ${selected.map((work, index) => card(work, index, en)).join('\n        ')}\n        <!-- HOME_FILMS:END -->`);
-  if (en) {
-    updated = replaceBlock(updated, 'HOME_PROJECTS', projects.map((project, index) => projectCard(project, index, 'en', true)).join('\n        '));
-    const allWorks = /<a class="text-link portfolio-link" href="[^"]*">[\s\S]*?<\/a>/;
-    if (!allWorks.test(updated)) throw new Error(`Missing all-works link: ${file}`);
-    updated = updated.replace(allWorks, `<a class="text-link portfolio-link" href="/works/?lang=en">View all ${catalog.works.length} films <span aria-hidden="true">↗</span></a>`);
-  } else if (file === 'index.html') {
-    const allWorks = /(<a class="film-collection-link" href="\/works\/">미디어아트 )\d+(?=편 보기)/;
-    if (!allWorks.test(updated)) throw new Error(`Missing all-works link: ${file}`);
-    updated = updated.replace(allWorks, (_match, prefix) => prefix + catalog.works.length);
-  }
-  if (file !== 'works/index.html') {
-    const files = en ? ['works/home.css'] : ['works/home.css', 'script.js'];
-    for (const asset of files) {
-      const hash = createHash('sha256').update(fs.readFileSync(path.join(root, asset))).digest('hex').slice(0, 10);
-      updated = updated.replace(new RegExp(`((?:src|href)="/?${asset.replace('.', '\\.')}\\?v=)[^"]+`), (_match, prefix) => prefix + hash);
-    }
-  }
-  sync(file, updated);
+const gallery = galleryPage(fs.readFileSync(path.join(root, 'works/index.html'), 'utf8'));
+sync('works/index.html', gallery);
+const dialog = gallery.match(/<dialog id="viewer"[\s\S]*?<\/dialog>/)?.[0];
+if (!dialog) throw new Error('Missing Works viewer');
+for (const [file, en] of [['index.html', false], ['en/index.html', true]]) {
+  sync(file, homePage(fs.readFileSync(path.join(root, file), 'utf8'), en, dialog));
 }
 if (stale) process.exitCode = 1;

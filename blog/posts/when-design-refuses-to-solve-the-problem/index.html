@@ -34,7 +34,7 @@
 </head>
 <body>
     <!-- SHARED_NAV_START -->
-<nav class="dx-nav">
+<nav class="dx-nav" aria-label="Main navigation">
         <a href="/" class="dx-nav-brand">
             <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
                 <g stroke-linejoin="round">
@@ -49,11 +49,11 @@
             <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
         </a>
         <div class="dx-nav-links">
-            <a href="/">HOME</a>
-            <a href="/#studio">STUDIO</a>
-            <a href="/#solutions">SOLUTIONS</a>
+            <a href="/#works">WORKS</a>
+            <a href="/#portfolio">EXHIBITIONS</a>
+            <a href="/#devlab">DEV LAB</a>
             <a href="/blog/" class="active" aria-current="page">BLOG</a>
-            <a href="/about-deck.html">ABOUT</a>
+            <a href="/#about">ABOUT</a>
             <a href="/#contact">CONTACT</a>
         </div>
         <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -63,12 +63,12 @@
         </button>
     </nav>
     <!-- Mobile Navigation -->
-    <nav id="mobile-menu" class="dx-mobile-menu hidden">
-        <a href="/">HOME</a>
-        <a href="/#studio">STUDIO</a>
-        <a href="/#solutions">SOLUTIONS</a>
+    <nav aria-label="Mobile navigation" id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/#works">WORKS</a>
+        <a href="/#portfolio">EXHIBITIONS</a>
+        <a href="/#devlab">DEV LAB</a>
         <a href="/blog/" class="active" aria-current="page">BLOG</a>
-        <a href="/about-deck.html">ABOUT</a>
+        <a href="/#about">ABOUT</a>
         <a href="/#contact">CONTACT</a>
     </nav>
     <!-- SHARED_NAV_END -->
@@ -129,33 +129,17 @@
     </main>
     <!-- SHARED_FOOTER_START -->
 <footer class="dx-footer">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px;">
-            <img src="/dexa_logo_light.svg" alt="DEXA" style="height:48px;width:auto;">
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;border-top:1px solid var(--line);padding-top:32px;margin-bottom:32px;">
-            <div>
-                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Sitemap</h4>
-                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted);">
-                    <li><a href="/">Home</a></li>
-                    <li><a href="/#studio">Studio</a></li>
-                    <li><a href="/#solutions">Solutions</a></li>
-                    <li><a href="/blog/">Blog</a></li>
-                    <li><a href="/#contact">Contact</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 16px;">Legal</h4>
-                <ul style="list-style:none;margin:0;padding:0;">
-                    <!-- Placeholders -->
-                </ul>
-            </div>
-        </div>
-        <p class="dx-footer-note" style="margin:0;">
-            Where AI Meets Art.<br />
-            © 2025 DEXA. All rights reserved.<br />
-            (formerly ADX Worklab)
-        </p>
-    </footer>
+    <a href="/"><img src="/dexa_logo_light.svg" alt="DEXA" width="145" height="46" loading="lazy"></a>
+    <div class="footer-links">
+      <h4>Sitemap</h4>
+      <a href="/#works">Works</a><a href="/#portfolio">Exhibitions</a><a href="/#devlab">Dev Lab</a>
+      <a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#solutions">Education &amp; AX</a><a href="/#contact">Contact</a>
+    </div>
+    <div class="footer-legal">
+      <h4>Legal</h4>
+      <p class="dx-footer-note">© 2026 DEXA. All rights reserved.</p>
+    </div>
+  </footer>
     <!-- SHARED_FOOTER_END -->
     <script src="/blog/blog.js"></script>
 </body>

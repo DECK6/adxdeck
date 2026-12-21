@@ -8,7 +8,9 @@
   const escape = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
   const number = index => String(index + 1).padStart(2, '0');
   const duration = seconds => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
-  const pageLocale = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko';
+  const home = document.documentElement.dataset?.page === 'home';
+  const pageLocale = home ? document.documentElement.lang
+    : new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko';
   const ui = {
     ko: {
       skip: '작품 목록으로 건너뛰기', home: 'DEXA 홈페이지', navigation: '주요 메뉴',
@@ -82,6 +84,13 @@
 
   function updateLanguageLinks() {
     document.querySelectorAll('[data-page-language]').forEach(link => {
+      if (home) {
+        const target = link.dataset.pageLanguage === 'en' ? '/en/' : '/';
+        // The two legacy homepages used #studio for different sections.
+        const hash = location.hash === '#studio' ? '#' + $('#studio').parentElement.id : location.hash;
+        link.href = target + hash;
+        return;
+      }
       const query = new URLSearchParams(location.search);
       if (link.dataset.pageLanguage === 'en') query.set('lang', 'en');
       else query.delete('lang');
@@ -90,7 +99,7 @@
     });
   }
 
-  if (pageLocale === 'en') {
+  if (!home && pageLocale === 'en') {
     $('#project-grid').innerHTML = $('#projects-en').innerHTML;
     const canonical = 'https://dexa.art/works/?lang=en';
     const title = `Media art works | ${data.artist.nameEn} · DEXA`;
@@ -118,6 +127,14 @@
 
   function renderCollection(filter = 'all') {
     visibleWorks = works.filter(work => filter === 'all' || work.group === filter);
+    if (home) {
+      document.querySelectorAll('[data-home-film]').forEach(link => {
+        link.closest('article').hidden = filter !== 'all' && byId.get(link.dataset.homeFilm).group !== filter;
+      });
+      $('#work-count').textContent = String(visibleWorks.length).padStart(2, '0');
+      document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
+      return;
+    }
     $('#filter-count').textContent = `${String(visibleWorks.length).padStart(2, '0')} FILMS`;
     $('#work-grid').innerHTML = visibleWorks.map(work => `
       <article class="work-card" data-work="${escape(work.id)}">
@@ -133,23 +150,25 @@
     document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
   }
 
-  const featured = byId.get(data.featured) || works[0];
-  $('#featured').innerHTML = `
-    <button type="button" class="featured-image" data-open="${escape(featured.id)}" aria-label="${escape(copy.play(localized(featured, 'title')))}">
-      <img src="${escape(featured.poster)}" width="1920" height="640" alt="${escape(copy.still(localized(featured, 'title')))}" fetchpriority="high">
-      <span class="featured-play"><span class="play-icon" aria-hidden="true">▶</span> ${copy.watch}</span>
-      <span class="image-corner">${duration(featured.duration)} / ${featured.resolution[0]} × ${featured.resolution[1]}</span>
-    </button>
-    <div class="featured-caption"><div><h2>${escape(localized(featured, 'title'))}${subtitle(featured) ? `<span>${escape(subtitle(featured))}</span>` : ''}</h2><p class="work-english" lang="${secondaryLocale}">${escape(secondaryTitle(featured))} · ${featured.year}</p></div><p>${escape(localized(featured, 'caption'))}</p></div>`;
-  $('#work-count').textContent = String(works.length).padStart(2, '0');
-  $('#artist-name').textContent = localized(data.artist, 'name');
-  $('#artist-signature').textContent = localized(data.artist, 'name');
-  $('#artist-question').textContent = localized(data.artist, 'intro');
-  $('#artist-bio').textContent = localized(data.artist, 'bio');
-  $('#artist-bio-en').textContent = pageLocale === 'en' ? data.artist.bio : data.artist.bioEn;
-  $('#artist-bio-en').lang = secondaryLocale;
-  $('#artist-picture').alt = pageLocale === 'en' ? `Portrait of ${data.artist.nameEn}` : `${data.artist.name}(DECK) 작가 프로필`;
-  $('#materials-link').href = data.materialsUrl;
+  if (!home) {
+    const featured = byId.get(data.featured) || works[0];
+    $('#featured').innerHTML = `
+      <button type="button" class="featured-image" data-open="${escape(featured.id)}" aria-label="${escape(copy.play(localized(featured, 'title')))}">
+        <img src="${escape(featured.poster)}" width="1920" height="640" alt="${escape(copy.still(localized(featured, 'title')))}" fetchpriority="high">
+        <span class="featured-play"><span class="play-icon" aria-hidden="true">▶</span> ${copy.watch}</span>
+        <span class="image-corner">${duration(featured.duration)} / ${featured.resolution[0]} × ${featured.resolution[1]}</span>
+      </button>
+      <div class="featured-caption"><div><h2>${escape(localized(featured, 'title'))}${subtitle(featured) ? `<span>${escape(subtitle(featured))}</span>` : ''}</h2><p class="work-english" lang="${secondaryLocale}">${escape(secondaryTitle(featured))} · ${featured.year}</p></div><p>${escape(localized(featured, 'caption'))}</p></div>`;
+    $('#work-count').textContent = String(works.length).padStart(2, '0');
+    $('#artist-name').textContent = localized(data.artist, 'name');
+    $('#artist-signature').textContent = localized(data.artist, 'name');
+    $('#artist-question').textContent = localized(data.artist, 'intro');
+    $('#artist-bio').textContent = localized(data.artist, 'bio');
+    $('#artist-bio-en').textContent = pageLocale === 'en' ? data.artist.bio : data.artist.bioEn;
+    $('#artist-bio-en').lang = secondaryLocale;
+    $('#artist-picture').alt = pageLocale === 'en' ? `Portrait of ${data.artist.nameEn}` : `${data.artist.name}(DECK) 작가 프로필`;
+    $('#materials-link').href = data.materialsUrl;
+  }
 
   function renderDescription() {
     if (!currentWork) return;
@@ -171,11 +190,12 @@
     }).join('')}</div>` : '';
   }
 
-  function openWork(id, { autoplay = true, updateUrl = true } = {}) {
+  function openWork(id, { autoplay = true, updateUrl = true, opener } = {}) {
     const work = byId.get(id);
     if (!work) return;
-    if (!dialog.open) {
-      previousFocus = document.activeElement;
+    const opening = !dialog.open;
+    if (opening) {
+      previousFocus = opener || document.activeElement;
       previousHash = location.hash.startsWith('#work=') ? '' : location.hash;
     }
     video.pause();
@@ -211,7 +231,12 @@
     if (!dialog.open) dialog.showModal();
     document.body.classList.add('viewer-open');
     dialog.scrollTop = 0;
-    if (updateUrl) history.replaceState(null, '', `#work=${encodeURIComponent(work.id)}`);
+    if (updateUrl) {
+      const hash = `#work=${encodeURIComponent(work.id)}`;
+      // Back returns to the list in one step, even after viewing several films.
+      if (home && opening) history.pushState({ homeViewer: true }, '', hash);
+      else history.replaceState(history.state, '', hash);
+    }
     updateLanguageLinks();
     if (autoplay) video.play().catch(() => {}); // Native controls remain available when autoplay is blocked.
   }
@@ -223,7 +248,10 @@
     video.load();
     currentWork = null;
     document.body.classList.remove('viewer-open');
-    if (location.hash.startsWith('#work=')) history.replaceState(null, '', location.pathname + location.search + previousHash);
+    if (location.hash.startsWith('#work=')) {
+      if (home && history.state?.homeViewer) history.back();
+      else history.replaceState(null, '', location.pathname + location.search + previousHash);
+    }
     updateLanguageLinks();
     if (previousFocus && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
   });
@@ -244,8 +272,12 @@
   document.addEventListener('click', event => {
     const open = event.target.closest('[data-open]');
     if (open) {
+      if (open.tagName === 'A') {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0 || !dialog.showModal) return;
+        event.preventDefault();
+      }
       const fromSeries = event.target.closest('#viewer-series');
-      openWork(open.dataset.open);
+      openWork(open.dataset.open, { opener: open });
       if (fromSeries) $('#viewer-series [aria-pressed="true"]').focus();
     }
     const filter = event.target.closest('[data-filter]');
@@ -260,6 +292,6 @@
     updateLanguageLinks();
   }
   window.addEventListener('hashchange', followHash);
-  renderCollection();
+  if (!home) renderCollection();
   followHash();
 })();

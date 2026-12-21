@@ -14,6 +14,7 @@ if (!['localhost', '127.0.0.1', '[::1]', ''].includes(window.location.hostname))
 
 const form = document.getElementById('contact-form');
 if (form) {
+  const ko = document.documentElement.lang === 'ko';
   const button = document.getElementById('submit-btn');
   const success = document.getElementById('success-message');
   const error = document.getElementById('error-message');
@@ -28,7 +29,7 @@ if (form) {
 
     pending = true;
     button.disabled = true;
-    button.textContent = 'Sending inquiry…';
+    button.textContent = ko ? '전송 중…' : 'Sending inquiry…';
     form.setAttribute('aria-busy', 'true');
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 20000);
@@ -47,12 +48,14 @@ if (form) {
       const result = await response.json();
       if (!response.ok || result.success !== true) throw new Error('Inquiry not accepted');
       form.reset();
-      success.textContent = 'Your inquiry has been sent. Thank you for getting in touch.';
+      success.textContent = ko ? '문의가 전달되었습니다. 감사합니다.' : 'Your inquiry has been sent. Thank you for getting in touch.';
       if (typeof window.gtag === 'function') {
-        window.gtag('event', 'form_submit', { event_category: 'Contact', event_label: 'English Contact Form' });
+        window.gtag('event', 'form_submit', { event_category: 'Contact', event_label: ko ? 'Korean Contact Form' : 'English Contact Form' });
       }
     } catch (reason) {
-      error.textContent = reason.name === 'AbortError'
+      error.textContent = ko
+        ? '전송 결과를 확인할 수 없습니다. 입력한 내용은 그대로 남아 있습니다. 잠시 후 다시 확인해 주세요.'
+        : reason.name === 'AbortError'
         ? 'The request timed out, so we could not confirm delivery. Your message is still here. Please wait before trying again to avoid sending it twice.'
         : 'We could not confirm whether your inquiry was sent. Your message is still here. Please wait before trying again to avoid sending it twice.';
     } finally {
@@ -60,7 +63,7 @@ if (form) {
       fields.forEach((field) => { field.disabled = false; });
       pending = false;
       button.disabled = false;
-      button.textContent = 'Send inquiry ↗';
+      button.textContent = ko ? '문의 보내기 ↗' : 'Send inquiry ↗';
       form.removeAttribute('aria-busy');
     }
   });

@@ -29,7 +29,10 @@ test('English edition is indexable and has reciprocal canonical language alterna
   }
   const jsonld = [...english.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   assert.ok(jsonld.length);
-  jsonld.forEach(m => JSON.parse(m[1]));
+  const webPage = jsonld.flatMap(m => JSON.parse(m[1])['@graph']).find(node => node['@type'] === 'WebPage');
+  assert.equal(webPage.name, english.match(/<title>([^<]+)<\/title>/)[1]);
+  assert.equal(webPage.description, attr(tags(english, 'meta').find(t => attr(t, 'name') === 'description'), 'content'));
+  assert.match(english, /class="hero-watch"[^>]+aria-label="Watch full film[^"]*Ink Breath/);
   assert.match(read('blog/build.js'), /loc: `\$\{SITE_URL\}\/en\/`/);
   assert.equal((read('sitemap.xml').match(/<loc>https:\/\/dexa\.art\/en\/<\/loc>/g) || []).length, 1);
 });
@@ -38,15 +41,15 @@ test('language switches and content remain accessible without JavaScript', () =>
   assert.match(home, /class="home-language-switch"/);
   assert.match(home, /href="\/en\/"[^>]*aria-label="View the English website"/);
   assert.match(english, /href="\/"[^>]*hreflang="ko"/);
-  const ids = tags(english, '[a-z][a-z0-9]*').map(t => attr(t, 'id')).filter(Boolean);
+  const ids = [...english.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length, 'unique IDs');
   for (const a of tags(english, 'a')) {
     const href = attr(a, 'href');
     if (href?.startsWith('#')) assert.ok(ids.includes(href.slice(1)), `anchor ${href}`);
   }
-  assert.equal((english.match(/data-home-film=/g) || []).length, 3);
+  assert.equal((english.match(/data-home-film=/g) || []).length, 10);
   assert.equal((english.match(/data-project=/g) || []).length, 9);
-  assert.equal((english.match(/<article class="work-card/g) || []).length, 12);
+  assert.equal((english.match(/<article class="work-card/g) || []).length, 19);
   assert.match(english, /href="\/works\/sumgyeol\/en\/">Watch all 14 highlights/);
   for (const title of ['Ink Breath', 'Gyeol — Wind over the Grass', 'Harmonograph']) assert.ok(english.includes(title));
   assert.match(english, /AI agent and MCP/);
@@ -73,10 +76,10 @@ test('English page local assets exist and contact fields match existing public i
   }
   assert.match(english, /role="status"/);
   assert.match(english, /role="alert"/);
-  assert.match(read('en/styles.css'), /prefers-reduced-motion/);
+  assert.match(read('works/home.css'), /prefers-reduced-motion/);
 });
 
-function harness({ hostname = 'localhost', valid = true, bot = false, fetch: fetchImpl = async () => ({ ok: true, json: async () => ({ success: true }) }) } = {}) {
+function harness({ lang = 'en', hostname = 'localhost', valid = true, bot = false, fetch: fetchImpl = async () => ({ ok: true, json: async () => ({ success: true }) }) } = {}) {
   const state = { calls: [], timers: [], appended: [], resets: 0, attrs: {}, listener: null };
   const fields = [{ value: 'Test visitor', disabled: false }, { value: 'test@example.com', disabled: false }, { value: 'Local mock only', disabled: false }];
   const button = { disabled: false, textContent: 'Send inquiry' };
@@ -94,7 +97,7 @@ function harness({ hostname = 'localhost', valid = true, bot = false, fetch: fet
   const window = { location: { hostname }, setTimeout: (fn, ms) => { state.timers.push({ fn, ms }); return state.timers.length; }, clearTimeout: id => { state.timers[id - 1].cleared = true; } };
   const context = {
     window, AbortController, Date,
-    document: { getElementById: id => elements[id], createElement: () => ({}), head: { appendChild: el => state.appended.push(el) } },
+    document: { documentElement: { lang }, getElementById: id => elements[id], createElement: () => ({}), head: { appendChild: el => state.appended.push(el) } },
     FormData: class { constructor() { this.values = fields.filter(f => !f.disabled).map(f => f.value); } },
     fetch: (url, options) => { state.calls.push({ url, options }); return fetchImpl(url, options); }
   };
@@ -178,4 +181,18 @@ test('invalid fields and honeypot never reach network', async () => {
     assert.equal(h.state.resets, 0);
     assert.equal(h.button.disabled, false);
   }
+});
+
+test('the Korean homepage gets the same validated submission flow with local messages', async () => {
+  const good = harness({ lang: 'ko' });
+  await good.submit();
+  assert.equal(good.state.calls.length, 1);
+  assert.equal(good.state.resets, 1);
+  assert.match(good.success.textContent, /전달/);
+  assert.match(good.button.textContent, /문의 보내기/);
+  const bad = harness({ lang: 'ko', fetch: async () => ({ ok: false, json: async () => ({}) }) });
+  await bad.submit();
+  assert.equal(bad.state.resets, 0);
+  assert.match(bad.error.textContent, /확인/);
+  assert.ok(bad.fields.every(field => field.value && !field.disabled));
 });

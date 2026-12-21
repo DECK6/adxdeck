@@ -711,11 +711,13 @@ function updateBlogIndex(postsPublic) {
 }
 
 function updateHomePreview(postsPublic) {
-    const indexPath = path.join(REPO_ROOT, 'index.html');
-    let html = fs.readFileSync(indexPath, 'utf8');
     const cards = postsPublic.slice(0, 3).map(staticPostCardHtml).join('\n                ');
-    html = replaceGeneratedBlock(html, 'STATIC_BLOG_PREVIEW_START', 'STATIC_BLOG_PREVIEW_END', cards);
-    fs.writeFileSync(indexPath, trimTrailingWhitespace(html), 'utf8');
+    for (const file of ['index.html', 'en/index.html']) {
+        const indexPath = path.join(REPO_ROOT, file);
+        const html = fs.readFileSync(indexPath, 'utf8');
+        const updated = replaceGeneratedBlock(html, 'STATIC_BLOG_PREVIEW_START', 'STATIC_BLOG_PREVIEW_END', cards);
+        fs.writeFileSync(indexPath, trimTrailingWhitespace(updated), 'utf8');
+    }
 }
 
 function classificationAudit(posts) {
@@ -736,7 +738,7 @@ function classificationAudit(posts) {
 
 // ─── Main ───
 
-// Keep the crawlable portfolio and both homepage selections aligned with the catalog.
+// Keep the gallery and both homepages aligned with the full public catalog.
 require('node:child_process').execFileSync(process.execPath, ['scripts/sync-art-portfolio.mjs'], { cwd: REPO_ROOT });
 
 const files = fs.readdirSync(POSTS_DIR).filter(f => f.endsWith('.md'));

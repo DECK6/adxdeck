@@ -5,13 +5,14 @@
 1. `blog/posts/` 폴더에 `.md` 파일 추가
 2. `blog/images/` 폴더에 이미지 추가 (필요 시)
 3. `node blog/build.js` 또는 `bash blog/publish.sh "<commit message>"` 실행
-4. 생성된 정적 글 페이지, `posts.json`, `sitemap.xml`, `robots.txt` 확인
+4. 생성된 정적 글 페이지, 한영 홈의 최근 글, `posts.json`, `sitemap.xml`, `robots.txt` 확인
 5. `git push`
 
 `build.js`는 마크다운 원본을 기반으로 아래 산출물을 자동 생성한다.
 - `blog/posts/_built/*.md` — ASCII slug 기반 복사본
 - `blog/posts/[slug]/index.html` — 검색엔진용 정적 글 페이지
 - `blog/posts.json` — 목록/프리뷰용 메타데이터
+- `index.html`, `en/index.html` — 두 홈의 `STATIC_BLOG_PREVIEW` 영역에 최신 공개 글 세 편이 반영된다. 직접 발행할 때 두 파일의 변경 사항도 커밋에 포함한다.
 - `sitemap.xml`
 - `robots.txt`
 

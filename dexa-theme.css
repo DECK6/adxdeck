@@ -222,3 +222,13 @@ img{max-width:100%;display:block;}
 img[src$="/lantern-edges-cover.png"] {
   background-color: #13202a;
 }
+
+/* Shared studio and journal navigation. */
+@media (min-width:769px) and (max-width:1000px) {
+  .dx-nav .dx-nav-tag { display:none; }
+  .dx-nav-links { gap:18px; }
+}
+.dx-footer:has(.footer-links) { display:flex; align-items:center; justify-content:space-between; gap:20px 48px; flex-wrap:wrap; }
+.dx-footer .footer-links { display:flex; gap:12px 22px; flex-wrap:wrap; font-size:14px; }
+.dx-footer :is(.footer-links,.footer-legal) h4 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.dx-footer .footer-legal p { margin:0; line-height:1.75; }

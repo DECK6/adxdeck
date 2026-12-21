@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..');
 const SHARED_HELPERS = path.join(ROOT, 'blog', 'shared-shell.js');
 const BUILD_SCRIPT = path.join(ROOT, 'blog', 'build.js');
 const SITE_ORIGIN = 'https://dexa.art';
-const PRIMARY_LABELS = ['HOME', 'STUDIO', 'SOLUTIONS', 'BLOG', 'ABOUT', 'CONTACT'];
+const PRIMARY_LABELS = ['WORKS', 'EXHIBITIONS', 'DEV LAB', 'BLOG', 'ABOUT', 'CONTACT'];
 
 function loadBuildFallback() {
     const source = fs.readFileSync(BUILD_SCRIPT, 'utf8');
