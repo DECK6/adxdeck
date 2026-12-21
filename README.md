@@ -8,12 +8,12 @@
 - `projects.json`에서 전시, 개발 프로젝트와 교육 내용을 관리합니다. Dev Lab은 DEXA Dome Lab, Anamorphic Sim, Ringsplat을 먼저 보여 주고 전체 목록을 펼칠 수 있습니다.
 - `node blog/build.js`로 작품 목록과 두 홈, [블로그](blog/BLOG-GUIDE.md)를 함께 생성합니다. 한국어 홈의 `SHARED_NAV`와 `SHARED_FOOTER`를 바꾸면 블로그 목록과 개별 글에도 반영됩니다. 생성된 작품과 최근 글 영역은 원본에서 수정합니다.
 
-저장소 루트에서 생성 결과와 회귀 테스트를 확인합니다.
+저장소 루트에서 생성 결과를 확인합니다. 사이트맵 검사가 블로그 파일을 다시 쓰므로 전체 테스트는 파일별로 순서대로 실행합니다.
 
 ```sh
 node scripts/sync-art-portfolio.mjs --check
 node scripts/seo-readiness-check.js
-node --test scripts/*.test.js scripts/*.test.mjs
+node --test --test-concurrency=1 scripts/*.test.js scripts/*.test.mjs
 ```
 
 Playwright와 WebKit이 있는 환경에서 로컬 사이트 주소를 지정해 홈과 영화 재생을 확인할 수 있습니다. 홈 검사는 문의 폼 요청을 브라우저에서 가로채며, 영상 검사는 공개된 실제 영상에 접근합니다.
