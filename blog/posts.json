@@ -1,5 +1,34 @@
 [
   {
+    "slug": "carving-two-silhouettes-into-one-voxel-sculpture",
+    "file": "_built/carving-two-silhouettes-into-one-voxel-sculpture.md",
+    "title": "앞에서는 하트, 옆에서는 마름모가 되는 Three.js 복셀 조각",
+    "description": "두 장의 9×9 도안을 정육면체 301개로 번역한다. Three.js에서 정면의 하트와 옆면의 마름모가 함께 남는 규칙을 만들고, 카메라를 돌리며 어느 모서리가 어느 그림에 속하는지 살펴본다.",
+    "category": "Article",
+    "track": "media-art",
+    "trackLabel": "Media Art",
+    "tags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ],
+    "date": "2026-12-23",
+    "modified": "2026-12-23",
+    "thumbnail": "images/dual-voxel-cover.png",
+    "author": "육대근",
+    "mediaArtCategory": "기술·제작",
+    "mediaArtCategorySlug": "technology-making",
+    "mediaArtTags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ]
+  },
+  {
     "slug": "how-resizing-a-mask-invents-a-defect",
     "file": "_built/how-resizing-a-mask-invents-a-defect.md",
     "title": "AI 검사 마스크를 키웠더니 없던 흠집이 네 픽셀 생겼다",
