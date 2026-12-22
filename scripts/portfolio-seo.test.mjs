@@ -9,9 +9,9 @@ const html = fs.readFileSync(path.join(root, 'works/index.html'), 'utf8');
 const catalogContext = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'works/works.js'), 'utf8'), catalogContext);
 const videos = new Map(catalogContext.window.PORTFOLIO.works.map(work => [work.id, work.video]));
-const entries = ['ink-breath', 'gyeol', 'sand-pendulum', 'breath-beneath-the-tide', 'nakhwa', 'gyeong', 'joinery', 'full-house', 'resolution-of-shade', 'the-habit-of-a-path'];
+const entries = ['ink-breath', 'gyeol', 'sand-pendulum', 'breath-beneath-the-tide', 'nakhwa', 'gyeong', 'joinery', 'full-house', 'resolution-of-shade', 'the-habit-of-a-path', 'interstice-ink'];
 
-test('a crawler receives all ten collection entries and usable video links without running JavaScript', () => {
+test('a crawler receives all eleven collection entries and usable video links without running JavaScript', () => {
   const collection = html.match(/<div id="work-grid"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
   assert.deepEqual([...collection.matchAll(/data-work="([^"]+)"/g)].map(match => match[1]), entries);
   for (const id of entries) {
@@ -22,7 +22,9 @@ test('a crawler receives all ten collection entries and usable video links witho
   assert.match(collection, /만석/);
   assert.match(collection, /그늘의 해상도/);
   assert.match(collection, /길의 버릇/);
+  assert.match(collection, /간극 · 먹/);
   assert.equal(videos.get('the-habit-of-a-path'), 'https://github.com/DECK6/adxdeck/releases/download/art-films-20261220-the-habit-of-a-path/the-habit-of-a-path.mp4');
+  assert.equal(videos.get('interstice-ink'), 'https://github.com/DECK6/adxdeck/releases/download/art-films-20261222-interstice-ink/interstice-ink.mp4');
 });
 
 test('the initial document includes its featured artwork, artist biography and inquiry destination', () => {
@@ -44,24 +46,27 @@ test('search and social metadata describe the real gallery and its canonical pre
   assert.ok(fs.existsSync(path.join(root, new URL(content('og:image')).pathname)));
 });
 
-test('collection structured data preserves ten entries and ten distinct films without a self-referencing series', () => {
+test('collection structured data preserves eleven entries and eleven distinct films without a self-referencing series', () => {
   const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
   const graph = scripts.flatMap(value => value['@graph'] || [value]);
   const collection = graph.find(value => value['@type'] === 'CollectionPage');
   assert.ok(collection, 'gallery must have CollectionPage structured data');
   assert.equal(collection.url, 'https://dexa.art/works/');
   assert.equal(collection.inLanguage, 'ko-KR');
-  assert.equal(collection.mainEntity.numberOfItems, 10);
+  assert.equal(collection.mainEntity.numberOfItems, 11);
   const items = collection.mainEntity.itemListElement;
-  assert.deepEqual(items.map(value => value.position), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-  assert.equal(items.at(-3).item.url, 'https://dexa.art/works/#work=full-house');
-  assert.equal(items.at(-3).item.alternateName, 'Full House');
-  assert.equal(items.at(-2).item.url, 'https://dexa.art/works/#work=resolution-of-shade');
-  assert.equal(items.at(-2).item.alternateName, 'The Resolution of Shade');
-  assert.equal(items.at(-1).item.url, 'https://dexa.art/works/#work=the-habit-of-a-path');
-  assert.equal(items.at(-1).item.alternateName, 'The Habit of a Path');
+  assert.deepEqual(items.map(value => value.position), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.equal(items.at(-4).item.url, 'https://dexa.art/works/#work=full-house');
+  assert.equal(items.at(-4).item.alternateName, 'Full House');
+  assert.equal(items.at(-3).item.url, 'https://dexa.art/works/#work=resolution-of-shade');
+  assert.equal(items.at(-3).item.alternateName, 'The Resolution of Shade');
+  assert.equal(items.at(-2).item.url, 'https://dexa.art/works/#work=the-habit-of-a-path');
+  assert.equal(items.at(-2).item.alternateName, 'The Habit of a Path');
+  assert.equal(items.at(-1).item.url, 'https://dexa.art/works/#work=interstice-ink');
+  assert.equal(items.at(-1).item.name, '간극 · 먹');
+  assert.equal(items.at(-1).item.alternateName, 'Interstice · Ink');
   const films = items.flatMap(value => [value.item, ...(value.item.hasPart || [])]);
-  assert.equal(new Set(films.map(film => film.url)).size, 10);
+  assert.equal(new Set(films.map(film => film.url)).size, 11);
   assert.ok(films.every(film => film.image.startsWith('https://dexa.art/works/assets/posters/')));
   assert.ok(films.every(film => film.creator['@id'] === 'https://dexa.art/works/#artist'));
   assert.ok(films.every(film => !film.hasPart?.some(part => part['@id'] === film['@id'])));

@@ -11,7 +11,8 @@ window.PORTFOLIO = {
     "joinery",
     "full-house",
     "resolution-of-shade",
-    "the-habit-of-a-path"
+    "the-habit-of-a-path",
+    "interstice-ink"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
   "artist": {
@@ -300,6 +301,33 @@ window.PORTFOLIO = {
       "subtitleEn": "First snow in Changsin-dong",
       "captionEn": "Two strangers step aside in fresh snow to let each other pass. Those who come later follow the bend they leave behind.",
       "creditEn": "Concept, direction, programming and music by Deck · Ableton Live · Blender · Three.js · Gait timing adapted from 48 selected and normalized stance curves in WBDS v6 by Claudiane Fukuchi, Reginaldo Fukuchi and Marcos Duarte · DOI 10.6084/m9.figshare.5722711.v6 · CC BY 4.0"
+    },
+    {
+      "id": "interstice-ink",
+      "title": "간극 · 먹",
+      "subtitle": "오디오비주얼 작업",
+      "titleEn": "Interstice · Ink",
+      "year": 2026,
+      "group": "individual",
+      "caption": "낮은 소리에 먹이 번진다. 금속을 긁는 소리가 젖은 가장자리를 가느다란 물길로 가른다.",
+      "description": {
+        "ko": "한번 번진 먹을 다시 한 방울로 모을 수 있을까?\n\n흰 바탕에 먹 한 방울이 맺힌다. 저음이 먹을 양옆으로 밀어내고, 금속을 긁는 소리가 젖은 가장자리를 가느다란 물길로 가른다. 짙은 중심이 오므라든 뒤에도 옅은 먹은 한동안 그 자리에서 소용돌이친다.\n\n두 번의 타격 사이에 귀를 기울여 본다. 먹이 한 점으로 돌아온 뒤에도 그 끝을 움직이는 낮은 소리가 남아 있다.",
+        "en": "Can sound draw ink back into a single drop?\n\nA low rumble pushes black ink across a white field. With each metallic scrape, the wet edge splits into fine, curling threads. The dark centre draws in first. Pale eddies linger where the ink has been.\n\nListen between the strikes. Even when the ink has drawn back to a dot, you can still hear what keeps it moving."
+      },
+      "poster": "/works/assets/posters/interstice-ink.jpg",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261222-interstice-ink/interstice-ink.mp4",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 60,
+      "duration": 192,
+      "sound": true,
+      "loop": false,
+      "credit": "구상·연출·프로그래밍·음악 육대근(DECK) · Ableton Live · Blender · Three.js",
+      "subtitleEn": "Audiovisual work",
+      "captionEn": "A low rumble pushes black ink across a white field. A metallic scrape splits the wet edge into fine, curling threads.",
+      "creditEn": "Concept, direction, programming and music by Deck · Ableton Live · Blender · Three.js"
     }
   ],
   "series": []

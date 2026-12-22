@@ -47,11 +47,11 @@ test('language switches and content remain accessible without JavaScript', () =>
     const href = attr(a, 'href');
     if (href?.startsWith('#')) assert.ok(ids.includes(href.slice(1)), `anchor ${href}`);
   }
-  assert.equal((english.match(/data-home-film=/g) || []).length, 10);
+  assert.equal((english.match(/data-home-film=/g) || []).length, 11);
   assert.equal((english.match(/data-project=/g) || []).length, 9);
-  assert.equal((english.match(/<article class="work-card/g) || []).length, 19);
+  assert.equal((english.match(/<article class="work-card/g) || []).length, 20);
   assert.match(english, /href="\/works\/sumgyeol\/en\/">Watch all 14 highlights/);
-  for (const title of ['Ink Breath', 'Gyeol — Wind over the Grass', 'Harmonograph']) assert.ok(english.includes(title));
+  for (const title of ['Ink Breath', 'Gyeol — Wind over the Grass', 'Harmonograph', 'Interstice · Ink']) assert.ok(english.includes(title));
   assert.match(english, /AI agent and MCP/);
   assert.match(english, /knowledge-management/);
   assert.match(english, /Korean/);
