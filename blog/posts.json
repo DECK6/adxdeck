@@ -1,5 +1,24 @@
 [
   {
+    "slug": "how-resizing-a-mask-invents-a-defect",
+    "file": "_built/how-resizing-a-mask-invents-a-defect.md",
+    "title": "AI 검사 마스크를 키웠더니 없던 흠집이 네 픽셀 생겼다",
+    "description": "AI 외관 검사 학습용 마스크를 확대했더니 작업자가 표시한 적 없는 흠집이 생겼습니다. 작은 픽셀 배열로 보간 방식을 비교하고, 허용된 라벨 번호만 검사하면 왜 오류를 놓치는지 살펴봅니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "computer-vision",
+      "segmentation",
+      "work-design"
+    ],
+    "date": "2026-12-22",
+    "modified": "2026-12-22",
+    "thumbnail": "images/how-resizing-a-mask-invents-a-defect-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "when-fifteen-pendulums-fall-back-in-line",
     "file": "_built/when-fifteen-pendulums-fall-back-in-line.md",
     "title": "열다섯 추가 다시 한 줄이 되는 순간, Three.js 진자 파동",
