@@ -29,6 +29,25 @@
     ]
   },
   {
+    "slug": "which-document-wins-a-tie-at-the-rag-cutoff",
+    "file": "_built/which-document-wins-a-tie-at-the-rag-cutoff.md",
+    "title": "RAG 검색 3위가 동점이면 어느 문서가 답변에 들어갈까",
+    "description": "RAG에 건네는 문서를 세 개로 제한했더니, 검색 점수가 그대로인데도 회수 장소 안내가 빠졌습니다. 후보 다섯 개로 동점에서 정확히 세 개를 고르는 경우와 같은 점수를 모두 보내는 경우를 비교합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "RAG",
+      "retrieval",
+      "work-design"
+    ],
+    "date": "2026-12-23",
+    "modified": "2026-12-23",
+    "thumbnail": "images/which-document-wins-a-tie-at-the-rag-cutoff-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "how-resizing-a-mask-invents-a-defect",
     "file": "_built/how-resizing-a-mask-invents-a-defect.md",
     "title": "AI 검사 마스크를 키웠더니 없던 흠집이 네 픽셀 생겼다",
