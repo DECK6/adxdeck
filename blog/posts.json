@@ -29,6 +29,25 @@
     ]
   },
   {
+    "slug": "when-correct-ai-labels-reach-the-wrong-tickets",
+    "file": "_built/when-correct-ai-labels-reach-the-wrong-tickets.md",
+    "title": "AI가 분류를 모두 맞혔는데 문의 세 건이 엉뚱한 팀으로 갔다",
+    "description": "결제·계정·배송 문의의 분류값은 각각 맞았습니다. 그런데 배치 결과를 입력 순서대로 붙이자 세 문의가 모두 잘못 배정됐습니다. 작은 재현 예제로 응답과 원래 문의가 제대로 연결됐는지 확인합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "batch-processing",
+      "automation",
+      "work-design"
+    ],
+    "date": "2026-12-24",
+    "modified": "2026-12-24",
+    "thumbnail": "images/when-correct-ai-labels-reach-the-wrong-tickets-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "carving-two-silhouettes-into-one-voxel-sculpture",
     "file": "_built/carving-two-silhouettes-into-one-voxel-sculpture.md",
     "title": "앞에서는 하트, 옆에서는 마름모가 되는 Three.js 복셀 조각",

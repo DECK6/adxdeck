@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI가 분류를 모두 맞혔는데 문의 세 건이 엉뚱한 팀으로 갔다 | DEXA Blog</title>
+    <meta name="description" content="결제·계정·배송 문의의 분류값은 각각 맞았습니다. 그런데 배치 결과를 입력 순서대로 붙이자 세 문의가 모두 잘못 배정됐습니다. 작은 재현 예제로 응답과 원래 문의가 제대로 연결됐는지 확인합니다." />
+    <link rel="canonical" href="https://dexa.art/blog/posts/when-correct-ai-labels-reach-the-wrong-tickets/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="AI가 분류를 모두 맞혔는데 문의 세 건이 엉뚱한 팀으로 갔다" />
+    <meta property="og:description" content="결제·계정·배송 문의의 분류값은 각각 맞았습니다. 그런데 배치 결과를 입력 순서대로 붙이자 세 문의가 모두 잘못 배정됐습니다. 작은 재현 예제로 응답과 원래 문의가 제대로 연결됐는지 확인합니다." />
+    <meta property="og:url" content="https://dexa.art/blog/posts/when-correct-ai-labels-reach-the-wrong-tickets/" />
+    <meta property="og:image" content="https://dexa.art/blog/images/when-correct-ai-labels-reach-the-wrong-tickets-cover.png" />
+    <meta property="og:site_name" content="DEXA" />
+    <meta property="article:published_time" content="2026-12-24" />
+    <meta property="article:modified_time" content="2026-12-24" />
+    <meta property="article:author" content="육대근" />
+    <meta property="article:tag" content="AI" />
+    <meta property="article:tag" content="batch-processing" />
+    <meta property="article:tag" content="automation" />
+    <meta property="article:tag" content="work-design" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI가 분류를 모두 맞혔는데 문의 세 건이 엉뚱한 팀으로 갔다" />
+    <meta name="twitter:description" content="결제·계정·배송 문의의 분류값은 각각 맞았습니다. 그런데 배치 결과를 입력 순서대로 붙이자 세 문의가 모두 잘못 배정됐습니다. 작은 재현 예제로 응답과 원래 문의가 제대로 연결됐는지 확인합니다." />
+    <meta name="twitter:image" content="https://dexa.art/blog/images/when-correct-ai-labels-reach-the-wrong-tickets-cover.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ko-KR","headline":"AI가 분류를 모두 맞혔는데 문의 세 건이 엉뚱한 팀으로 갔다","description":"결제·계정·배송 문의의 분류값은 각각 맞았습니다. 그런데 배치 결과를 입력 순서대로 붙이자 세 문의가 모두 잘못 배정됐습니다. 작은 재현 예제로 응답과 원래 문의가 제대로 연결됐는지 확인합니다.","image":"https://dexa.art/blog/images/when-correct-ai-labels-reach-the-wrong-tickets-cover.png","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Person","name":"육대근"},"publisher":{"@type":"Organization","name":"DEXA","logo":{"@type":"ImageObject","url":"https://dexa.art/dexa_logo.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dexa.art/blog/posts/when-correct-ai-labels-reach-the-wrong-tickets/"},"articleSection":"AI · AX","keywords":"AI, batch-processing, automation, work-design"}</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/dexa-theme.css" />
+</head>
+<body>
+    <!-- SHARED_NAV_START -->
+<nav class="dx-nav" aria-label="Main navigation">
+        <a href="/" class="dx-nav-brand">
+            <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
+                <g stroke-linejoin="round">
+                    <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
+                    <path d="M60 20 79 53H41Z" fill="#17181B"></path>
+                    <path d="M36 57 55 90H17Z" fill="#17181B"></path>
+                    <path d="M84 57 103 90H65Z" fill="#FF5A1F"></path>
+                    <path d="M60 51 79 84H41Z" fill="#F5F1E6" stroke="#17181B" stroke-width="3.5"></path>
+                </g>
+            </svg>
+            <span class="wordmark">DEXA<span class="dot">.</span></span>
+            <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
+        </a>
+        <div class="dx-nav-links">
+            <a href="/#works">WORKS</a>
+            <a href="/#portfolio">EXHIBITIONS</a>
+            <a href="/#devlab">DEV LAB</a>
+            <a href="/blog/" class="active" aria-current="page">BLOG</a>
+            <a href="/#about">ABOUT</a>
+            <a href="/#contact">CONTACT</a>
+        </div>
+        <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+    <!-- Mobile Navigation -->
+    <nav aria-label="Mobile navigation" id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/#works">WORKS</a>
+        <a href="/#portfolio">EXHIBITIONS</a>
+        <a href="/#devlab">DEV LAB</a>
+        <a href="/blog/" class="active" aria-current="page">BLOG</a>
+        <a href="/#about">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+    </nav>
+    <!-- SHARED_NAV_END -->
+    <main style="padding:128px 24px 96px;">
+        <article style="max-width:720px;margin:0 auto;">
+            <div style="margin-bottom:40px;">
+                <a href="/blog/" class="btn-ghost" style="padding-left:0;">← Back to Blog</a>
+                <div class="dx-meta" style="margin-top:20px;">
+                    <span class="dx-badge">AI · AX</span>
+                    <span class="dx-date">Article · 2026.12.24</span>
+                </div>
+            </div>
+            <div class="prose">
+                <h1>AI가 분류를 모두 맞혔는데 문의 세 건이 엉뚱한 팀으로 갔다</h1>
+                <p style="color:var(--muted);font-size:17px;">결제·계정·배송 문의의 분류값은 각각 맞았습니다. 그런데 배치 결과를 입력 순서대로 붙이자 세 문의가 모두 잘못 배정됐습니다. 작은 재현 예제로 응답과 원래 문의가 제대로 연결됐는지 확인합니다.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;"><span class="dx-tag-chip">AI</span><span class="dx-tag-chip">batch-processing</span><span class="dx-tag-chip">automation</span><span class="dx-tag-chip">work-design</span></div>
+<p><img src="/blog/images/when-correct-ai-labels-reach-the-wrong-tickets-cover.png" alt="세 장의 문의 카드와 색이 다른 분류 표지를 늘어놓은 개념 표지" loading="lazy"></p>
+<p><em>표지는 GPT Image 2로 제작한 개념 이미지입니다.</em></p>
+<p>아침에 배송팀이 받은 첫 문의는 “결제 영수증을 다시 보내 주세요”였다. 담당자가 밤사이 돌아간 AI 분류 결과를 열어 본다. 영수증 문의에 모델이 붙인 답은 분명히 ‘결제’다. 그 답이 어떻게 배송팀 배정으로 이어졌을까? 다음은 이 상황을 가상 문의 세 건으로 줄인 사례다. 답을 다시 생성할 필요 없이, 두 파일을 어떻게 합쳤는지만 바꿔 보면 된다.</p>
+<h2>건수도 맞고 분류별 합계도 맞는다</h2>
+<p>상담 시스템은 K17, K28, K41 순으로 문의를 보냈다. 돌아온 파일에는 K41의 ‘배송’, K17의 ‘결제’, K28의 ‘계정’ 순으로 세 줄이 들어왔다. 이 가상 예제에서 각 응답은 자신이 받은 질문에는 정확히 답했다. 반면 배정 프로그램은 첫 번째 요청 옆에 첫 번째 응답을 붙이는 식으로 처리했다.</p>
+<div class="table-scroll"><table><thead><tr><th>문의 ID</th><th>원래 문의</th><th>줄 순서로 붙인 담당 팀</th><th>응답 ID로 붙인 담당 팀</th></tr></thead><tbody><tr><td>K17</td><td>결제 영수증을 다시 받고 싶다</td><td>배송</td><td>결제</td></tr><tr><td>K28</td><td>계정 비밀번호를 재설정하고 싶다</td><td>결제</td><td>계정</td></tr><tr><td>K41</td><td>택배가 언제 도착하는지 알고 싶다</td><td>계정</td><td>배송</td></tr></tbody></table></div>
+<p>양쪽 표에서 결제·계정·배송은 모두 한 번씩 나온다. 처리한 건수도 3건이다. <strong>분류별 합계만 비교하면 세 건 전부 잘못 연결된 배치도 검사를 통과한다.</strong> 담당 팀은 문의별로 결정되므로 검수할 단위도 ‘오늘 배송 1건’이 아니라 ‘K41에 돌아온 답은 배송’이어야 한다.</p>
+<h2>응답에서 줄 번호를 버리고 요청 ID를 읽는다</h2>
+<p>OpenAI Batch API는 출력 줄의 순서가 입력과 다를 수 있다고 명시한다. 입력할 때 각 요청에 고유한 <code>custom_id</code>를 넣고, 결과에도 실려 오는 이 값을 이용해 둘을 연결한다. 다음 Python 3.10 이상 예제는 API 응답에서 필요한 ID와 분류만 뽑아 놓은 상태다. <code>zip(..., strict=True)</code>는 두 목록의 길이가 다르면 오류를 내지만, 길이가 같을 때 원소끼리 짝이 맞는지까지 확인하지는 않는다. <a href="https://developers.openai.com/api/docs/guides/batch">OpenAI Batch API 가이드</a> · <a href="https://docs.python.org/3/library/functions.html#zip">Python zip 문서</a></p>
+<pre><code class="language-python">def match_results(request_ids, results):
+    expected = set(request_ids)
+    if len(expected) != len(request_ids):
+        raise ValueError(&quot;duplicate request ID&quot;)
+    labels = {}
+    for request_id, label in results:
+        if request_id not in expected:
+            raise ValueError(&quot;unknown result ID&quot;)
+        if request_id in labels:
+            raise ValueError(&quot;duplicate result ID&quot;)
+        labels[request_id] = label
+    missing = expected.difference(labels)
+    if missing:
+        raise ValueError(f&quot;missing result IDs: {sorted(missing)}&quot;)
+    return [(key, labels[key]) for key in request_ids]
+
+requests = [&quot;K17&quot;, &quot;K28&quot;, &quot;K41&quot;]
+results = [(&quot;K41&quot;, &quot;배송&quot;), (&quot;K17&quot;, &quot;결제&quot;), (&quot;K28&quot;, &quot;계정&quot;)]
+by_position = list(zip(requests, (label for _, label in results), strict=True))
+print(by_position)
+print(match_results(requests, results))</code></pre>
+<p>첫 번째 출력에서 K17은 ‘배송’에, 두 번째 출력에서 K17은 ‘결제’에 연결된다. 두 번째 함수는 결과를 ID로 모은 다음 원래 문의 순서대로 돌려준다. 원래 순서로 표시하면 직원이 기존 화면에서 문의를 찾기 쉽다. 누구의 답인지를 판단하는 근거는 응답에 들어 있던 ID다.</p>
+<h2>결과가 세 줄인데 한 문의에 답이 없을 때</h2>
+<p>K28의 응답을 빼고 K17의 응답을 한 줄 더 넣어 보자. 입력도 출력도 여전히 세 줄이다. 단순히 사전으로 변환하면 K17에 같은 키가 두 번 들어간 사실이 가려질 수 있다. 위 함수는 두 번째 K17을 읽는 자리에서 멈춘다. 반대로 결과 두 줄만 돌아오면, 전부 읽은 뒤 K28이 빠졌음을 검출한다. 목록 밖의 ID가 섞였을 때도 팀 배정표를 반환하기 전에 오류를 낸다.</p>
+<p>이 예제는 <strong>모든 요청에 성공 응답 한 건이 있어야 배정표를 반영한다</strong>는 팀의 정책을 가정했다. 실제 배치에서는 일부 요청이 정상적으로 실패할 수 있다. OpenAI는 실패한 요청의 정보를 별도 오류 파일로 제공한다. 성공 파일에서 빠진 ID는 오류 파일 및 배치 상태와 먼저 대조해야 한다. 오류 사유가 기록된 문의와 결과를 아직 확인하지 못한 문의를 구별해야 어느 건을 다시 처리할지 정할 수 있다.</p>
+<p>운영 화면에는 문의 ID와 요청 ID의 대응을 남겨 두자. 한 문의에서 요약과 분류를 각각 요청한다면 두 요청을 구분하고, 여러 배치의 결과를 합칠 때는 어느 배치에서 나온 응답인지도 보존한다. 다음 배포의 검수에는 결과 세 줄을 일부러 뒤섞은 파일 하나면 충분한 출발점이 된다. 세 줄의 차례가 바뀌어도 K17의 영수증 문의는 결제팀으로 가야 한다.</p>
+            </div>
+            <aside class="panel-card" style="padding:24px;margin-top:40px;" aria-label="AX 실무 읽기 안내">
+                <span class="dx-kicker">AI · AX / NEXT STEP</span>
+                <h2 style="font-size:22px;margin:12px 0;">도구에서 업무 전환으로</h2>
+                <p style="color:var(--muted);line-height:1.7;">이 글의 주제를 업무 설계, 지식 관리, 자동화, 검증과 연결해 보세요. 특정 도구에 한정되지 않는 읽기 경로를 정리했습니다.</p>
+                <a class="btn-ghost" href="/blog/ax/">AX 실무 가이드 보기 →</a>
+            </aside>
+            <nav class="spec-list" style="margin-top:64px;" aria-label="Post navigation">
+                <a id="prev-post" href="/blog/posts/carving-two-silhouettes-into-one-voxel-sculpture/" class="spec-row" style="text-decoration:none;"><span class="k">← PREV</span><span>앞에서는 하트, 옆에서는 마름모가 되는 Three.js 복셀 조각</span></a>
+                <a id="next-post" href="/blog/posts/stretching-straight-threads-into-a-saddle/" class="spec-row" style="text-decoration:none;"><span>곧은 실을 걸어 휘어진 면을 만드는 Three.js 실험</span><span class="k">NEXT →</span></a>
+            </nav>
+        </article>
+    </main>
+    <!-- SHARED_FOOTER_START -->
+<footer class="dx-footer">
+    <a href="/"><img src="/dexa_logo_light.svg" alt="DEXA" width="145" height="46" loading="lazy"></a>
+    <div class="footer-links">
+      <h4>Sitemap</h4>
+      <a href="/#works">Works</a><a href="/#portfolio">Exhibitions</a><a href="/#devlab">Dev Lab</a>
+      <a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#solutions">Education &amp; AX</a><a href="/#contact">Contact</a>
+    </div>
+    <div class="footer-legal">
+      <h4>Legal</h4>
+      <p class="dx-footer-note">© 2026 DEXA. All rights reserved.</p>
+    </div>
+  </footer>
+    <!-- SHARED_FOOTER_END -->
+    <script src="/blog/blog.js"></script>
+</body>
+</html>
