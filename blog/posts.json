@@ -1,5 +1,34 @@
 [
   {
+    "slug": "measuring-a-tilted-ring-of-light-on-a-cylinder",
+    "file": "_built/measuring-a-tilted-ring-of-light-on-a-cylinder.md",
+    "title": "선처럼 보이는 고리, Three.js로 원통 단면의 지름 재기",
+    "description": "원통에 감긴 주황색 고리가 한쪽 화면에서는 가느다란 선으로, 다른 쪽에서는 타원으로 보인다. Three.js로 같은 단면을 두 시점에 그리고, AI가 제안한 좌표식으로 긴 지름이 얼마나 늘어나는지 검산한다.",
+    "category": "Article",
+    "track": "media-art",
+    "trackLabel": "Media Art",
+    "tags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ],
+    "date": "2026-12-26",
+    "modified": "2026-12-26",
+    "thumbnail": "images/cylinder-cut-cover.png",
+    "author": "육대근",
+    "mediaArtCategory": "기술·제작",
+    "mediaArtCategorySlug": "technology-making",
+    "mediaArtTags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ]
+  },
+  {
     "slug": "reading-speed-in-seven-exposures-of-one-bead",
     "file": "_built/reading-speed-in-seven-exposures-of-one-bead.md",
     "title": "구슬 일곱 개의 간격으로 속도를 읽는 Three.js 연속사진",
