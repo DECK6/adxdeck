@@ -121,11 +121,11 @@ window.PORTFOLIO = {
       "group": "individual",
       "caption": "단청 부재가 천천히 맞물리고 벌어지는 동안, 틈 너머 지붕과 실내의 깊이가 드러난다.",
       "description": {
-        "ko": "한옥의 처마 아래를 바짝 올려다본다. 화면을 가로지르는 단청 부재가 천천히 미끄러지고, 서로의 자리를 찾아 맞물린 뒤 다시 간격을 벌린다. 주홍과 옥빛의 문양은 목재의 옆면과 아랫면을 따라 이어지고, 부재 사이로 서까래와 천장, 뒤쪽 구조가 겹쳐 보인다. 한 부재의 표면에서는 안료가 작은 점으로 잠시 흩어졌다 돌아오지만, 건물의 공간은 계속 남아 있다. 카메라가 한 방향으로 이동하는 동안 가려졌던 면과 틈의 깊이가 드러난다. 구조를 지탱하는 결합과 여백의 관계를, 느린 조립과 분리의 움직임으로 바라보는 60초의 3D 영상이다.",
-        "en": "Seen from beneath the eaves of a Korean timber building, painted beams fill the frame. They slide, align and settle into one another, then slowly part. Vermilion and jade patterns follow their sides and undersides; rafters and ceilings remain visible through the gaps. Pigment briefly loosens into points on one beam while the surrounding architecture stays intact. A camera moving in one direction reveals hidden faces and depth. This 3D work explores how joints and spaces hold a structure together."
+        "ko": "한옥의 처마 아래에서 올려다보면 주홍과 옥빛의 단청이 목재의 옆면을 지나 아랫면까지 이어진다. 엇갈린 세 단의 부재가 한 단씩 제자리를 찾아 내려앉는다. 꼭 맞물리는 순간, 앞서 보이던 천장의 일부가 사라진다. 한쪽 면의 안료가 낱낱이 흩어졌다가 돌아오고, 부재가 다시 벌어지는 틈으로 서까래가 모습을 드러낸다. 시선은 처마 아래를 천천히 돌아 처음의 틈을 다시 만난다.",
+        "en": "From beneath the eaves of a hanok, bands of vermilion and jade run along the sides and undersides of the timbers. Three tiers of brackets slide into place, one after another. As the joints close, a patch of ceiling slips out of sight. Pigment scatters from one painted face and settles back. The timbers part, revealing the rafters again as the eye returns to the opening between them."
       },
       "poster": "/works/assets/posters/joinery.jpg",
-      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261024/joinery.mp4",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261226-works-loops/joinery.mp4",
       "resolution": [
         6144,
         2048
@@ -133,11 +133,11 @@ window.PORTFOLIO = {
       "fps": 30,
       "duration": 60.0,
       "sound": true,
-      "loop": false,
-      "credit": "구상·연출·프로그래밍 육대근(DECK) · 절차적 3D 애니메이션 · 음악: 작가가 Suno로 제작",
+      "loop": true,
+      "credit": "구상·연출·프로그래밍 육대근(DECK) · 작가가 Suno로 만든 음악을 Ableton Live에서 편집 · Blender 모델링 · Three.js 애니메이션",
       "subtitleEn": "Structure and space",
       "captionEn": "Painted timber beams slowly join and part, revealing the roof and interior through their gaps.",
-      "creditEn": "Concept, direction and programming by Deck · Procedural 3D animation · Music made by the artist using Suno"
+      "creditEn": "Concept, direction and programming by Deck · Music made by the artist with Suno and edited in Ableton Live · Blender modeling · Three.js animation"
     },
     {
       "id": "sand-pendulum",
@@ -146,25 +146,25 @@ window.PORTFOLIO = {
       "titleEn": "Harmonograph",
       "year": 2026,
       "group": "individual",
-      "caption": "두 강철 구가 겹쳐 그린 곡선이 모래 위에 쌓이며, 반복되는 운동이 시간의 지형으로 남는다.",
+      "caption": "두 강철 구가 모래 위에 서로 다른 곡선을 그린다. 앞서 생긴 홈이 메워지는 사이로 새 선이 지난다.",
       "description": {
-        "ko": "크기가 다른 두 강철 구가 넓은 모래 위를 천천히 오간다. 서로 다른 주기와 위상으로 움직이는 구는 하나의 영역에 리사주 곡선을 겹쳐 그린다. 지나간 자리는 지워지지 않고 홈으로 쌓이며, 뒤따르는 움직임이 앞선 흔적을 다시 가로지른다. 낮게 들어오는 빛은 모래의 작은 굴곡과 밀려난 가장자리에 긴 그림자를 드리우고, 구의 표면에는 주변의 빛이 비친다. 살짝 기울인 탑뷰가 한 방향으로 이동하는 동안 두 궤적은 하나의 그림으로 이어진다. 작가가 Suno로 만든 음악 위에서, 반복되는 운동이 되돌릴 수 없는 지형과 시간의 기록으로 남는 60초의 3D 영상이다.",
-        "en": "Two steel spheres of different sizes move slowly across a wide sand field. Their distinct rhythms trace overlapping Lissajous curves in one shared space. Each passage leaves a groove, and later movements cross the marks already there. Low light reveals ridges and grains while reflections shift across the polished steel. A slightly tilted overhead camera moves in one direction. With music made by the artist using Suno, this 3D work turns recurring motion into a landscape that remembers time."
+        "ko": "크기가 다른 두 강철 구가 모래 위를 오간다. 큰 구가 길게 그은 호를 작은 구가 비스듬히 가로지른다. 두 구는 한 번도 맞닿지 않지만 서로의 자국을 거듭 지난다. 낮게 비치는 빛에 갓 밀려난 모래의 가장자리가 또렷하고, 먼저 생긴 홈은 조금씩 얕아진다. 한 곡이 흐르는 동안 두 구가 그리는 리사주 곡선은 넓어졌다 좁아진다. 처음 자리로 돌아온 두 구는 모래에 남은 선을 이어 그린다.",
+        "en": "Two steel spheres swing over a bed of sand. The smaller one cuts diagonally across a long arc drawn by the larger. They never touch, yet each keeps passing through the other’s marks. Low light catches the ridge of sand pushed aside by each new stroke. Older grooves slowly fill in. Over the course of the score, the Lissajous curves widen and tighten. Back where they started, the spheres pick up a line already in progress."
       },
       "poster": "/works/assets/posters/sand-pendulum.jpg",
-      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261024/Harmonograph_3x_60s_review_1920x640.mp4",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261226-works-loops/harmonograph.mp4",
       "resolution": [
         6144,
         2048
       ],
       "fps": 30,
-      "duration": 60.0,
+      "duration": 198.8,
       "sound": true,
-      "loop": false,
-      "credit": "구상·연출·프로그래밍 육대근(DECK) · 절차적 3D 시뮬레이션 · 음악: 작가가 Suno로 제작",
+      "loop": true,
+      "credit": "구상·연출·프로그래밍 육대근(DECK) · 작가가 Suno로 만든 음악을 Ableton Live에서 편집 · Blender 모델링 · Three.js 애니메이션",
       "subtitleEn": "Time left by motion",
-      "captionEn": "Two steel spheres trace overlapping curves in sand, leaving recurring motion as a terrain of time.",
-      "creditEn": "Concept, direction and programming by Deck · Procedural 3D simulation · Music made by the artist using Suno"
+      "captionEn": "Two steel spheres draw curves in sand. Fresh lines cross the older grooves as they slowly fill in.",
+      "creditEn": "Concept, direction and programming by Deck · Music made by the artist with Suno and edited in Ableton Live · Blender modeling · Three.js animation"
     },
     {
       "id": "ink-breath",
@@ -176,19 +176,19 @@ window.PORTFOLIO = {
       "group": "individual",
       "caption": "거문고 한 음마다 먹 알갱이가 모여 산수가 되고, 바람처럼 쓸려 다른 산수로 내려앉는다.",
       "description": {
-        "ko": "낡은 한지 위에 먹 알갱이 백만 개가 안개처럼 떠돈다. 거문고 술대가 줄을 칠 때마다 알갱이들이 모여 산수의 한 층을 이룬다. 먼 산과 폭포, 강과 바위, 소나무와 정자가 차례로 맺혀 한 폭의 산수가 완성되고, 셋째 악절에서 먹은 종이에서 떠올라 바람처럼 쓸리며 절벽과 호수, 고깃배가 있는 다른 산수로 다시 내려앉는다. 여음이 길게 남는 동안 그림 전체가 숨 쉬듯 조였다 풀리고, 마지막에는 모두 안개로 돌아간다. 작가가 Suno로 만든 거문고 곡 위에서 수묵 산수 두 폭이 한 호흡으로 이어지는 60초의 입자 영상이다.",
-        "en": "A million grains of ink drift like mist over aged hanji paper. Each strike of the geomungo plectrum gathers them into one layer of a landscape: distant peaks and a waterfall, river and rocks, pines and a pavilion settle in turn until a whole ink painting stands. In the third phrase the ink lifts off the paper, sweeps across like wind and settles into another landscape of cliffs, a lake and a boat. While the strings resonate the picture breathes, and at the end all returns to mist. Set to a geomungo piece the artist made with Suno, two landscapes pass in a breath."
+        "ko": "낡은 한지 위에 먹 알갱이 백만 개가 안개처럼 떠돈다. 거문고 술대가 줄을 칠 때마다 알갱이들이 모여 산수의 한 층을 이룬다. 먼 산과 폭포, 강과 바위, 소나무와 정자가 차례로 맺혀 한 폭의 산수가 완성되고, 셋째 악절에서 먹은 종이에서 떠올라 바람처럼 쓸리며 절벽과 호수, 고깃배가 있는 다른 산수로 다시 내려앉는다. 여음이 길게 남는 동안 그림 전체가 숨 쉬듯 조였다 풀리고, 흩어진 먹은 다시 첫 안개로 돌아간다. 작가가 Suno로 만든 거문고 곡 위에서 수묵 산수 두 폭이 한 호흡으로 이어진다.",
+        "en": "A million grains of ink drift like mist over aged hanji paper. With each stroke of the geomungo, another layer of the landscape comes into focus. Distant peaks and a waterfall appear first, then a river and rocks, and finally pines and a pavilion. In the third phrase the ink lifts off the paper, sweeps across like wind and settles into another landscape of cliffs, a lake and a boat. As the strings resonate, the picture breathes and the ink drifts back into the opening mist. Set to a geomungo piece the artist made with Suno, two landscapes pass in a breath."
       },
       "poster": "/works/assets/posters/ink-breath.jpg",
-      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261024/ink-breath.mp4",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261226-works-loops/ink-breath.mp4",
       "resolution": [
         6144,
         2048
       ],
       "fps": 30,
-      "duration": 59.5,
+      "duration": 56.5,
       "sound": true,
-      "loop": false,
+      "loop": true,
       "credit": "구상·연출·프로그래밍 육대근(DECK) · GPU 입자 군집(먹 알갱이 100만) · 산수 밑그림 2장은 작가가 AI(Nano Banana Pro)로 생성해 입자 배치 지도로만 사용 · 음악: 작가가 Suno로 제작한 거문고 곡",
       "subtitleEn": "Two landscapes, one breath",
       "captionEn": "With each geomungo note, grains of ink gather into a landscape, then sweep away like wind and settle into another.",

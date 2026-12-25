@@ -7,7 +7,12 @@
   const $ = selector => document.querySelector(selector);
   const escape = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
   const number = index => String(index + 1).padStart(2, '0');
-  const duration = seconds => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+  const duration = seconds => {
+    const tenths = Math.round(seconds * 10);
+    const minutes = String(Math.floor(tenths / 600)).padStart(2, '0');
+    const whole = String(Math.floor(tenths / 10) % 60).padStart(2, '0');
+    return `${minutes}:${whole}${tenths % 10 ? '.' + tenths % 10 : ''}`;
+  };
   const home = document.documentElement.dataset?.page === 'home';
   const pageLocale = home ? document.documentElement.lang
     : new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko';

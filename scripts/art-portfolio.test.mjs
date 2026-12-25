@@ -94,13 +94,53 @@ test('the eleven-film catalog has valid stills, public media, sound and individu
   for (const work of catalog.works) {
     assert.ok(catalog.order.includes(work.id));
     assert.ok(fs.existsSync(path.join(root, work.poster)), work.poster);
-    assert.match(work.video, /^https:\/\/github.com\/DECK6\/adxdeck\/releases\/download\/art-films-\d{8}(?:-resolution-of-shade|-the-habit-of-a-path|-interstice-ink)?\/[\w-]+\.mp4$/);
+    assert.match(work.video, /^https:\/\/github.com\/DECK6\/adxdeck\/releases\/download\/art-films-\d{8}(?:-resolution-of-shade|-the-habit-of-a-path|-interstice-ink|-works-loops)?\/[\w-]+\.mp4$/);
     assert.equal(work.sound, true);
     assert.ok(work.description.ko && work.description.en);
   }
-  for (const id of ['joinery', 'sand-pendulum', 'ink-breath']) {
-    assert.equal(catalog.works.find(work => work.id === id).loop, false);
-  }
+});
+
+const loopEditions = [
+  ['sand-pendulum', 'harmonograph', 5964, '03:18.8'],
+  ['joinery', 'joinery', 1800, '01:00'],
+  ['ink-breath', 'ink-breath', 1695, '00:56.5']
+];
+
+for (const [id, file, frames, clock] of loopEditions) {
+  test(id + ' opens the verified loop with its exact duration and the same download in both languages', () => {
+    const work = catalog.works.find(item => item.id === id);
+    const url = 'https://github.com/DECK6/adxdeck/releases/download/art-films-20261226-works-loops/' + file + '.mp4';
+    assert.equal(work.video, url);
+    assert.equal(work.duration * work.fps, frames);
+    assert.equal(work.loop, true);
+    assert.doesNotMatch(work.description.ko, /한 방향으로|지워지지 않고|60초의 입자/);
+    assert.doesNotMatch(work.description.en, /in one direction/);
+    const card = read('works/index.html').split('data-work="' + id + '"')[1].split('</article>')[0];
+    assert.ok(card.includes(clock) && card.includes(url) && card.includes('Sound · Loop'));
+    for (const [search, home, repeat] of [['', 'index.html', '심리스 루프'], ['?lang=en', 'en/index.html', 'Seamless loop']]) {
+      const homeCard = read(home).split('data-home-film="' + id + '"')[1].split('</a>')[0];
+      assert.ok(homeCard.includes(clock), home);
+      const page = galleryHarness('#work=' + id, search);
+      const video = page.element('#viewer-video');
+      assert.equal(video.loop, true);
+      assert.equal(video.muted, false);
+      assert.equal(video.playCount, 0);
+      assert.equal(page.element('#viewer-video-source').src, url);
+      assert.equal(page.element('#download-preview').href, url);
+      const specs = page.element('#viewer-specs').innerHTML;
+      assert.ok(specs.includes(clock) && specs.includes(repeat));
+      page.open('breath-beneath-the-tide');
+      assert.equal(video.loop, false);
+      page.open(id);
+      assert.equal(video.loop, true);
+      assert.equal(page.element('#viewer-video-source').src, url);
+    }
+  });
+}
+
+test('only the three revised editions use the new release', () => {
+  const changed = catalog.works.filter(work => work.video.includes('-works-loops/'));
+  assert.deepEqual(Array.from(changed, work => work.id).sort(), loopEditions.map(([id]) => id).sort());
 });
 
 test('public pages present artwork without an LED.ART association or private delivery links', () => {
@@ -393,7 +433,7 @@ test('Korean remains the default and English filters keep the eleven-work order 
   assert.deepEqual(Array.from(catalog.order, id => {
     const work = catalog.works.find(work => work.id === id);
     return [id, work.duration];
-  }), [['ink-breath',59.5],['gyeol',60],['sand-pendulum',60],['breath-beneath-the-tide',90],['nakhwa',60],['gyeong',60],['joinery',60],['full-house',150],['resolution-of-shade',150],['the-habit-of-a-path',126],['interstice-ink',192]]);
+  }), [['ink-breath',56.5],['gyeol',60],['sand-pendulum',198.8],['breath-beneath-the-tide',90],['nakhwa',60],['gyeong',60],['joinery',60],['full-house',150],['resolution-of-shade',150],['the-habit-of-a-path',126],['interstice-ink',192]]);
   assert.match(english.copy('collectionContext').innerHTML, /current preview files/);
   assert.match(read('works/index.html'), /<source id="viewer-video-source" type="video\/mp4">/);
 });
