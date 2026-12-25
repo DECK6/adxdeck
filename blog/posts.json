@@ -29,6 +29,25 @@
     ]
   },
   {
+    "slug": "when-two-votes-for-inspection-still-send-a-box-through",
+    "file": "_built/when-two-votes-for-inspection-still-send-a-box-through.md",
+    "title": "AI 검사에서 세 모델 중 둘은 재검사를 골랐다. 왜 상자는 통과했을까?",
+    "description": "상자 한 개를 본 세 분류기의 예측을 두 방식으로 집계하면 판정이 뒤집힙니다. 다수결과 확률 평균을 직접 계산하고, 포장 검사팀이 두 규칙 중 하나를 고르기 전에 어떤 오판을 세어야 하는지 살펴봅니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "ensemble",
+      "evaluation",
+      "work-design"
+    ],
+    "date": "2026-12-25",
+    "modified": "2026-12-25",
+    "thumbnail": "images/when-two-votes-for-inspection-still-send-a-box-through-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "stretching-straight-threads-into-a-saddle",
     "file": "_built/stretching-straight-threads-into-a-saddle.md",
     "title": "곧은 실을 걸어 휘어진 면을 만드는 Three.js 실험",
