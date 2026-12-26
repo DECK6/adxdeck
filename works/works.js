@@ -12,7 +12,8 @@ window.PORTFOLIO = {
     "full-house",
     "resolution-of-shade",
     "the-habit-of-a-path",
-    "interstice-ink"
+    "interstice-ink",
+    "the-length-of-neighbourhood"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
   "artist": {
@@ -328,6 +329,33 @@ window.PORTFOLIO = {
       "subtitleEn": "Audiovisual work",
       "captionEn": "A low rumble pushes black ink across a white field. A metallic scrape splits the wet edge into fine, curling threads.",
       "creditEn": "Concept, direction, programming and music by Deck · Ableton Live · Blender · Three.js"
+    },
+    {
+      "id": "the-length-of-neighbourhood",
+      "title": "이웃의 길이",
+      "subtitle": "관계의 밀도와 시간",
+      "titleEn": "The Length of Neighbourhood",
+      "year": 2026,
+      "group": "individual",
+      "caption": "유백색 돌들이 맞닿은 자리에 가느다란 금빛이 스며든다. 작은 강으로 불어난 금빛은 돌 하나를 감싸며 두 갈래로 나뉜다.",
+      "description": {
+        "ko": "우리는 서로의 곁을 얼마나 길게 이루고 있을까.\n\n두 돌이 한 점에서 만나든 긴 곡선을 따라 맞닿든, 그 사이의 거리는 0이다. 달라지는 것은 서로의 곁이 되어 주는 길이다.\n\n유백색 돌들이 천천히 형태를 바꾸며 서로의 윤곽을 만든다. 맞닿은 자리에 스며든 가느다란 금빛이 작은 강으로 불어난다. 강은 돌 하나를 감싸며 두 갈래로 나뉘고, 이윽고 실처럼 가늘어진다. 그사이 다른 두 돌이 맞닿은 곳에 다시 빛이 차오른다.\n\n하나의 경계는 두 존재가 함께 만들어 낸 가장 작은 공동의 풍경이다.",
+        "en": "How long do we stay by each other’s side?\n\nWhether two stones touch at a single point or along a sweeping curve, the distance between them is zero. What changes is the length of the line they share.\n\nMilky white stones slowly shift, each giving shape to the next. A thread of gold seeps into the seam and swells into a small river. It forks around a stone, then thins to a thread again. Elsewhere, light wells up where two more stones have come to rest against each other.\n\nA boundary is the smallest landscape two beings can make together."
+      },
+      "poster": "/works/assets/posters/the-length-of-neighbourhood.jpg",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261226-the-length-of-neighbourhood/the-length-of-neighbourhood.mp4",
+      "resolution": [
+        6144,
+        2048
+      ],
+      "fps": 30,
+      "duration": 90,
+      "sound": true,
+      "loop": true,
+      "credit": "구상·연출·프로그래밍·음악 육대근(DECK) · Ableton Live · Blender · Three.js · Metal",
+      "subtitleEn": "Closeness over time",
+      "captionEn": "A thread of gold seeps into the seams between milky white stones. It swells into a small river and forks around a stone.",
+      "creditEn": "Concept, direction, programming and music by Deck · Ableton Live · Blender · Three.js · Metal"
     }
   ],
   "series": []
