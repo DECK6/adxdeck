@@ -13,7 +13,8 @@ window.PORTFOLIO = {
     "resolution-of-shade",
     "the-habit-of-a-path",
     "interstice-ink",
-    "the-length-of-neighbourhood"
+    "the-length-of-neighbourhood",
+    "residual-stress"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
   "artist": {
@@ -356,6 +357,33 @@ window.PORTFOLIO = {
       "subtitleEn": "Closeness over time",
       "captionEn": "A thread of gold seeps into the seams between milky white stones. It swells into a small river and forks around a stone.",
       "creditEn": "Concept, direction, programming and music by Deck · Ableton Live · Blender · Three.js · Metal"
+    },
+    {
+      "id": "residual-stress",
+      "title": "잔류응력",
+      "subtitle": "단채널 오디오비주얼",
+      "titleEn": "Residual Stress",
+      "year": 2026,
+      "group": "individual",
+      "caption": "흐름 한가운데 빈자리가 생긴다. 멎은 구릿빛 곁으로 푸른 신호들이 길을 돌아 다시 리듬을 만든다.",
+      "description": {
+        "ko": "어느 날 이후, 내게 가장 낯선 풍경은 이전과 다를 것 없이 흘러가는 하루였다.\n\n외부에서 가해진 힘이 사라진 뒤에도 물질의 내부에는 응력이 남는다. 겉으로는 평온해 보이는 물질 안에서 서로 다른 방향의 힘들이 새로운 평형을 이루고 있다.\n\n〈잔류응력〉은 이러한 물리적 현상을 빌려, 돌이킬 수 없는 변화를 경험한 이후에도 계속되는 삶을 들여다본다.\n\n수많은 입자와 섬유가 서로 다른 깊이에서 교차하며 하나의 유기적인 질서를 형성한다. 일렉트릭 기타의 거친 질감과 파편화된 전자음이 맞물리면서 그 질서는 점차 불안정해지고, 흐름의 한가운데 영구적인 공백이 발생한다.\n\n어떤 흐름은 그 자리에서 영원히 멈춘다. 또 다른 신호들은 잠시 머뭇거리다 남아 있는 연결을 따라 새로운 경로를 찾아간다. 혼돈 속에서 서서히 다른 질서가 만들어진다.\n\n카메라가 그 공간을 수없이 가로지르는 동안에도 공백은 사라지지 않는다. 그 주변으로 다시 리듬이 생겨난다.\n\n나의 일상도 그렇게 이어지고 있다.\n\n아무렇지 않게 반복하는 평범한 하루 속에는, 이제 보이지 않는 무수한 우회가 존재한다.\n\n※ 빠른 국소 점멸과 큰 원근 변화가 있습니다.",
+        "en": "After that day, the strangest sight of all was an ordinary day unfolding just as it always had.\n\nWhen an external force is removed, stress can remain inside a material. Beneath a surface that seems perfectly still, forces pulling in different directions find a new equilibrium.\n\nResidual Stress draws on this physical phenomenon to look at how life goes on after an irreversible change.\n\nCountless particles and fibres cross at different depths, forming an intricate, living order. As the rough grain of electric guitar catches on fragments of electronic sound, that order begins to falter. A permanent gap opens in the middle of the flow.\n\nSome currents stop there for good. Other signals hesitate, then find new routes along the connections that remain. Slowly, a different order emerges from the chaos.\n\nThe camera moves through this space again and again. The gap stays. A rhythm takes shape around it.\n\nThis is how my days go on, too.\n\nAn ordinary day, one I can go through without a second thought, now holds countless invisible detours.\n\nContains rapid local flashes and pronounced shifts in perspective."
+      },
+      "poster": "/works/assets/posters/residual-stress.jpg",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261226-residual-stress/residual-stress.mp4",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 24,
+      "duration": 160,
+      "sound": true,
+      "loop": false,
+      "credit": "구상·연출·프로그래밍·음악 육대근(DECK) · Ableton Live · Blender · Three.js · 일부 음원은 Sound로 생성",
+      "subtitleEn": "Single-channel audiovisual work",
+      "captionEn": "A gap opens in the middle of the flow. Where the copper currents stop, blue signals take a detour and find a rhythm again.",
+      "creditEn": "Concept, direction, programming and music by Deck · Ableton Live · Blender · Three.js · Some audio generated with Sound"
     }
   ],
   "series": []
