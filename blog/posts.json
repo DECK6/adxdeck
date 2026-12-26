@@ -29,6 +29,25 @@
     ]
   },
   {
+    "slug": "when-three-rag-citations-lead-to-one-notice",
+    "file": "_built/when-three-rag-citations-lead-to-one-notice.md",
+    "title": "RAG 답변에 인용된 세 문서는 어디서 장터 장소를 확인했을까?",
+    "description": "검색증강생성(RAG) 답변이 장터 장소를 안내하며 달력, 소식지, 방문 안내를 인용했습니다. 세 문서가 같은 공지를 옮긴 경로를 짧은 코드로 추적하고, 안내를 보내기 전에 어디를 다시 확인할지 살펴봅니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "RAG",
+      "provenance",
+      "knowledge-graph"
+    ],
+    "date": "2026-12-26",
+    "modified": "2026-12-26",
+    "thumbnail": "images/when-three-rag-citations-lead-to-one-notice-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "reading-speed-in-seven-exposures-of-one-bead",
     "file": "_built/reading-speed-in-seven-exposures-of-one-bead.md",
     "title": "구슬 일곱 개의 간격으로 속도를 읽는 Three.js 연속사진",

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG 답변에 인용된 세 문서는 어디서 장터 장소를 확인했을까? | DEXA Blog</title>
+    <meta name="description" content="검색증강생성(RAG) 답변이 장터 장소를 안내하며 달력, 소식지, 방문 안내를 인용했습니다. 세 문서가 같은 공지를 옮긴 경로를 짧은 코드로 추적하고, 안내를 보내기 전에 어디를 다시 확인할지 살펴봅니다." />
+    <link rel="canonical" href="https://dexa.art/blog/posts/when-three-rag-citations-lead-to-one-notice/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="RAG 답변에 인용된 세 문서는 어디서 장터 장소를 확인했을까?" />
+    <meta property="og:description" content="검색증강생성(RAG) 답변이 장터 장소를 안내하며 달력, 소식지, 방문 안내를 인용했습니다. 세 문서가 같은 공지를 옮긴 경로를 짧은 코드로 추적하고, 안내를 보내기 전에 어디를 다시 확인할지 살펴봅니다." />
+    <meta property="og:url" content="https://dexa.art/blog/posts/when-three-rag-citations-lead-to-one-notice/" />
+    <meta property="og:image" content="https://dexa.art/blog/images/when-three-rag-citations-lead-to-one-notice-cover.png" />
+    <meta property="og:site_name" content="DEXA" />
+    <meta property="article:published_time" content="2026-12-26" />
+    <meta property="article:modified_time" content="2026-12-26" />
+    <meta property="article:author" content="육대근" />
+    <meta property="article:tag" content="AI" />
+    <meta property="article:tag" content="RAG" />
+    <meta property="article:tag" content="provenance" />
+    <meta property="article:tag" content="knowledge-graph" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RAG 답변에 인용된 세 문서는 어디서 장터 장소를 확인했을까?" />
+    <meta name="twitter:description" content="검색증강생성(RAG) 답변이 장터 장소를 안내하며 달력, 소식지, 방문 안내를 인용했습니다. 세 문서가 같은 공지를 옮긴 경로를 짧은 코드로 추적하고, 안내를 보내기 전에 어디를 다시 확인할지 살펴봅니다." />
+    <meta name="twitter:image" content="https://dexa.art/blog/images/when-three-rag-citations-lead-to-one-notice-cover.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ko-KR","headline":"RAG 답변에 인용된 세 문서는 어디서 장터 장소를 확인했을까?","description":"검색증강생성(RAG) 답변이 장터 장소를 안내하며 달력, 소식지, 방문 안내를 인용했습니다. 세 문서가 같은 공지를 옮긴 경로를 짧은 코드로 추적하고, 안내를 보내기 전에 어디를 다시 확인할지 살펴봅니다.","image":"https://dexa.art/blog/images/when-three-rag-citations-lead-to-one-notice-cover.png","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Person","name":"육대근"},"publisher":{"@type":"Organization","name":"DEXA","logo":{"@type":"ImageObject","url":"https://dexa.art/dexa_logo.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dexa.art/blog/posts/when-three-rag-citations-lead-to-one-notice/"},"articleSection":"AI · AX","keywords":"AI, RAG, provenance, knowledge-graph"}</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/dexa-theme.css" />
+</head>
+<body>
+    <!-- SHARED_NAV_START -->
+<nav class="dx-nav" aria-label="Main navigation">
+        <a href="/" class="dx-nav-brand">
+            <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
+                <g stroke-linejoin="round">
+                    <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
+                    <path d="M60 20 79 53H41Z" fill="#17181B"></path>
+                    <path d="M36 57 55 90H17Z" fill="#17181B"></path>
+                    <path d="M84 57 103 90H65Z" fill="#FF5A1F"></path>
+                    <path d="M60 51 79 84H41Z" fill="#F5F1E6" stroke="#17181B" stroke-width="3.5"></path>
+                </g>
+            </svg>
+            <span class="wordmark">DEXA<span class="dot">.</span></span>
+            <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
+        </a>
+        <div class="dx-nav-links">
+            <a href="/#works">WORKS</a>
+            <a href="/#portfolio">EXHIBITIONS</a>
+            <a href="/#devlab">DEV LAB</a>
+            <a href="/blog/" class="active" aria-current="page">BLOG</a>
+            <a href="/#about">ABOUT</a>
+            <a href="/#contact">CONTACT</a>
+        </div>
+        <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+    <!-- Mobile Navigation -->
+    <nav aria-label="Mobile navigation" id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/#works">WORKS</a>
+        <a href="/#portfolio">EXHIBITIONS</a>
+        <a href="/#devlab">DEV LAB</a>
+        <a href="/blog/" class="active" aria-current="page">BLOG</a>
+        <a href="/#about">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+    </nav>
+    <!-- SHARED_NAV_END -->
+    <main style="padding:128px 24px 96px;">
+        <article style="max-width:720px;margin:0 auto;">
+            <div style="margin-bottom:40px;">
+                <a href="/blog/" class="btn-ghost" style="padding-left:0;">← Back to Blog</a>
+                <div class="dx-meta" style="margin-top:20px;">
+                    <span class="dx-badge">AI · AX</span>
+                    <span class="dx-date">Article · 2026.12.26</span>
+                </div>
+            </div>
+            <div class="prose">
+                <h1>RAG 답변에 인용된 세 문서는 어디서 장터 장소를 확인했을까?</h1>
+                <p style="color:var(--muted);font-size:17px;">검색증강생성(RAG) 답변이 장터 장소를 안내하며 달력, 소식지, 방문 안내를 인용했습니다. 세 문서가 같은 공지를 옮긴 경로를 짧은 코드로 추적하고, 안내를 보내기 전에 어디를 다시 확인할지 살펴봅니다.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;"><span class="dx-tag-chip">AI</span><span class="dx-tag-chip">RAG</span><span class="dx-tag-chip">provenance</span><span class="dx-tag-chip">knowledge-graph</span></div>
+<p><img src="/blog/images/when-three-rag-citations-lead-to-one-notice-cover.png" alt="하나의 장터 차양 무늬를 찍은 인쇄판과 종이 인쇄물들을 함께 놓은 개념 표지" loading="lazy"></p>
+<p><em>표지는 GPT Image 2로 제작한 개념 이미지입니다.</em></p>
+<p>“이번 토요일 장터는 어디로 가면 되나요?” 지역 행사 자료를 검색해 답하는 AI가 “비 예보로 광장에서 체육관으로 옮깁니다”라고 안내한다. 답변 아래에는 동네 달력, 주말 소식지, 방문 안내가 나란히 뜬다. 행사 담당자는 이 답변을 보고 참가자들에게 보낼 문자를 준비한다. 마지막으로 확인할 곳을 한 군데만 고른다면 어느 링크를 열어야 할까?</p>
+<h2>문서 셋에 같은 장소가 적힌 까닭</h2>
+<p>가상의 장터 공지를 시간순으로 따라가 보자. 금요일 오전에 주최 측이 장소 변경을 공지했다. 동네 달력 편집자가 그 공지를 보고 주소를 고쳤고, 주말 소식지는 달력에서 이번 주 행사를 발췌했다. 방문 안내 담당자는 주최 측 공지를 읽고 체육관까지 걸어오는 길을 덧붙였다.</p>
+<div class="table-scroll"><table><thead><tr><th>답변에 붙은 인용</th><th>‘체육관으로 옮긴다’는 문장의 근거</th><th>이 문서가 보탠 내용</th></tr></thead><tbody><tr><td>동네 달력</td><td>주최 측 공지</td><td>토요일 일정표에 새 주소 반영</td></tr><tr><td>주말 소식지</td><td>동네 달력</td><td>이번 주 장터를 행사 목록에 수록</td></tr><tr><td>방문 안내</td><td>주최 측 공지</td><td>체육관으로 오는 도보 경로</td></tr></tbody></table></div>
+<p>RAG는 검색된 자료를 바탕으로 답을 만든다. 검색 결과에 서로 다른 문서가 세 개 있었고 셋 다 체육관을 가리켰다는 점에서는 인용이 정확하다. 하지만 누가 <em>장소 변경</em>을 확인했는지 거슬러 올라가면 세 길 모두 주최 측 공지 한 건에 닿는다. 방문 안내의 도보 경로는 유용한 추가 정보다. 그 경로를 직접 걸어 보았더라도, 장터 장소가 바뀌었다는 문장까지 별도로 취재했다는 뜻은 아니다. 출처를 따질 때는 문서 전체보다 확인하려는 문장을 먼저 정하는 편이 낫다.</p>
+<h2>인용 목록에서 원래 공지까지 거슬러 가기</h2>
+<p>아래 예제의 <code>parents</code>에는 해당 문장을 어디서 가져왔는지 기록했다. <code>originals</code>에는 이 사례에서 원문을 열어 발행 주체와 내용을 확인한 공지만 넣었다. 출처 칸이 빈 게시물을 하나 더 검색하면 결과가 어떻게 달라지는지도 함께 볼 수 있다.</p>
+<pre><code class="language-python">parents = {
+    &quot;동네 달력&quot;: [&quot;주최 측 공지&quot;],
+    &quot;주말 소식지&quot;: [&quot;동네 달력&quot;],
+    &quot;방문 안내&quot;: [&quot;주최 측 공지&quot;],
+}
+originals = {&quot;주최 측 공지&quot;}
+cited = [&quot;동네 달력&quot;, &quot;주말 소식지&quot;, &quot;방문 안내&quot;]
+
+def trace(documents):
+    origins, unknown, seen = set(), set(), set()
+    todo = list(documents)
+    while todo:
+        doc = todo.pop()
+        if doc in seen:
+            continue
+        seen.add(doc)
+        if doc in originals:
+            origins.add(doc)
+        elif parents.get(doc):
+            todo.extend(parents[doc])
+        else:
+            unknown.add(doc)
+    return sorted(origins), sorted(unknown)
+
+print(len(cited), trace(cited))
+print(trace(cited + [&quot;출처 미표기 게시물&quot;]))</code></pre>
+<p>첫 출력은 <code>3 (['주최 측 공지'], [])</code>다. 인용은 세 개이고, 확인한 원공지는 하나이며, 추적이 끊긴 문서는 없다. 두 번째 출력은 <code>(['주최 측 공지'], ['출처 미표기 게시물'])</code>다. 마지막 게시물의 작성자가 직접 취재했을 수도, 다른 글을 옮겼을 수도 있다. 어느 쪽인지 알 수 없으므로 확인한 원공지 수에 보태지 않았다.</p>
+<p>기술적으로는 방향이 있는 그래프에서 출처를 따라가는 계산이다. 원자료에서 파생 문서 쪽으로 화살표를 그렸다면 NetworkX의 <code>ancestors</code>로 한 문서에 도달하는 앞선 노드들을 찾을 수 있다. 예제에서는 문서마다 부모를 적어 두고 반대 방향으로 직접 따라간다. 소식지의 앞선 노드에는 달력도 들어간다. 그래서 경로에서 만난 노드 수를 곧바로 원공지 수로 쓰면 안 된다. W3C가 2013년에 정리한 PROV-DM의 파생 관계는 이런 구분의 개념적 배경이다. 어떤 자료가 다른 자료에서 나왔다는 기록만으로 현재 장소가 맞는지까지 알 수는 없다.</p>
+<h2>토요일 아침에 다시 열어 볼 페이지</h2>
+<p>금요일 저녁에 주최 측이 체육관 공사를 뒤늦게 알고 장소를 다시 바꿨다고 하자. 달력과 소식지, 방문 안내에 어제 주소가 남아 있다면 인용 세 개는 여전히 서로 일치한다. 문자 발송 직전에 담당자가 먼저 열어 볼 곳은 세 문서가 함께 가리키는 주최 측 공지와 그 뒤에 올라온 정정 안내다. 대상 행사의 날짜와 회차, 최종 수정 시각, 정정 안내를 대조한 후 확정된 주소를 옮긴다. 주최 측 공지와 현장 안내가 엇갈리면 어느 쪽이 더 많이 검색되는지를 세기보다 주최 측에 확인할 사안이다.</p>
+<p>검수 화면에도 이 차이를 남길 수 있다. ‘출처 3개’ 옆에 ‘장소 변경은 주최 측 공지 1건에서 파생’을 표시하고, 원문 링크와 마지막 확인 시각을 붙인다. 출처가 끊긴 글은 ‘원출처 미확인’으로 둔다. 원공지 한 건만 있어도 주최 측의 최신 결정이라면 문자 발송에 충분할 수 있다. 반대로 서로 다른 원문 두 건이 보여도 같은 제보를 받아 썼다면 독립적인 현장 확인 두 건으로 셀 수 없다. 이 화면이 답해야 하는 질문은 단순하다. 지금 주소가 바뀐다면, 어느 원문을 다시 열고 어느 안내까지 고쳐야 하는가?</p>
+<h2>참고 자료</h2>
+<ul><li><a href="https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.dag.ancestors.html">NetworkX 문서에서 ancestors의 탐색 방향 확인하기</a></li><li><a href="https://www.w3.org/TR/prov-dm/#term-derivation">W3C PROV-DM에서 정의한 파생 관계</a></li></ul>
+            </div>
+            <aside class="panel-card" style="padding:24px;margin-top:40px;" aria-label="AX 실무 읽기 안내">
+                <span class="dx-kicker">AI · AX / NEXT STEP</span>
+                <h2 style="font-size:22px;margin:12px 0;">도구에서 업무 전환으로</h2>
+                <p style="color:var(--muted);line-height:1.7;">이 글의 주제를 업무 설계, 지식 관리, 자동화, 검증과 연결해 보세요. 특정 도구에 한정되지 않는 읽기 경로를 정리했습니다.</p>
+                <a class="btn-ghost" href="/blog/ax/">AX 실무 가이드 보기 →</a>
+            </aside>
+            <nav class="spec-list" style="margin-top:64px;" aria-label="Post navigation">
+                <a id="prev-post" href="/blog/posts/reading-speed-in-seven-exposures-of-one-bead/" class="spec-row" style="text-decoration:none;"><span class="k">← PREV</span><span>구슬 일곱 개의 간격으로 속도를 읽는 Three.js 연속사진</span></a>
+                <a id="next-post" href="/blog/posts/measuring-a-tilted-ring-of-light-on-a-cylinder/" class="spec-row" style="text-decoration:none;"><span>선처럼 보이는 고리, Three.js로 원통 단면의 지름 재기</span><span class="k">NEXT →</span></a>
+            </nav>
+        </article>
+    </main>
+    <!-- SHARED_FOOTER_START -->
+<footer class="dx-footer">
+    <a href="/"><img src="/dexa_logo_light.svg" alt="DEXA" width="145" height="46" loading="lazy"></a>
+    <div class="footer-links">
+      <h4>Sitemap</h4>
+      <a href="/#works">Works</a><a href="/#portfolio">Exhibitions</a><a href="/#devlab">Dev Lab</a>
+      <a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#solutions">Education &amp; AX</a><a href="/#contact">Contact</a>
+    </div>
+    <div class="footer-legal">
+      <h4>Legal</h4>
+      <p class="dx-footer-note">© 2026 DEXA. All rights reserved.</p>
+    </div>
+  </footer>
+    <!-- SHARED_FOOTER_END -->
+    <script src="/blog/blog.js"></script>
+</body>
+</html>
