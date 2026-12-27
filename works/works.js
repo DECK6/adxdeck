@@ -14,7 +14,8 @@ window.PORTFOLIO = {
     "the-habit-of-a-path",
     "interstice-ink",
     "the-length-of-neighbourhood",
-    "residual-stress"
+    "residual-stress",
+    "while-crossing-the-seasons"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
   "artist": {
@@ -384,6 +385,33 @@ window.PORTFOLIO = {
       "subtitleEn": "Single-channel audiovisual work",
       "captionEn": "A gap opens in the middle of the flow. Where the copper currents stop, blue signals take a detour and find a rhythm again.",
       "creditEn": "Concept, direction, programming and music by Deck · Ableton Live · Blender · Three.js · Some audio generated with Sound"
+    },
+    {
+      "id": "while-crossing-the-seasons",
+      "title": "사계를 건너는 동안",
+      "subtitle": "강 위의 하루, 강가의 한 해",
+      "titleEn": "While Crossing the Seasons",
+      "year": 2026,
+      "group": "individual",
+      "caption": "돛배 한 척이 돌아오는 동안, 진달래가 피던 강가에 첫눈이 내린다.",
+      "description": {
+        "ko": "돛배 한 척이 돌아오는 동안 강 위에서는 하루가, 강가에서는 한 해가 흐른다.\n\n진달래가 물 위로 떨어진다. 버드나무 그늘이 짙어질 무렵, 백로 두 마리가 수면을 스친다. 산마루에서 시작된 단풍이 물가에 닿으면 해도 능선 너머로 기운다. 기와와 솔가지에 첫눈이 쌓이는 밤, 멀어진 배의 자리를 작은 등불 하나가 알려 준다.\n\n설악산의 화강암 능선을 떠올리며 가상의 강을 그렸다. 햇빛과 달빛은 같은 물결 위에 서로 다른 붓질을 남긴다. 새벽이 오면 물가부터 눈이 녹고, 처음 배를 떠나보낸 가지에 다시 꽃이 핀다.\n\n떠날 때 보았던 그 꽃일까. 그 자리에 핀 이듬해의 꽃일까.",
+        "en": "By the time a small sailboat returns, a day has passed on the river and a year along its banks.\n\nAzaleas fall into the water. As the willow’s shade deepens, two egrets skim the surface. Autumn colour travels down the mountainside, reaching the shore just as the sun slips behind the ridge. The first snow settles on roof tiles and pine boughs. A single lantern tells us where the boat has gone.\n\nI drew this imaginary river with the granite ridges of Seoraksan in mind. Sunlight and moonlight leave different brushstrokes on the same ripples. At dawn, the snow begins to melt at the water’s edge. A flower opens on the branch the boat passed as it set out.\n\nIs it the same blossom we saw on the way out, or the first one of next spring?"
+      },
+      "poster": "/works/assets/posters/while-crossing-the-seasons.jpg",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261227-while-crossing-the-seasons/while-crossing-the-seasons.mp4",
+      "resolution": [
+        6144,
+        2048
+      ],
+      "fps": 30,
+      "duration": 72,
+      "sound": true,
+      "loop": true,
+      "credit": "구상·연출·프로그래밍·음악 육대근(DECK) · Blender · Three.js · Metal · Ableton Live · 하늘과 먼 산, 건너편 마을의 색에 AI로 생성한 유화 이미지 사용",
+      "subtitleEn": "A Day on the River, a Year on the Banks",
+      "captionEn": "By the time a sailboat returns, the first snow has fallen where azaleas bloomed along the riverbank.",
+      "creditEn": "Concept, direction, programming and music by Deck · Blender · Three.js · Metal · Ableton Live · An AI-generated oil painting supplied colours for the sky, distant mountains and village."
     }
   ],
   "series": []
