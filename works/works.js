@@ -15,7 +15,8 @@ window.PORTFOLIO = {
     "interstice-ink",
     "the-length-of-neighbourhood",
     "residual-stress",
-    "while-crossing-the-seasons"
+    "while-crossing-the-seasons",
+    "seoul-in-the-making"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
   "artist": {
@@ -412,6 +413,33 @@ window.PORTFOLIO = {
       "subtitleEn": "A Day on the River, a Year on the Banks",
       "captionEn": "By the time a sailboat returns, the first snow has fallen where azaleas bloomed along the riverbank.",
       "creditEn": "Concept, direction, programming and music by Deck · Blender · Three.js · Metal · Ableton Live · An AI-generated oil painting supplied colours for the sky, distant mountains and village."
+    },
+    {
+      "id": "seoul-in-the-making",
+      "title": "서울이 오는 순서",
+      "subtitle": "도시가 함께 외운 길",
+      "titleEn": "The Order in Which Seoul Appears",
+      "year": 2026,
+      "group": "individual",
+      "caption": "버스 노선 654개가 차례로 빛을 남긴다. 길이 비워 둔 자리에 한강이 보인다.",
+      "description": {
+        "ko": "서울을 그리라는 말을 들은 버스는 한 대도 없다.\n\n검은 유리 위로 9711번이 들어온다. 첫 불씨가 아직 돌아오지 않았는데 저 아래에서 9401번이 올라온다. 두 노선이 잠시 같은 길을 쓴다. 불씨가 떠난 자리에 푸른빛을 띤 서리가 남는다.\n\n서울의 버스 노선 654개를 광역, 간선, 지선, 마을버스 순으로 그렸다. 길이 늘어날수록 비어 있는 자리가 또렷해진다. 어느 순간, 그 어둠을 건너는 가느다란 선 몇 개가 다리로 보인다. 한강이 거기 있다.\n\n7분 30초가 지나면 네 노선이 잇따라 들어온다. 여덟 초 동안 새로 생기는 길은 하나도 없다. 서울이 다 그려졌다고 생각할 무렵, 마을버스 노원15번이 화면 오른쪽 위에 아홉 구간을 새로 연다.\n\n한 사람의 차창에는 다 담기지 않는 서울을 우리는 저마다 몇 정거장씩 외우고 있다.",
+        "en": "No one told any of these buses to draw Seoul.\n\nThe 9711 enters a field of black glass. Before its ember can make the return trip, the 9401 rises from the lower edge. For a while the two share a road. Blue frost lingers where the embers have been.\n\nI traced 654 bus routes, starting with the express buses, then the trunk and feeder lines, and finally the neighbourhood buses. As the roads multiply, the gaps grow clearer. A few slender lines across the dark suddenly look like bridges. There is the Han River.\n\nSeven and a half minutes in, four routes follow one another. For eight seconds they add no new road. Just when Seoul looks complete, a small bus, the Nowon 15, opens up nine more stretches of road in the upper right.\n\nSeoul is too big to fit in a single bus window. Each of us knows a few stops by heart."
+      },
+      "poster": "/works/assets/posters/seoul-in-the-making.jpg",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261227-seoul-in-the-making/seoul-in-the-making.mp4",
+      "resolution": [
+        3840,
+        2560
+      ],
+      "fps": 24,
+      "duration": 750,
+      "sound": true,
+      "loop": true,
+      "credit": "구상·연출·프로그래밍·음악 육대근(DECK) · Ableton Live · Blender · Three.js · 노선 및 도로 자료 서울특별시 서울교통빅데이터플랫폼(T-Data)",
+      "subtitleEn": "The Roads We Know by Heart",
+      "captionEn": "As 654 bus routes leave trails of light, the Han River takes shape in the gaps between them.",
+      "creditEn": "Concept, direction, programming and music by DECK · Ableton Live · Blender · Three.js · Bus routes and road geometry from the Seoul Metropolitan Government, T-Data"
     }
   ],
   "series": []
