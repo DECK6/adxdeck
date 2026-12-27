@@ -1,5 +1,34 @@
 [
   {
+    "slug": "when-a-rolling-wheel-draws-a-loop",
+    "file": "_built/when-a-rolling-wheel-draws-a-loop.md",
+    "title": "바닥을 찍던 점이 고리를 그릴 때, Three.js로 굴리는 바퀴",
+    "description": "반지름이 1인 바퀴에서 펜을 꽂는 위치만 바꿔 세 가지 곡선을 만든다. AI에게 회전 방향을 검산시키고 Three.js에서 점이 멈추거나 뒤로 움직이는 구간을 눈으로 확인한다.",
+    "category": "Article",
+    "track": "media-art",
+    "trackLabel": "Media Art",
+    "tags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ],
+    "date": "2026-12-28",
+    "modified": "2026-12-28",
+    "thumbnail": "images/rolling-pin-cover.png",
+    "author": "육대근",
+    "mediaArtCategory": "기술·제작",
+    "mediaArtCategorySlug": "technology-making",
+    "mediaArtTags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ]
+  },
+  {
     "slug": "letting-five-doorways-disappear-into-fog",
     "file": "_built/letting-five-doorways-disappear-into-fog.md",
     "title": "안개가 마지막 세 문을 지우는 순간, Three.js로 만드는 다섯 겹의 복도",
