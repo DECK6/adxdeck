@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>해를 낮추면 일곱 줄이 길어진다, Three.js로 그리는 그림자 악보 | DEXA Blog</title>
+    <meta name="description" content="높이가 다른 일곱 막대를 세우고 빛의 고도만 바꿔 그림자 드로잉을 만든다. AI가 제안한 끝점 좌표를 45도에서 검산하고, Three.js 정사영 화면에서 세 장의 판화를 뽑는다." />
+    <link rel="canonical" href="https://dexa.art/blog/posts/drawing-seven-shadows-with-one-light-angle/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="해를 낮추면 일곱 줄이 길어진다, Three.js로 그리는 그림자 악보" />
+    <meta property="og:description" content="높이가 다른 일곱 막대를 세우고 빛의 고도만 바꿔 그림자 드로잉을 만든다. AI가 제안한 끝점 좌표를 45도에서 검산하고, Three.js 정사영 화면에서 세 장의 판화를 뽑는다." />
+    <meta property="og:url" content="https://dexa.art/blog/posts/drawing-seven-shadows-with-one-light-angle/" />
+    <meta property="og:image" content="https://dexa.art/blog/images/shadow-comb-cover.png" />
+    <meta property="og:site_name" content="DEXA" />
+    <meta property="article:published_time" content="2026-12-29" />
+    <meta property="article:modified_time" content="2026-12-29" />
+    <meta property="article:author" content="육대근" />
+    <meta property="article:tag" content="media-art" />
+    <meta property="article:tag" content="generative-art" />
+    <meta property="article:tag" content="creative-coding" />
+    <meta property="article:tag" content="threejs" />
+    <meta property="article:tag" content="AI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="해를 낮추면 일곱 줄이 길어진다, Three.js로 그리는 그림자 악보" />
+    <meta name="twitter:description" content="높이가 다른 일곱 막대를 세우고 빛의 고도만 바꿔 그림자 드로잉을 만든다. AI가 제안한 끝점 좌표를 45도에서 검산하고, Three.js 정사영 화면에서 세 장의 판화를 뽑는다." />
+    <meta name="twitter:image" content="https://dexa.art/blog/images/shadow-comb-cover.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ko-KR","headline":"해를 낮추면 일곱 줄이 길어진다, Three.js로 그리는 그림자 악보","description":"높이가 다른 일곱 막대를 세우고 빛의 고도만 바꿔 그림자 드로잉을 만든다. AI가 제안한 끝점 좌표를 45도에서 검산하고, Three.js 정사영 화면에서 세 장의 판화를 뽑는다.","image":"https://dexa.art/blog/images/shadow-comb-cover.png","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Person","name":"육대근"},"publisher":{"@type":"Organization","name":"DEXA","logo":{"@type":"ImageObject","url":"https://dexa.art/dexa_logo.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dexa.art/blog/posts/drawing-seven-shadows-with-one-light-angle/"},"articleSection":"Media Art","keywords":"media-art, generative-art, creative-coding, threejs, AI"}</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/dexa-theme.css" />
+</head>
+<body>
+    <!-- SHARED_NAV_START -->
+<nav class="dx-nav" aria-label="Main navigation">
+        <a href="/" class="dx-nav-brand">
+            <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
+                <g stroke-linejoin="round">
+                    <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
+                    <path d="M60 20 79 53H41Z" fill="#17181B"></path>
+                    <path d="M36 57 55 90H17Z" fill="#17181B"></path>
+                    <path d="M84 57 103 90H65Z" fill="#FF5A1F"></path>
+                    <path d="M60 51 79 84H41Z" fill="#F5F1E6" stroke="#17181B" stroke-width="3.5"></path>
+                </g>
+            </svg>
+            <span class="wordmark">DEXA<span class="dot">.</span></span>
+            <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
+        </a>
+        <div class="dx-nav-links">
+            <a href="/#works">WORKS</a>
+            <a href="/#portfolio">EXHIBITIONS</a>
+            <a href="/#devlab">DEV LAB</a>
+            <a href="/blog/" class="active" aria-current="page">BLOG</a>
+            <a href="/#about">ABOUT</a>
+            <a href="/#contact">CONTACT</a>
+        </div>
+        <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+    <!-- Mobile Navigation -->
+    <nav aria-label="Mobile navigation" id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/#works">WORKS</a>
+        <a href="/#portfolio">EXHIBITIONS</a>
+        <a href="/#devlab">DEV LAB</a>
+        <a href="/blog/" class="active" aria-current="page">BLOG</a>
+        <a href="/#about">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+    </nav>
+    <!-- SHARED_NAV_END -->
+    <main style="padding:128px 24px 96px;">
+        <article style="max-width:720px;margin:0 auto;">
+            <div style="margin-bottom:40px;">
+                <a href="/blog/" class="btn-ghost" style="padding-left:0;">← Back to Blog</a>
+                <div class="dx-meta" style="margin-top:20px;">
+                    <span class="dx-badge">Media Art</span>
+                    <span class="dx-date">Article · 2026.12.29</span>
+                </div>
+            </div>
+            <div class="prose">
+                <h1>해를 낮추면 일곱 줄이 길어진다, Three.js로 그리는 그림자 악보</h1>
+                <p style="color:var(--muted);font-size:17px;">높이가 다른 일곱 막대를 세우고 빛의 고도만 바꿔 그림자 드로잉을 만든다. AI가 제안한 끝점 좌표를 45도에서 검산하고, Three.js 정사영 화면에서 세 장의 판화를 뽑는다.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;"><span class="dx-tag-chip">media-art</span><span class="dx-tag-chip">generative-art</span><span class="dx-tag-chip">creative-coding</span><span class="dx-tag-chip">threejs</span><span class="dx-tag-chip">AI</span></div>
+<p><img src="/blog/images/shadow-comb-cover.png" alt="낮게 비친 빛 아래 구릿빛 막대와 푸른 그림자가 나란히 놓인 전시 개념 이미지" loading="lazy"></p>
+<p>짧게, 길게, 짧게, 길게. 종이 위에 찍힌 일곱 개의 주황색 점에서 남색 획이 같은 방향으로 뻗는다. 점은 한자리인데 손잡이를 왼쪽으로 밀면 획의 끝이 일제히 미끄러진다. 낮은 해를 본뜬 이 작은 기계에서 일정하게 유지되는 것은 길이가 아니라 <strong>짧은 획과 긴 획의 비율</strong>이다.</p>
+<p>오늘 만들 그림은 높은 막대 세 개와 낮은 막대 네 개로 구성한 그림자 악보다. 여기서 악보는 눈으로 읽는 길이의 배열이다. 표지는 GPT Image 2로 만든 설치 개념 이미지이고, 고도별 세 그림은 같은 Three.js 장면을 위에서 보고 저장한 PNG다. 비스듬한 시점으로 돌리면 종이에 찍힌 점의 정체가 드러난다.</p>
+<h2>한낮과 늦은 오후를 손잡이 하나에 담기</h2>
+<p><img src="/blog/images/shadow-comb-high.png" alt="고도 60도. 일곱 주황색 밑점 가까이에 짧은 남색 획과 붉은 끝점이 있다" loading="lazy"></p>
+<p>높이 1과 2인 막대를 한 줄에 번갈아 세운다. 위에서 보면 높이 차이가 보이지 않는다. 대신 짧은 막대에서 뻗은 획 하나와 그 옆의 긴 획 하나를 짝지어 보자. 고도 60도에서는 두 획 모두 밑점 가까이에 모인다. 작은 종이로 인쇄한다면 이 상태의 붉은 끝점은 획보다 먼저 눈에 들어온다.</p>
+<p><img src="/blog/images/shadow-comb-mid.png" alt="고도 45도. 남색 획의 길이가 각각 해당 막대 높이와 같아진다" loading="lazy"></p>
+<p>고도를 45도로 맞추면 막대와 바닥의 그림자가 직각이등변삼각형의 두 변이 된다. 높이가 1이면 그림자 길이도 1, 높이가 2이면 길이도 2다. 이 한 장을 기준판으로 삼으면 기울기를 수직에서 재는 실수와 바닥에서 재는 실수를 다음 장에서 찾아낼 수 있다.</p>
+<p><img src="/blog/images/shadow-comb-low.png" alt="고도 30도. 같은 일곱 밑점에서 뻗은 대각선이 길어지고 붉은 점들이 멀어진다" loading="lazy"></p>
+<p>고도를 30도로 낮추면 긴 막대의 획은 약 3.46까지 뻗는다. 60도일 때는 약 1.15였다. 빛의 고도를 절반으로 줄였는데 종이 위의 선은 세 배가 됐다. 이 차이가 인쇄물 세 장을 나란히 놓았을 때의 박자를 만든다. 시각과 장소가 정해진 해시계가 필요한 것은 아니다. 이 실험에서는 방향을 고정하고 고도만 손으로 고른다.</p>
+<h2>AI가 제안한 좌표를 작은 삼각형으로 검산하기</h2>
+<p><img src="/blog/images/shadow-comb-perspective.png" alt="같은 장면을 비스듬히 본 화면. 주황색 원기둥 일곱 개가 번갈아 높아지고 낮아진다" loading="lazy"></p>
+<p>바닥은 Three.js의 xz 평면이고 높이는 y다. 막대 밑점에서 그림자 끝을 향하는 수평 방향을 <code>(0.6, 0.8)</code>로 정한다. 두 성분을 제곱해서 더하면 1이다. 막대 높이를 <code>h</code>, 빛이 수평면과 이루는 각을 <code>a</code>라고 하면 그림자 길이 <code>L = h / tan(a)</code>다. 밑점이 <code>(x, z)</code>일 때 끝점은 <code>(x + 0.6L, z + 0.8L)</code>에 놓인다. 따라서 붉은 점은 오른쪽으로 세 칸 갈 때 화면 아래로 네 칸 이동하는 방향에 머문다.</p>
+<p>AI에 건넬 주문은 이렇게 좁힐 수 있다. <strong>“빛의 고도를 바닥에서 잰다. 막대 높이는 2이고 그림자는 x와 z가 모두 커지는 쪽으로 뻗는다. 고도 30도와 60도에서 수평 길이를 손으로 계산한 다음, 도 단위를 받는 JavaScript 함수 하나로 작성해 줘.”</strong> 45도 하나만 시험하면 탄젠트로 곱한 코드도 통과한다. 30도에서 60도보다 긴지까지 확인하면 나눗셈과 곱셈을 가려낼 수 있다. 각을 라디안으로 바꾸는 일도 함수 한곳에 모아 둔다.</p>
+<p>그림에서 남색 띠는 막대 중심축의 투영을 일정한 폭으로 칠한 흔적이다. 물리적인 원기둥 그림자에는 바닥의 재질, 광원의 크기, 막대의 굵기도 작용한다. 이 작업에서는 그런 변수를 덜어 내고 두 끝점 사이의 거리만 잉크로 옮긴다. 그래서 막대의 표면은 같은 주황색을 유지하고, 고도에 따라 달라지는 것은 남색 띠의 길이와 빨간 점의 위치다.</p>
+<h2>같은 원판에서 세 장 찍기</h2>
+<p>빈 폴더에 아래 세 파일을 같은 이름으로 저장한다. 그 폴더에서 <code>python3 -m http.server 8000</code>을 실행하고 <code>http://localhost:8000/</code>을 연다. 예제는 인터넷으로 Three.js 0.187.0을 불러온다. WebGL 2를 지원하는 브라우저에서 먼저 ‘비스듬히’를 골라 높이가 번갈아 바뀌는지 보고, ‘위에서’로 돌아와 고도별 그림을 저장해 보자.</p>
+<p><strong>index.html</strong>에는 고도와 시점을 고르는 손잡이, 현재 화면을 저장하는 버튼이 있다.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;일곱 막대의 그림자 악보&lt;/title&gt;
+&lt;style&gt;
+  * {box-sizing: border-box}
+  body {max-width: 960px; margin: auto; background: #f2dfb7; color: #342f46; font: 16px/1.5 system-ui}
+  canvas {display: block; width: 100%; height: auto}
+  fieldset {margin: 10px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center}
+  select, button, input {font: inherit; max-width: 100%}
+&lt;/style&gt;
+&lt;script type=&quot;importmap&quot;&gt;{&quot;imports&quot;:{&quot;three&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js&quot;}}&lt;/script&gt;
+&lt;canvas aria-label=&quot;높이가 교대로 바뀌는 일곱 막대와 남색 그림자 띠&quot;&gt;&lt;/canvas&gt;
+&lt;fieldset&gt;
+  &lt;legend&gt;그림자 악보&lt;/legend&gt;
+  &lt;label&gt;빛의 고도 &lt;input id=&quot;sun&quot; type=&quot;range&quot; min=&quot;25&quot; max=&quot;75&quot; value=&quot;45&quot;&gt;&lt;/label&gt;
+  &lt;output id=&quot;label&quot;&gt;&lt;/output&gt;
+  &lt;label&gt;시점 &lt;select id=&quot;view&quot;&gt;&lt;option value=&quot;top&quot;&gt;위에서&lt;/option&gt;&lt;option value=&quot;side&quot;&gt;비스듬히&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;button id=&quot;save&quot;&gt;PNG 저장&lt;/button&gt;
+&lt;/fieldset&gt;
+&lt;script type=&quot;module&quot; src=&quot;./app.mjs&quot;&gt;&lt;/script&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>model.mjs</strong>는 일곱 밑점과 투영 규칙이다. 막대 배열을 바꾸고 싶다면 이 파일의 높이부터 고치면 된다.</p>
+<pre><code class="language-javascript">export const poles = Array.from({length: 7}, (_, i) =&gt; ({
+  x: (i - 3) * 1.15, z: -1.25, height: i % 2 ? 2 : 1
+}));
+
+export function projectTip(pole, degrees) {
+  if (!Number.isFinite(degrees) || degrees &lt;= 0 || degrees &gt;= 90) {
+    throw new RangeError('고도는 0도와 90도 사이여야 합니다.');
+  }
+  const length = pole.height / Math.tan(degrees * Math.PI / 180);
+  return {length, x: pole.x + 0.6 * length, z: pole.z + 0.8 * length};
+}</code></pre>
+<p><strong>app.mjs</strong>에서는 막대 하나에 남색 띠 하나와 붉은 끝점 하나를 대응시킨다. 각도가 바뀔 때 같은 띠를 늘이고 중심을 옮긴다. 띠의 한쪽 끝을 막대 밑점에 붙들어 두려면 중심을 두 끝점의 중간에 놓아야 한다.</p>
+<pre><code class="language-javascript">import * as THREE from 'three';
+import {poles, projectTip} from './model.mjs';
+
+const canvas = document.querySelector('canvas');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
+renderer.setSize(960, 540, false);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xf2dfb7);
+const camera = new THREE.OrthographicCamera(-6, 6, 3.375, -3.375, 0.1, 50);
+
+function paint(color) {
+  return new THREE.MeshBasicMaterial({color});
+}
+function mesh(geometry, material) {
+  const object = new THREE.Mesh(geometry, material);
+  scene.add(object);
+  return object;
+}
+const ink = paint(0x344477), dot = paint(0xd14a2f);
+const stripGeometry = new THREE.BoxGeometry(0.12, 0.008, 1);
+const tipGeometry = new THREE.CylinderGeometry(0.095, 0.095, 0.012, 24);
+const poleGeometry = new THREE.CylinderGeometry(0.105, 0.105, 1, 24);
+const polePaint = [paint(0xaa572f), paint(0xf69a39), paint(0xaa572f)];
+const ruleGeometry = new THREE.BoxGeometry(11.2, 0.001, 0.012);
+const rulePaint = paint(0xdec79e);
+for (let row = -3; row &lt;= 3; row++) {
+  mesh(ruleGeometry, rulePaint).position.set(0, -0.01, row);
+}
+const marks = poles.map(p =&gt; {
+  const pole = mesh(poleGeometry, polePaint);
+  pole.scale.y = p.height;
+  pole.position.set(p.x, p.height / 2, p.z);
+  const strip = mesh(stripGeometry, ink);
+  strip.rotation.y = Math.atan2(0.6, 0.8);
+  return {strip, tip: mesh(tipGeometry, dot)};
+});
+
+const sun = document.querySelector('#sun');
+const view = document.querySelector('#view');
+function draw() {
+  const a = Number(sun.value);
+  document.querySelector('#label').value = a + '°';
+  poles.forEach((p, i) =&gt; {
+    const q = projectTip(p, a), {strip, tip} = marks[i];
+    strip.scale.z = q.length;
+    strip.position.set((p.x + q.x) / 2, 0.006, (p.z + q.z) / 2);
+    tip.position.set(q.x, 0.018, q.z);
+  });
+  const top = view.value === 'top';
+  camera.position.set(...(top ? [0, 12, 0] : [5, 6, 9]));
+  camera.up.set(...(top ? [0, 0, -1] : [0, 1, 0]));
+  camera.lookAt(0, 0, 0);
+  renderer.render(scene, camera);
+}
+sun.oninput = view.onchange = draw;
+document.querySelector('#save').onclick = () =&gt; {
+  draw();
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = 'shadow-' + sun.value + '-' + view.value + '.png';
+  a.click();
+};
+draw();</code></pre>
+<p>같은 크기의 960×540 PNG에서 가운데 긴 막대의 붉은 점을 읽었다. 고도 60도·45도·30도 순서로 끝점은 (535, 244), (576, 298), (646, 392)에 놓였다. 바닥 1단위가 80픽셀이므로 45도에서 길이 2인 획은 화면에서 160픽셀이다. 중심 사이의 거리를 재야 하며, 띠와 끝점의 바깥 윤곽까지 재면 잉크 두께가 끼어든다.</p>
+<p>세 장을 나란히 놓고 가장 짧은 획부터 보자. 촘촘한 첫 장에서는 막대가 찍어 놓은 점들이 줄을 이끈다. 해를 낮춘 마지막 장에서는 점 사이의 빈 종이로 긴 대각선이 들어온다. 높이 배열을 바꾸기 전에 어느 장에서 그 전환이 가장 또렷한지 한 장을 골라보면 좋다.</p>
+<p>예제에서 사용한 Three.js 공식 문서. <a href="https://threejs.org/docs/pages/OrthographicCamera.html">정사영 카메라</a> · <a href="https://threejs.org/docs/pages/CylinderGeometry.html">원기둥</a> · <a href="https://threejs.org/docs/pages/MeshBasicMaterial.html">기본 재질</a> · <a href="https://threejs.org/docs/pages/Object3D.html">카메라 방향 지정</a></p>
+            </div>
+            <nav class="spec-list" style="margin-top:64px;" aria-label="Post navigation">
+                <a id="prev-post" href="/blog/posts/when-a-rolling-wheel-draws-a-loop/" class="spec-row" style="text-decoration:none;"><span class="k">← PREV</span><span>바닥을 찍던 점이 고리를 그릴 때, Three.js로 굴리는 바퀴</span></a>
+                <span></span>
+            </nav>
+        </article>
+    </main>
+    <!-- SHARED_FOOTER_START -->
+<footer class="dx-footer">
+    <a href="/"><img src="/dexa_logo_light.svg" alt="DEXA" width="145" height="46" loading="lazy"></a>
+    <div class="footer-links">
+      <h4>Sitemap</h4>
+      <a href="/#works">Works</a><a href="/#portfolio">Exhibitions</a><a href="/#devlab">Dev Lab</a>
+      <a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#solutions">Education &amp; AX</a><a href="/#contact">Contact</a>
+    </div>
+    <div class="footer-legal">
+      <h4>Legal</h4>
+      <p class="dx-footer-note">© 2026 DEXA. All rights reserved.</p>
+    </div>
+  </footer>
+    <!-- SHARED_FOOTER_END -->
+    <script src="/blog/blog.js"></script>
+</body>
+</html>

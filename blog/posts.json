@@ -1,5 +1,34 @@
 [
   {
+    "slug": "drawing-seven-shadows-with-one-light-angle",
+    "file": "_built/drawing-seven-shadows-with-one-light-angle.md",
+    "title": "해를 낮추면 일곱 줄이 길어진다, Three.js로 그리는 그림자 악보",
+    "description": "높이가 다른 일곱 막대를 세우고 빛의 고도만 바꿔 그림자 드로잉을 만든다. AI가 제안한 끝점 좌표를 45도에서 검산하고, Three.js 정사영 화면에서 세 장의 판화를 뽑는다.",
+    "category": "Article",
+    "track": "media-art",
+    "trackLabel": "Media Art",
+    "tags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ],
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "thumbnail": "images/shadow-comb-cover.png",
+    "author": "육대근",
+    "mediaArtCategory": "기술·제작",
+    "mediaArtCategorySlug": "technology-making",
+    "mediaArtTags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ]
+  },
+  {
     "slug": "when-a-rolling-wheel-draws-a-loop",
     "file": "_built/when-a-rolling-wheel-draws-a-loop.md",
     "title": "바닥을 찍던 점이 고리를 그릴 때, Three.js로 굴리는 바퀴",
