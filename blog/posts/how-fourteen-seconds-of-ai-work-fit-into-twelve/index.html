@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI가 전단 한 장을 12초 만에 처리했는데 작업 시간 합계는 왜 14초일까? | DEXA Blog</title>
+    <meta name="description" content="전단에서 글자를 읽는 동안 사진 추출이 시작돼 두 작업의 실행 시간이 겹칩니다. 세 작업의 시작과 끝을 한 시간축에 놓고, 작업 시간 합계와 사용자가 기다린 시간, 기록이 비어 있는 시간을 직접 계산합니다." />
+    <link rel="canonical" href="https://dexa.art/blog/posts/how-fourteen-seconds-of-ai-work-fit-into-twelve/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="AI가 전단 한 장을 12초 만에 처리했는데 작업 시간 합계는 왜 14초일까?" />
+    <meta property="og:description" content="전단에서 글자를 읽는 동안 사진 추출이 시작돼 두 작업의 실행 시간이 겹칩니다. 세 작업의 시작과 끝을 한 시간축에 놓고, 작업 시간 합계와 사용자가 기다린 시간, 기록이 비어 있는 시간을 직접 계산합니다." />
+    <meta property="og:url" content="https://dexa.art/blog/posts/how-fourteen-seconds-of-ai-work-fit-into-twelve/" />
+    <meta property="og:image" content="https://dexa.art/blog/images/how-fourteen-seconds-of-ai-work-fit-into-twelve-cover.png" />
+    <meta property="og:site_name" content="DEXA" />
+    <meta property="article:published_time" content="2026-12-29" />
+    <meta property="article:modified_time" content="2026-12-29" />
+    <meta property="article:author" content="육대근" />
+    <meta property="article:tag" content="AI" />
+    <meta property="article:tag" content="observability" />
+    <meta property="article:tag" content="automation" />
+    <meta property="article:tag" content="work-design" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI가 전단 한 장을 12초 만에 처리했는데 작업 시간 합계는 왜 14초일까?" />
+    <meta name="twitter:description" content="전단에서 글자를 읽는 동안 사진 추출이 시작돼 두 작업의 실행 시간이 겹칩니다. 세 작업의 시작과 끝을 한 시간축에 놓고, 작업 시간 합계와 사용자가 기다린 시간, 기록이 비어 있는 시간을 직접 계산합니다." />
+    <meta name="twitter:image" content="https://dexa.art/blog/images/how-fourteen-seconds-of-ai-work-fit-into-twelve-cover.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ko-KR","headline":"AI가 전단 한 장을 12초 만에 처리했는데 작업 시간 합계는 왜 14초일까?","description":"전단에서 글자를 읽는 동안 사진 추출이 시작돼 두 작업의 실행 시간이 겹칩니다. 세 작업의 시작과 끝을 한 시간축에 놓고, 작업 시간 합계와 사용자가 기다린 시간, 기록이 비어 있는 시간을 직접 계산합니다.","image":"https://dexa.art/blog/images/how-fourteen-seconds-of-ai-work-fit-into-twelve-cover.png","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Person","name":"육대근"},"publisher":{"@type":"Organization","name":"DEXA","logo":{"@type":"ImageObject","url":"https://dexa.art/dexa_logo.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dexa.art/blog/posts/how-fourteen-seconds-of-ai-work-fit-into-twelve/"},"articleSection":"AI · AX","keywords":"AI, observability, automation, work-design"}</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/dexa-theme.css" />
+</head>
+<body>
+    <!-- SHARED_NAV_START -->
+<nav class="dx-nav" aria-label="Main navigation">
+        <a href="/" class="dx-nav-brand">
+            <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
+                <g stroke-linejoin="round">
+                    <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
+                    <path d="M60 20 79 53H41Z" fill="#17181B"></path>
+                    <path d="M36 57 55 90H17Z" fill="#17181B"></path>
+                    <path d="M84 57 103 90H65Z" fill="#FF5A1F"></path>
+                    <path d="M60 51 79 84H41Z" fill="#F5F1E6" stroke="#17181B" stroke-width="3.5"></path>
+                </g>
+            </svg>
+            <span class="wordmark">DEXA<span class="dot">.</span></span>
+            <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
+        </a>
+        <div class="dx-nav-links">
+            <a href="/#works">WORKS</a>
+            <a href="/#portfolio">EXHIBITIONS</a>
+            <a href="/#devlab">DEV LAB</a>
+            <a href="/blog/" class="active" aria-current="page">BLOG</a>
+            <a href="/#about">ABOUT</a>
+            <a href="/#contact">CONTACT</a>
+        </div>
+        <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+    <!-- Mobile Navigation -->
+    <nav aria-label="Mobile navigation" id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/#works">WORKS</a>
+        <a href="/#portfolio">EXHIBITIONS</a>
+        <a href="/#devlab">DEV LAB</a>
+        <a href="/blog/" class="active" aria-current="page">BLOG</a>
+        <a href="/#about">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+    </nav>
+    <!-- SHARED_NAV_END -->
+    <main style="padding:128px 24px 96px;">
+        <article style="max-width:720px;margin:0 auto;">
+            <div style="margin-bottom:40px;">
+                <a href="/blog/" class="btn-ghost" style="padding-left:0;">← Back to Blog</a>
+                <div class="dx-meta" style="margin-top:20px;">
+                    <span class="dx-badge">AI · AX</span>
+                    <span class="dx-date">Article · 2026.12.29</span>
+                </div>
+            </div>
+            <div class="prose">
+                <h1>AI가 전단 한 장을 12초 만에 처리했는데 작업 시간 합계는 왜 14초일까?</h1>
+                <p style="color:var(--muted);font-size:17px;">전단에서 글자를 읽는 동안 사진 추출이 시작돼 두 작업의 실행 시간이 겹칩니다. 세 작업의 시작과 끝을 한 시간축에 놓고, 작업 시간 합계와 사용자가 기다린 시간, 기록이 비어 있는 시간을 직접 계산합니다.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;"><span class="dx-tag-chip">AI</span><span class="dx-tag-chip">observability</span><span class="dx-tag-chip">automation</span><span class="dx-tag-chip">work-design</span></div>
+<p><img src="/blog/images/how-fourteen-seconds-of-ai-work-fit-into-twelve-cover.png" alt="스캐너에 올린 행사 전단 옆에 길이가 다른 색종이 띠로 작업 구간을 표시한 개념 표지" loading="lazy"></p>
+<p><em>표지는 GPT Image 2로 제작한 개념 이미지입니다.</em></p>
+<p>문화센터 직원이 행사 전단을 올린다. 서비스는 전단에서 제목과 날짜를 읽고, 사진을 따로 잘라 행사 목록에 등록한다. 직원이 업로드 버튼을 누른 뒤 등록 완료를 보기까지 걸린 시간은 12초다. 그런데 운영자가 같은 요청의 작업 기록을 더해 보니 14초가 나온다. 시간을 잘못 잰 걸까? 가상의 요청 한 건을 펼쳐 보면 두 측정값이 모두 맞을 수 있다.</p>
+<h2>같은 4초가 두 줄에 들어 있다</h2>
+<p>이 예제의 시계는 하나다. 업로드 버튼을 누른 때를 0초로 두고, 각 구간은 시작 시점부터 종료 시점 직전까지로 잡는다. 접수부터 완료 표시까지는 따로 측정했고, 그 안에서 아래 세 작업의 시작과 끝을 기록했다.</p>
+<div class="table-scroll"><table><thead><tr><th>기록한 작업</th><th>시작</th><th>종료</th><th>지속 시간</th></tr></thead><tbody><tr><td>전단 글자 인식</td><td>0초</td><td>7초</td><td>7초</td></tr><tr><td>사진 영역 추출</td><td>2초</td><td>6초</td><td>4초</td></tr><tr><td>행사 목록 등록</td><td>9초</td><td>12초</td><td>3초</td></tr></tbody></table></div>
+<p>작업 세 줄을 더하면 7 + 4 + 3 = 14초다. 사진 추출이 진행된 2초부터 6초까지는 글자 인식도 계속되고 있었다. 한 장의 전단을 처리하면서 두 작업에 각각 몇 초가 걸렸는지 합산한 값이므로, 겹친 4초가 두 번 들어간다. 이 합계는 작업별 <strong>지속 시간</strong>을 더한 것이고, CPU나 GPU가 실제로 연산한 시간이나 청구 금액은 이 기록만으로 알 수 없다.</p>
+<p>전단을 올린 직원의 시계로 같은 기록을 읽어 보자. 세 작업 중 하나라도 기록된 구간은 0초부터 7초까지, 그리고 9초부터 12초까지다. 겹친 시간을 한 번만 세면 10초다. 두 구간 사이의 2초까지 포함한 <strong>요청의 경과 시간</strong>은 12초다. 이 예에서는 작업 합계에서 중복된 4초를 빼고 기록이 비어 있는 2초를 더하면 직원이 기다린 시간과 맞는다.</p>
+<h2>안쪽 작업을 줄였는데 완료 시각은 그대로다</h2>
+<p>아래 코드는 시작 시각 순서로 구간을 훑는다. 다음 구간이 앞 구간과 겹치면 두 종료 시점 중 더 늦은 쪽을 남긴다. 글자 인식이 7초까지 이어지는데 그 안의 사진 추출이 6초에 끝났다고 해서, 합친 구간까지 6초로 줄어들지는 않는다.</p>
+<pre><code class="language-python">steps = [(0, 7), (2, 6), (9, 12)]
+request, response = 0, 12
+
+def measure(intervals):
+    merged = []
+    for start, end in sorted(intervals):
+        if not request &lt;= start &lt;= end &lt;= response:
+            raise ValueError(&quot;요청 범위 밖의 구간&quot;)
+        if merged and start &lt;= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    total = sum(end - start for start, end in intervals)
+    covered = sum(end - start for start, end in merged)
+    return total, covered, response - request
+
+print(measure(steps))
+print(measure([(0, 7), (2, 4), (9, 12)]))</code></pre>
+<p>첫 출력은 <code>(14, 10, 12)</code>다. 차례로 작업 지속 시간의 합, 적어도 하나의 작업이 기록된 시간, 요청에서 응답까지의 시간이다. 두 번째 계산에서는 사진 추출만 2초 일찍 끝내고 다른 시작·종료 시각은 그대로 뒀다. 출력은 <code>(12, 10, 12)</code>다. 작업 시간 합계는 줄었지만 직원은 여전히 12초를 기다린다. 실제 서비스에서 사진 추출을 바꾸면 다음 작업의 시작도 당겨질 수 있다. 그 효과는 변경 후 요청을 다시 측정해야 알 수 있다.</p>
+<p>실제 기록에서 이런 계산을 하려면 같은 요청의 구간을 먼저 모으고, 어떤 구간을 셀지 정한다. OpenTelemetry에서는 작업 단위를 스팬(span)으로 표현하며 시작·종료 시각을 기록한다. 요청 전체를 감싼 상위 스팬까지 세부 작업에 섞으면, 이 사례의 2초 공백도 전부 덮인다. 상위 스팬은 요청의 경계를 잡는 데 쓰고, 세부 작업의 기록 범위는 따로 계산해야 한다. PostgreSQL로 구간을 관리한다면 겹친 범위의 합집합을 구하는 <code>range_agg</code>가 같은 계산에 쓰일 수 있다.</p>
+<h2>운영자가 다음으로 확인할 2초</h2>
+<p>직원이 “등록 완료가 늦다”고 말할 때 보고 싶은 수치는 버튼을 누른 순간부터 완료를 본 순간까지다. 서버의 요청 수신과 응답 송신만 기록했다면 그 값에는 업로드 전송이나 화면 갱신 시간이 빠질 수 있다. 전단 한 장을 골라 직원 화면과 서버에서 각각 어디를 시작과 끝으로 삼았는지 먼저 맞춰 보자. 여러 서버의 시각을 섞는 경우에는 같은 시간축에서 비교할 수 있는지도 확인한다.</p>
+<p>반면 이 기록의 7초부터 9초까지를 무조건 ‘대기열 2초’라고 보고하면 원인까지 지어내게 된다. 확인한 사실은 선택한 세 작업 중 어느 것도 그때 기록되지 않았다는 것뿐이다. 다음 전단을 처리할 때 등록 요청을 대기열에 넣은 시각과 작업자가 꺼낸 시각을 남기면 실제 대기를 구분할 수 있다. 그 사이에 기록하지 않은 변환 단계가 있었다면 그 단계의 시작과 끝도 남긴다.</p>
+<p>같은 전단에서 나온 14초와 12초는 서로 다른 질문의 답이다. 업무 개선 회의에서 두 값을 한 칸에 넣으면 사진 추출을 개선한 사람과 화면이 여전히 느리다는 직원 가운데 누군가가 틀린 것처럼 보인다. 요청의 경과 시간은 사용자 쪽에, 작업별 구간은 운영 기록에 남겨 두면 두 사람이 같은 전단을 놓고 어떤 구간을 다시 측정할지 정할 수 있다.</p>
+<h2>참고 자료</h2>
+<ul><li><a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry의 트레이스와 스팬 시간 기록</a></li><li><a href="https://www.postgresql.org/docs/current/functions-aggregate.html">PostgreSQL 집계 함수 문서의 range_agg</a></li></ul>
+            </div>
+            <aside class="panel-card" style="padding:24px;margin-top:40px;" aria-label="AX 실무 읽기 안내">
+                <span class="dx-kicker">AI · AX / NEXT STEP</span>
+                <h2 style="font-size:22px;margin:12px 0;">도구에서 업무 전환으로</h2>
+                <p style="color:var(--muted);line-height:1.7;">이 글의 주제를 업무 설계, 지식 관리, 자동화, 검증과 연결해 보세요. 특정 도구에 한정되지 않는 읽기 경로를 정리했습니다.</p>
+                <a class="btn-ghost" href="/blog/ax/">AX 실무 가이드 보기 →</a>
+            </aside>
+            <nav class="spec-list" style="margin-top:64px;" aria-label="Post navigation">
+                <a id="prev-post" href="/blog/posts/when-a-rolling-wheel-draws-a-loop/" class="spec-row" style="text-decoration:none;"><span class="k">← PREV</span><span>바닥을 찍던 점이 고리를 그릴 때, Three.js로 굴리는 바퀴</span></a>
+                <a id="next-post" href="/blog/posts/drawing-seven-shadows-with-one-light-angle/" class="spec-row" style="text-decoration:none;"><span>해를 낮추면 일곱 줄이 길어진다, Three.js로 그리는 그림자 악보</span><span class="k">NEXT →</span></a>
+            </nav>
+        </article>
+    </main>
+    <!-- SHARED_FOOTER_START -->
+<footer class="dx-footer">
+    <a href="/"><img src="/dexa_logo_light.svg" alt="DEXA" width="145" height="46" loading="lazy"></a>
+    <div class="footer-links">
+      <h4>Sitemap</h4>
+      <a href="/#works">Works</a><a href="/#portfolio">Exhibitions</a><a href="/#devlab">Dev Lab</a>
+      <a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#solutions">Education &amp; AX</a><a href="/#contact">Contact</a>
+    </div>
+    <div class="footer-legal">
+      <h4>Legal</h4>
+      <p class="dx-footer-note">© 2026 DEXA. All rights reserved.</p>
+    </div>
+  </footer>
+    <!-- SHARED_FOOTER_END -->
+    <script src="/blog/blog.js"></script>
+</body>
+</html>

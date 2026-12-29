@@ -29,6 +29,25 @@
     ]
   },
   {
+    "slug": "how-fourteen-seconds-of-ai-work-fit-into-twelve",
+    "file": "_built/how-fourteen-seconds-of-ai-work-fit-into-twelve.md",
+    "title": "AI가 전단 한 장을 12초 만에 처리했는데 작업 시간 합계는 왜 14초일까?",
+    "description": "전단에서 글자를 읽는 동안 사진 추출이 시작돼 두 작업의 실행 시간이 겹칩니다. 세 작업의 시작과 끝을 한 시간축에 놓고, 작업 시간 합계와 사용자가 기다린 시간, 기록이 비어 있는 시간을 직접 계산합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "observability",
+      "automation",
+      "work-design"
+    ],
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "thumbnail": "images/how-fourteen-seconds-of-ai-work-fit-into-twelve-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "when-a-rolling-wheel-draws-a-loop",
     "file": "_built/when-a-rolling-wheel-draws-a-loop.md",
     "title": "바닥을 찍던 점이 고리를 그릴 때, Three.js로 굴리는 바퀴",
