@@ -9,9 +9,9 @@ const html = fs.readFileSync(path.join(root, 'works/index.html'), 'utf8');
 const catalogContext = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'works/works.js'), 'utf8'), catalogContext);
 const videos = new Map(catalogContext.window.PORTFOLIO.works.map(work => [work.id, work.video]));
-const entries = ['ink-breath', 'gyeol', 'sand-pendulum', 'breath-beneath-the-tide', 'nakhwa', 'gyeong', 'joinery', 'full-house', 'resolution-of-shade', 'the-habit-of-a-path', 'interstice-ink', 'the-length-of-neighbourhood', 'residual-stress', 'while-crossing-the-seasons', 'seoul-in-the-making', 'seoul-underside', 'four-days-the-forest-walked', 'seoul-after-the-signs', 'when-we-sang'];
+const entries = ['ink-breath', 'gyeol', 'sand-pendulum', 'breath-beneath-the-tide', 'nakhwa', 'gyeong', 'joinery', 'full-house', 'resolution-of-shade', 'the-habit-of-a-path', 'interstice-ink', 'the-length-of-neighbourhood', 'residual-stress', 'while-crossing-the-seasons', 'seoul-in-the-making', 'seoul-underside', 'four-days-the-forest-walked', 'when-we-sang'];
 
-test('a crawler receives all nineteen collection entries and usable video links without running JavaScript', () => {
+test('a crawler receives all eighteen collection entries and usable video links without running JavaScript', () => {
   const collection = html.match(/<div id="work-grid"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
   assert.deepEqual([...collection.matchAll(/data-work="([^"]+)"/g)].map(match => match[1]), entries);
   for (const id of entries) {
@@ -56,16 +56,16 @@ test('search and social metadata describe the real gallery and its canonical pre
   assert.ok(fs.existsSync(path.join(root, new URL(content('og:image')).pathname)));
 });
 
-test('collection structured data preserves nineteen entries and nineteen distinct films without a self-referencing series', () => {
+test('collection structured data preserves eighteen entries and eighteen distinct films without a self-referencing series', () => {
   const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
   const graph = scripts.flatMap(value => value['@graph'] || [value]);
   const collection = graph.find(value => value['@type'] === 'CollectionPage');
   assert.ok(collection, 'gallery must have CollectionPage structured data');
   assert.equal(collection.url, 'https://dexa.art/works/');
   assert.equal(collection.inLanguage, 'ko-KR');
-  assert.equal(collection.mainEntity.numberOfItems, 19);
+  assert.equal(collection.mainEntity.numberOfItems, 18);
   const items = collection.mainEntity.itemListElement;
-  assert.deepEqual(items.map(value => value.position), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
+  assert.deepEqual(items.map(value => value.position), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]);
   assert.equal(items[7].item.url, 'https://dexa.art/works/full-house/');
   assert.equal(items[7].item.alternateName, 'Full House');
   assert.equal(items[8].item.url, 'https://dexa.art/works/resolution-of-shade/');
@@ -90,11 +90,10 @@ test('collection structured data preserves nineteen entries and nineteen distinc
   assert.deepEqual(items.slice(15).map(({ item }) => [item.url, item.name, item.alternateName]), [
     ['https://dexa.art/works/seoul-underside/', '서울의 뒷면', 'The Underside of Seoul'],
     ['https://dexa.art/works/four-days-the-forest-walked/', '숲이 걸은 나흘', 'Four Days the Forest Walked'],
-    ['https://dexa.art/works/seoul-after-the-signs/', '서울식당가', 'Seoul, After the Signs'],
     ['https://dexa.art/works/when-we-sang/', '우리가 노래하던 날', 'When We Sang']
   ]);
   const films = items.flatMap(value => [value.item, ...(value.item.hasPart || [])]);
-  assert.equal(new Set(films.map(film => film.url)).size, 19);
+  assert.equal(new Set(films.map(film => film.url)).size, 18);
   assert.ok(films.every(film => film.image.startsWith('https://dexa.art/works/assets/posters/')));
   assert.ok(films.every(film => film.creator['@id'] === 'https://dexa.art/works/#artist'));
   assert.ok(films.every(film => !film.hasPart?.some(part => part['@id'] === film['@id'])));

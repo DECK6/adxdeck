@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 
 const file = name => new URL('../' + name.replace(/^\//, ''), import.meta.url);
@@ -15,6 +15,14 @@ const escape = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 const route = (id, en) => '/works/' + id + (en ? '/en/' : '/');
 const attr = (html, name) => html.match(new RegExp('<meta (?:name|property)="' + name + '" content="([^"]*)"'))?.[1];
 const locale = en => en ? 'en' : 'ko';
+
+test('only listed works have public detail pages in either language', () => {
+  const published = readdirSync(file('works/'), { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && [false, true].some(en =>
+      existsSync(file(route(entry.name, en) + 'index.html'))))
+    .map(entry => entry.name);
+  assert.deepEqual(published.sort(), [...order, ...projectRoutes].sort());
+});
 
 test('a crawler gets the correct URL, artwork title and distinct cover in every static language page', () => {
   const images = new Set();
@@ -61,7 +69,7 @@ test('a crawler gets the correct URL, artwork title and distinct cover in every 
       assert.ok(html.includes('src="/works/share.js?v='),url);
     }
   }
-  assert.equal(images.size,28);
+  assert.equal(images.size,27);
 });
 
 test('a portrait JPEG with camera rotation has the same displayed dimensions in the page and its share preview', () => {
@@ -118,7 +126,7 @@ test('each film page keeps its media, controls, localized artist statement, cred
   }
 });
 
-test('sitemap includes all 56 localized work canonical URLs once', () => {
+test('sitemap includes all 54 localized work canonical URLs once', () => {
   const xml = read('sitemap.xml');
   for (const id of [...order, ...projectRoutes]) for (const en of [false,true]) {
     const url='https://dexa.art'+route(id,en);

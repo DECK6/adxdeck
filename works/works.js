@@ -19,7 +19,6 @@ window.PORTFOLIO = {
     "seoul-in-the-making",
     "seoul-underside",
     "four-days-the-forest-walked",
-    "seoul-after-the-signs",
     "when-we-sang"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
@@ -581,38 +580,6 @@ window.PORTFOLIO = {
         "https://www.instagram.com/dexaart/reel/DhjbAAjyFec/",
         "https://www.linkedin.com/feed/update/urn:li:activity:7543843378732613632/",
         "https://www.threads.com/@dexaart/post/DhjbDuJjT4s"
-      ]
-    },
-    {
-      "id": "seoul-after-the-signs",
-      "title": "서울식당가",
-      "subtitle": "스물다섯 구가 함께 쓰는 글자",
-      "titleEn": "Seoul, After the Signs",
-      "year": 2026,
-      "group": "individual",
-      "caption": "서울의 스물다섯 구가 함께 쓰는 글자에 불이 들어온다. 식당의 불빛이 꺼진 두 글자를 다시 읽게 한다.",
-      "description": {
-        "ko": "‘분’이 들어간 식당이 열아홉 곳 늘어난 달, ‘분’의 불이 꺼졌다.\n\n가게 문을 열며 저마다 고른 이름들로 서울이라는 이름을 얼마나 오래 켜 둘 수 있을까. 나는 2010년 서울에서 허가를 받은 일반음식점 11,289곳의 이름으로 거리를 만들었다. 그해에 출발한 가게들만 2025년 12월까지 따라갔다.\n\n매달 말, 인허가 기록을 따라 그달에 남아 있는 가게의 이름을 한 글자씩 풀었다. 스물다섯 구 모두에서 적어도 한 집의 이름에 들어 있는 글자에만 불을 준다. 이 거리에서 ‘서’와 ‘울’은 서로 다른 간판에서 와도 함께 서울을 쓸 수 있다.\n\n2010년 10월, ‘분’ 한 글자를 밝히는 데 102개의 이름이 모였다. 다음 달에는 121개가 모였는데 서대문구에서 그 글자가 보이지 않았다.\n\n12월에 ‘분’이 돌아왔을 때 나는 아래로 젖혀진 유리관을 그대로 두고 그 위에 새 관을 달았다. 두 번째 관마저 내려온 뒤부터는 다른 글자가 떨어질 때마다 두 틀이 0.32초 간격으로 울린다. 한 달 동안 비어 있던 자리가 몇 년씩 다른 글자들이 사라지는 소리에 끼어든다.\n\n마지막에 ‘식당’의 불빛이 젖은 함석지붕을 건너 오래전에 식은 두 유리관을 스친다. 식당의 주소를 적을 때면 서울이 맨 앞에 오고 가게 이름은 맨 끝에 온다. 이 거리의 마지막 몇 초 동안은 식당이 서울에 이름을 돌려준다.",
-        "en": "The month nineteen more restaurants carried the syllable 분 in their names, its light went out.\n\nHow long could the names people chose for their restaurants keep the name of a city lit? I built a street from the names of 11,289 restaurants licensed in Seoul in 2010. I followed that same group through December 2025.\n\nAt the end of each month I took apart the names still on the books, syllable by syllable. A neon sign lights up only if at least one restaurant in every one of Seoul’s twenty-five districts shares that syllable. Here, 서 and 울 can spell 서울, Seoul, without ever sharing a sign.\n\nIn October 2010, 102 names lit up 분. In November there were 121, yet none of them were in Seodaemun District.\n\nWhen 분 came back in December, I left the first glass tube hanging below its frame and fitted a new one above it. Once the second tube fell, every other letter that dropped set both frames ringing, 0.32 seconds apart. For years, a single missing month can be heard in the sound of other letters falling.\n\nIn the final seconds the light from 식당, “restaurant,” glances off a wet tin roof and brushes two cold tubes. In a Korean address, Seoul comes first and the restaurant’s name comes last. Here, for a moment, the restaurant gives the city its name back."
-      },
-      "poster": "/works/assets/posters/seoul-after-the-signs.jpg",
-      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261229-noosphere/seoul-after-the-signs.mp4",
-      "resolution": [
-        3840,
-        2160
-      ],
-      "fps": 50,
-      "duration": 450,
-      "sound": true,
-      "loop": true,
-      "credit": "구상·연출·프로그래밍·음악 육대근(DECK) · Ableton Live · Blender · Three.js · Metal · 서울특별시 일반음식점 인허가 자료",
-      "subtitleEn": "Letters Shared by Twenty-Five Districts",
-      "captionEn": "A neon letter lights up only when it appears in restaurant names in all 25 districts of Seoul. As the signs go dark, the city’s name survives in borrowed light.",
-      "creditEn": "Concept, direction, programming and music by DECK · Ableton Live · Blender · Three.js · Metal · Restaurant licensing records from the Seoul Metropolitan Government",
-      "social": [
-        "https://www.instagram.com/dexaart/reel/DhjvsJKyGvC/",
-        "https://www.linkedin.com/feed/update/urn:li:activity:7543888631837540353/",
-        "https://www.threads.com/@dexaart/post/DhjvsIRE-0S"
       ]
     },
     {
