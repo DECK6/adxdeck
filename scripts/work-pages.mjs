@@ -9,6 +9,27 @@ export function workPath(item, en = false) {
   return `/works/${slug}/${en ? 'en/' : ''}`;
 }
 
+// Some cameras store pixels in landscape order and rotate them for display.
+// Read only the orientation tag in the primary TIFF directory of this APP1 segment.
+function swapsAxes(segment) {
+  if (segment.length < 16 || segment.toString('latin1', 0, 6) !== 'Exif\0\0') return false;
+  const tiff = segment.subarray(6);
+  const order = tiff.toString('latin1', 0, 2);
+  if (order !== 'II' && order !== 'MM') return false;
+  const u16 = i => order === 'II' ? tiff.readUInt16LE(i) : tiff.readUInt16BE(i);
+  const u32 = i => order === 'II' ? tiff.readUInt32LE(i) : tiff.readUInt32BE(i);
+  if (u16(2) !== 42) return false;
+  const directory = u32(4);
+  if (directory < 8 || directory + 2 > tiff.length) return false;
+  const count = u16(directory);
+  for (let n = 0, at = directory + 2; n < count && at + 12 <= tiff.length; n++, at += 12) {
+    if (u16(at) !== 0x0112 || u16(at + 2) !== 3 || u32(at + 4) !== 1) continue;
+    const orientation = u16(at + 8);
+    return orientation >= 5 && orientation <= 8;
+  }
+  return false;
+}
+
 // Read the published still's actual dimensions. Original film resolution may differ.
 export function stillInfo(src) {
   const data = fs.readFileSync(new URL('..' + src, import.meta.url));
@@ -16,13 +37,17 @@ export function stillInfo(src) {
     return { type:'image/png', width:data.readUInt32BE(16), height:data.readUInt32BE(20) };
   }
   if (data.readUInt16BE(0) === 0xffd8) {
+    let rotated = false;
     for (let i = 2; i + 8 < data.length && data[i] === 0xff;) {
       const marker = data[i + 1];
       if ([0xc0,0xc1,0xc2].includes(marker)) {
-        return { type:'image/jpeg', height:data.readUInt16BE(i + 5), width:data.readUInt16BE(i + 7) };
+        const height = data.readUInt16BE(i + 5);
+        const width = data.readUInt16BE(i + 7);
+        return { type:'image/jpeg', width:rotated ? height : width, height:rotated ? width : height };
       }
       const length = data.readUInt16BE(i + 2);
-      if (length < 2 || marker === 0xda) break;
+      if (length < 2 || i + 2 + length > data.length || marker === 0xda) break;
+      if (marker === 0xe1 && swapsAxes(data.subarray(i + 4, i + 2 + length))) rotated = true;
       i += length + 2;
     }
   }

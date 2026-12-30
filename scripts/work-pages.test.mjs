@@ -64,6 +64,15 @@ test('a crawler gets the correct URL, artwork title and distinct cover in every 
   assert.equal(images.size,28);
 });
 
+test('a portrait JPEG with camera rotation has the same displayed dimensions in the page and its share preview', () => {
+  for (const en of [false,true]) {
+    const html = read(route('christmas-at-the-incinerator',en) + 'index.html');
+    assert.equal(attr(html, 'og:image:width'), '3024');
+    assert.equal(attr(html, 'og:image:height'), '4032');
+    assert.match(html, /<img src="\/christmas_b39\.jpg" width="3024" height="4032"/);
+  }
+});
+
 test('both homes and the gallery lead directly to the same pages without modal interceptors', () => {
   for (const f of ['index.html','en/index.html','works/index.html']) {
     const html = read(f);
