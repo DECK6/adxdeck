@@ -19,7 +19,8 @@ window.PORTFOLIO = {
     "seoul-in-the-making",
     "seoul-underside",
     "four-days-the-forest-walked",
-    "seoul-after-the-signs"
+    "seoul-after-the-signs",
+    "when-we-sang"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
   "artist": {
@@ -524,6 +525,33 @@ window.PORTFOLIO = {
       "subtitleEn": "Letters Shared by Twenty-Five Districts",
       "captionEn": "A neon letter lights up only when it appears in restaurant names in all 25 districts of Seoul. As the signs go dark, the city’s name survives in borrowed light.",
       "creditEn": "Concept, direction, programming and music by DECK · Ableton Live · Blender · Three.js · Metal · Restaurant licensing records from the Seoul Metropolitan Government"
+    },
+    {
+      "id": "when-we-sang",
+      "title": "우리가 노래하던 날",
+      "subtitle": "",
+      "titleEn": "When We Sang",
+      "year": 2026,
+      "group": "individual",
+      "caption": "한 해는 5,483마리였고, 제가 가장 또렷이 기억하는 하루는 세 마리였습니다. 저는 그 세 마리에게 한 해를 불러 모으는 일을 맡겼습니다.",
+      "description": {
+        "ko": "연말에 재즈블렌드 공연의 무대 영상을 만들면서 마음속으로 몇 번이고 객석에 앉아 보았습니다. 저 자리에서는 어떻게 보일까.\n\n공연 날에는 저도 무대에 올라 함께 노래했습니다.\n\n한 해 동안 언제 가장 살아 있다고 느꼈느냐는 질문을 받았습니다. 아무래도 그때였던 것 같습니다. 여러 사람의 목소리 사이에 제 목소리도 함께 있던 그 순간이요.\n\n잊어버릴까 봐 유난히 많이 적어 둔 해였습니다. 그렇게 쌓인 기록만 보고도 그날을 알아볼 수 있을까 궁금했습니다.\n\n1월 1일부터 12월 29일까지의 대화와 작업 기록을 여섯 곳에서 모았습니다. 하루를 10분씩 나누고 AI와 주고받은 말이 남은 칸마다 바다 위에 새를 한 마리씩 띄웠습니다. 대화가 비어 있어도 수업 일지가 남은 날에는 물속에서 푸른빛이 올라옵니다.\n\n공연이 잡혀 있던 12월 18일에는 아침에 남은 메시지 다섯 개가 세 칸에 걸쳐 있었습니다.\n\n한 해는 5,483마리였고, 제가 가장 또렷이 기억하는 하루는 세 마리였습니다.\n\n저는 그 세 마리에게 한 해를 불러 모으는 일을 맡겼습니다.\n\n그날 아침 메시지 사이의 시간 간격을 줄여 물 위에 옮겼습니다. 첫 파문이 다 잦아들고 나서야 두 번째가 번집니다. 뒤이어 물결 셋이 서로 포개집니다. 저마다 다른 박자로 날던 수천 마리가 잠시 한 마리의 커다란 새가 되어 날갯짓합니다.\n\n저 날개를 이루고 있는 작은 새에게도 이 커다란 새가 보일까요?\n\n카메라가 무리 속으로 들어갑니다. 큰 새가 시야에서 사라지고 바로 옆에서 날개를 펴는 새가 보입니다.\n\n합창을 하다 잠시 숨을 고르면 조금 전까지 제가 부르던 노래가 옆에서 들려옵니다.\n\n그 짧은 동안, 무대 위에도 객석 한 자리가 생깁니다.",
+        "en": "While making the projections for Jazz Blend’s year-end concert, I kept taking a seat in the audience in my mind. How would it look from there?\n\nOn the day of the concert, I went up on stage and sang, too.\n\nSomeone asked me when I’d felt most alive this year. I think it was then, when I could hear my own voice among so many others.\n\nI wrote more down than usual this year, afraid I might forget. I wondered if I could pick out that day from the records alone.\n\nI gathered conversations and work logs from six places, from January 1 to December 29. I divided each day into ten-minute intervals. For every interval that held an exchange with AI, I set one bird in flight over the sea. On days when a teaching log survives, blue light rises from the water, even if the conversations fall silent.\n\nOn December 18, the date of the concert, five messages from that morning fell into three intervals.\n\nThe year came to 5,483 birds. The day I remember most clearly came to three.\n\nI asked those three to call the whole year together.\n\nI shortened the pauses between the five messages and set them on the water. The first ripple dies away before the second begins. Three more follow, overlapping. Thousands of birds, each beating its wings in its own time, briefly take flight as one enormous bird.\n\nCan a little bird in that wing see the great bird it belongs to?\n\nThe camera moves into the flock. The great bird slips out of sight. Right beside me, a bird opens its wings.\n\nWhen I pause for breath in a choir, I hear the song I was just singing coming from the person next to me.\n\nFor that brief moment, there’s a seat in the audience, right there on stage."
+      },
+      "poster": "/works/assets/posters/when-we-sang.jpg",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261230-when-we-sang/when-we-sang.mp4",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 24,
+      "duration": 120,
+      "sound": true,
+      "loop": false,
+      "credit": "구상·연출·프로그래밍·음악 육대근(DECK) · Ableton Live · Blender · Three.js · Metal · 작가의 2026년 대화와 작업 기록",
+      "subtitleEn": "",
+      "captionEn": "The year came to 5,483 birds. The day I remember most clearly came to three. I asked those three to call the whole year together.",
+      "creditEn": "Concept, direction, programming and music by DECK · Ableton Live · Blender · Three.js · Metal · From the artist’s 2026 conversation and work logs"
     }
   ],
   "series": []
