@@ -19,8 +19,8 @@ test('both homepages expose the ordered Works catalog with localized permanent l
     const route = file.startsWith('en/') ? '/works/?lang=en' : '/works/';
     assert.ok(html.includes('href="' + route + '"'), file);
     for (const [link, id] of entries) {
-      assert.ok(link.includes('href="' + route + '#work=' + id + '"'), file + ' ' + id);
-      assert.ok(link.includes('data-open="' + id + '"'), file + ' ' + id);
+      assert.ok(link.includes('href="' + filmPath(id, file.startsWith('en/')) + '"'), file + ' ' + id);
+      assert.doesNotMatch(link, /data-open=/);
     }
   }
 });
@@ -38,7 +38,7 @@ test('the studio opens with the featured film and gives the lab and blog first-l
     const positions = sections.map(id => html.indexOf('id="' + id + '"'));
     assert.ok(positions.every((n,i) => n >= 0 && (!i || n > positions[i - 1])), file + ' ' + positions);
     const hero = html.slice(positions[0], positions[1]);
-    assert.ok(hero.includes('data-open="' + catalog.featured + '"'));
+    assert.ok(hero.includes('href="' + filmPath(catalog.featured, file.startsWith('en/')) + '"'));
     const video = hero.match(/<video\b[^>]*>/)?.[0] || '';
     for (const attribute of ['muted', 'playsinline', 'loop', 'preload="none"', 'poster="/works/assets/posters/ink-breath.jpg"']) {
       assert.ok(video.includes(attribute), file + ' ' + attribute);
@@ -47,7 +47,7 @@ test('the studio opens with the featured film and gives the lab and blog first-l
     const preview = video.match(/data-preview="(\/works\/[^"]+\.mp4)(?:\?[^"]+)?"/)?.[1];
     assert.ok(preview && fs.statSync(path.join(root, preview)).size < 4000000, 'local muted preview for ' + file);
     assert.ok(hero.includes('id="preview-toggle"'));
-    assert.ok(html.includes('id="viewer"') && html.includes('src="/works/app.js?v='));
+    assert.ok(!html.includes('id="viewer"') && html.includes('src="/works/app.js?v='));
     assert.doesNotMatch(html, /src="(?:\/?script\.js|.*?p5\.min\.js|\/?hero-art\.js)/);
     for (const id of ['studio','solutions','intro','research','work']) assert.ok(html.includes('id="' + id + '"'), id);
     assert.deepEqual([...html.matchAll(/data-project="([^"]+)"/g)].map(m => m[1]), projectIds);
@@ -116,24 +116,14 @@ for (const [id, file, frames, clock] of loopEditions) {
     assert.doesNotMatch(work.description.ko, /한 방향으로|지워지지 않고|60초의 입자/);
     assert.doesNotMatch(work.description.en, /in one direction/);
     const card = read('works/index.html').split('data-work="' + id + '"')[1].split('</article>')[0];
-    assert.ok(card.includes(clock) && card.includes(url) && card.includes('Sound · Loop'));
+    assert.ok(card.includes(clock) && card.includes(filmPath(id, false)) && card.includes('Sound · Loop'));
     for (const [search, home, repeat] of [['', 'index.html', '심리스 루프'], ['?lang=en', 'en/index.html', 'Seamless loop']]) {
       const homeCard = read(home).split('data-home-film="' + id + '"')[1].split('</a>')[0];
-      assert.ok(homeCard.includes(clock), home);
-      const page = galleryHarness('#work=' + id, search);
-      const video = page.element('#viewer-video');
-      assert.equal(video.loop, true);
-      assert.equal(video.muted, false);
-      assert.equal(video.playCount, 0);
-      assert.equal(page.element('#viewer-video-source').src, url);
-      assert.equal(page.element('#download-preview').href, url);
-      const specs = page.element('#viewer-specs').innerHTML;
-      assert.ok(specs.includes(clock) && specs.includes(repeat));
-      page.open('breath-beneath-the-tide');
-      assert.equal(video.loop, false);
-      page.open(id);
-      assert.equal(video.loop, true);
-      assert.equal(page.element('#viewer-video-source').src, url);
+      const page = readFilm(id, Boolean(search));
+      assert.equal(page.loop, true);
+      assert.equal(page.source, url);
+      assert.equal(page.download, url);
+      assert.ok(page.specs.includes(clock) && page.specs.includes(repeat));
     }
   });
 }
@@ -167,110 +157,63 @@ test('existing portfolios remain directly visible below the featured films in bo
   }
 });
 
-function galleryHarness(hash = '', search = '') {
-  const elements = new Map();
-  const handlers = new Map();
-  const nodes = [];
-  const element = selector => {
-    if (!elements.has(selector)) elements.set(selector, {
-      innerHTML: '', textContent: '', hidden: false, open: false, playCount: 0, loadCount: 0, pauseCount: 0,
-      attributes: {}, dataset: {}, style: {}, currentTime: 0,
-      setAttribute(name, value) { this.attributes[name] = value; },
-      getAttribute(name) { return this.attributes[name]; },
-      removeAttribute(name) { delete this.attributes[name]; },
-      pause() { this.pauseCount++; }, load() { this.loadCount++; },
-      play() { this.playCount++; return Promise.resolve(); },
-      showModal() { this.open = true; },
-      close() { this.open = false; handlers.get(`${selector}:close`)?.(); },
-      addEventListener(name, callback) { handlers.set(`${selector}:${name}`, callback); }
-    });
-    return elements.get(selector);
-  };
-  const html = read('works/index.html');
-  for (const [outerHTML, id] of html.matchAll(/<div class="work-socials" data-film-socials="([^"]+)">[\s\S]*?<\/div>/g)) {
-    nodes.push({ attributes: { 'data-film-socials': id }, dataset: { filmSocials: id }, outerHTML });
-  }
-  for (const match of html.matchAll(/<[a-z][\w-]*\b([^>]*\bdata-(?:copy|page-language|language|filter|project-count)[^>]*)>/g)) {
-    const attributes = Object.fromEntries([...match[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(m => [m[1], m[2]]));
-    const key = attributes.id ? `#${attributes.id}` : match[0];
-    const node = element(key);
-    node.attributes = attributes;
-    node.dataset = Object.fromEntries(Object.entries(attributes).filter(([name]) => name.startsWith('data-')).map(([name, value]) => [name.slice(5).replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), value]));
-    nodes.push(node);
-  }
-  element('#project-grid').innerHTML = html.match(/<div id="project-grid"[^>]*>([\s\S]*?)<\/div>\s*<template id="projects-en">/)[1];
-  element('#projects-en').innerHTML = html.match(/<template id="projects-en">([\s\S]*?)<\/template>/)[1];
-  element('script[type="application/ld+json"]').textContent = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
-  const location = { hash, search, pathname: '/works/' };
-  const document = {
-    documentElement: { lang: 'ko' }, title: html.match(/<title>(.*?)<\/title>/)[1],
-    querySelector: element,
-    querySelectorAll(selector) {
-      const attribute = selector.match(/^\[([^\]]+)\]$/)?.[1];
-      return attribute ? nodes.filter(node => attribute in node.attributes) : [];
-    },
-    activeElement: null, body: { classList: { add() {}, remove() {} } },
-    addEventListener(name, callback) { handlers.set(`document:${name}`, callback); }
-  };
-  const sandbox = {
-    window: { PORTFOLIO: catalog, addEventListener(name, callback) { handlers.set(`window:${name}`, callback); } }, URLSearchParams, location, document,
-    history: { replaceState(_state, _title, url) {
-      const next = new URL(url, `http://localhost${location.pathname}${location.search}${location.hash}`);
-      Object.assign(location, { pathname: next.pathname, search: next.search, hash: next.hash });
-    } }
-  };
-  vm.runInNewContext(read('works/app.js'), sandbox);
-  const click = (selector, dataset) => handlers.get('document:click')({ target: { closest: query => query === selector ? { dataset } : null } });
+function filmPath(id, english) {
+  return '/works/' + id + (english ? '/en/' : '/');
+}
+
+// Assert what a visitor actually receives, independently of the template renderer.
+function readFilm(id, english = false) {
+  const html = read(filmPath(id, english) + 'index.html');
+  const text = value => value.replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');
+  const tag = html.match(/<video id="film"[^>]*>/)[0];
+  const notes = Object.fromEntries(Array.from(html.matchAll(/<p data-note="(\w+)"[^>]*>([\s\S]*?)<\/p>/g),
+    ([, lang, note]) => [lang, text(note)]));
+  const url = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+  assert.equal(url, 'https://dexa.art' + filmPath(id, english));
+  assert.doesNotMatch(tag, /\b(?:autoplay|muted)\b/);
+  assert.ok(html.includes('data-note="' + (english ? 'en" lang="en">' : 'ko" lang="ko">')));
   return {
-    element, location, document,
-    copy(key) { return nodes.find(node => node.dataset.copy === key); },
-    languageLink(locale) { return nodes.find(node => node.dataset.pageLanguage === locale); },
-    open(id) { click('[data-open]', { open: id }); },
-    descriptionLanguage(language) { click('[data-language]', { language }); },
-    filter(filter) { click('[data-filter]', { filter }); },
-    next() { handlers.get('#next-work:click')(); },
-    close() { handlers.get('#close-viewer:click')(); },
-    hash(value) { location.hash = value; handlers.get('window:hashchange')(); }
+    html, notes, description: notes[english ? 'en' : 'ko'],
+    title: text(html.match(/<h1 id="work-title">([^<]+)</)[1]),
+    subtitle: text(html.match(/<p class="subtitle">([^<]+)</)?.[1] || ''),
+    position: html.match(/<span class="position">([^<]+)</)[1],
+    specs: html.match(/<dl id="film-specs"[^>]*>(.*?)<\/dl>/)[1],
+    credits: text(html.match(/<aside class="credits">[\s\S]*?<p>([\s\S]*?)<\/p>/)[1]),
+    source: html.match(/<source src="([^"]+)" type="video\/mp4">/)[1],
+    poster: tag.match(/poster="([^"]+)"/)[1],
+    download: html.match(/href="([^"]+)" download="[^"]+-preview.mp4"/)[1],
+    image: html.match(/href="([^"]+)" download="[^"]+-still.jpg"/)[1],
+    aspectRatio: html.match(/style="--ratio:([^"]+)"/)[1],
+    loop: /\bloop\b/.test(tag),
+    next: html.match(/rel="next" href="([^"]+)"/)[1]
   };
 }
 
+function projectGrid(english) {
+  const markup = read('works/index.html');
+  return english ? markup.split('<template id="projects-en">')[1].split('</template>')[0]
+    : markup.split('id="project-grid"')[1].split('<template')[0];
+}
+
 test('the gallery replaces Yunseul and the whole seasonal series with the new ocean artwork', () => {
-  const page = galleryHarness();
-  const cards = [...page.element('#work-grid').innerHTML.matchAll(/data-work="([^"]+)"/g)].map(m => m[1]);
+  const cards = [...read('works/index.html').matchAll(/data-work="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(cards, ['ink-breath','gyeol','sand-pendulum','breath-beneath-the-tide','nakhwa','gyeong','joinery','full-house','resolution-of-shade','the-habit-of-a-path','interstice-ink','the-length-of-neighbourhood','residual-stress','while-crossing-the-seasons','seoul-in-the-making','seoul-underside','four-days-the-forest-walked','seoul-after-the-signs','when-we-sang']);
   for (const id of ['weave','yunseul','four-seasons','spring','summer','autumn','winter']) {
     assert.ok(!catalog.works.some(w=>w.id===id));
     assert.doesNotMatch(read('works/index.html'), new RegExp('data-work="'+id+'"'));
   }
   assert.doesNotMatch(read('works/index.html'), /data-filter="seasons"/);
-  page.open('breath-beneath-the-tide');
-  assert.equal(page.element('#viewer-title').textContent, '수면의 호흡');
-  assert.equal(page.element('#viewer-series').hidden, true);
-  assert.match(page.element('#viewer-specs').innerHTML, /6144 × 2048/);
-  assert.match(page.element('#viewer-specs').innerHTML, /01:30/);
-  assert.equal(page.element('#viewer-video').loop, false);
-  page.next();
-  assert.equal(page.element('#viewer-title').textContent, '낙화');
+  const ocean = readFilm('breath-beneath-the-tide');
+  assert.equal(ocean.title, '수면의 호흡');
+  assert.match(ocean.specs, /6144 × 2048.*01:30/);
+  assert.equal(ocean.loop, false);
+  assert.ok(ocean.source.endsWith('/breath-beneath-the-tide.mp4'));
+  assert.equal(ocean.next, '/works/nakhwa/');
 });
 
-test('ocean direct link waits for play and removed artwork direct links do not reopen retired films', () => {
-  const page = galleryHarness('#work=breath-beneath-the-tide');
-  assert.ok(page.element('#viewer-video-source').src.endsWith('/breath-beneath-the-tide.mp4'));
-  assert.equal(page.element('#viewer-video').playCount, 0);
-  for (const id of ['weave','yunseul','four-seasons','summer']) {
-    const retired=galleryHarness('#work='+id);
-    assert.equal(retired.element('#viewer').open, false);
-  }
-});
-
-test('the retired Weave film is absent from public pages, metadata and both language routes', () => {
+test('the retired Weave film is absent from public pages and metadata', () => {
   for (const file of ['works/index.html', 'works/works.js', 'index.html', 'en/index.html']) {
     assert.doesNotMatch(read(file), /weave\.(mp4|jpg)|#work=weave|직조|Elastic Relief/);
-  }
-  for (const search of ['', '?lang=en']) {
-    const page = galleryHarness('#work=weave', search);
-    assert.equal(page.element('#viewer').open, false);
-    assert.ok(!page.element('#viewer-video-source').src);
   }
 });
 
@@ -287,27 +230,23 @@ for (const film of [
 ]) {
   test(film.titles[1] + ' opens in both languages and the player adapts on navigation', () => {
     for (const [index, title] of film.titles.entries()) {
-      const page = galleryHarness('#work=' + film.id, index ? '?lang=en' : '');
-      const video = page.element('#viewer-video');
-      const source = page.element('#viewer-video-source').src;
-      assert.equal(page.element('#viewer').open, true);
-      assert.equal(page.element('#viewer-title').textContent, title);
-      if (film.subtitles) assert.equal(page.element('#viewer-subtitle').textContent, film.subtitles[index]);
-      assert.equal(page.element('#viewer-position').textContent, film.position);
+      const english = Boolean(index);
+      const page = readFilm(film.id, english);
+      const source = page.source;
+      assert.equal(page.title, title);
+      if (film.subtitles) assert.equal(page.subtitle, film.subtitles[index]);
+      assert.equal(page.position, film.position);
       assert.ok(source.endsWith('/' + film.id + '.mp4'));
-      assert.equal(page.element('#download-preview').href, source);
-      assert.equal(video.poster, '/works/assets/posters/' + film.id + '.jpg');
-      assert.equal(page.element('#download-poster').href, video.poster);
-      assert.equal(video.style.aspectRatio, '3840 / 2160');
-      assert.equal(video.playCount, 0);
-      assert.equal(video.loop, false);
-      assert.equal(video.muted, false);
-      assert.match(page.element('#viewer-specs').innerHTML, new RegExp('3840 × 2160.*' + (film.fps ?? 30) + ' fps.*' + film.time));
-      assert.match(page.element('#viewer-description').textContent, film.description[index]);
-      assert.match(page.element('#viewer-credits').textContent, film.credits);
-      page.next();
-      assert.equal(page.location.hash, '#work=' + film.next);
-      assert.equal(video.style.aspectRatio, film.aspect);
+      assert.equal(page.download, source);
+      assert.equal(page.poster, '/works/assets/posters/' + film.id + '.jpg');
+      assert.equal(page.image, page.poster);
+      assert.equal(page.aspectRatio, '3840 / 2160');
+      assert.equal(page.loop, false);
+      assert.match(page.specs, new RegExp('3840 × 2160.*' + (film.fps ?? 30) + ' fps.*' + film.time));
+      assert.match(page.description, film.description[index]);
+      assert.match(page.credits, film.credits);
+      assert.equal(page.next, filmPath(film.next, english));
+      assert.equal(readFilm(film.next, english).aspectRatio, film.aspect);
     }
   });
 }
@@ -326,28 +265,25 @@ test('The Length of Neighbourhood opens its complete bilingual loop and advances
     ['', 'index.html', '이웃의 길이', /서로의 곁을 얼마나 길게/, /가장 작은 공동의 풍경/, '심리스 루프'],
     ['?lang=en', 'en/index.html', 'The Length of Neighbourhood', /each other’s side/, /smallest landscape/, 'Seamless loop']
   ]) {
-    const page = galleryHarness('#work=' + id, search);
-    const video = page.element('#viewer-video');
-    assert.equal(page.element('#viewer-title').textContent, title);
-    assert.equal(page.element('#viewer-position').textContent, '12 / 19');
-    assert.match(page.element('#viewer-description').textContent, opening);
-    assert.match(page.element('#viewer-description').textContent, ending);
-    assert.match(page.element('#viewer-credits').textContent, /Ableton Live.*Blender.*Three\.js/);
-    const specs = page.element('#viewer-specs').innerHTML;
+    const english = Boolean(search);
+    const page = readFilm(id, english);
+    assert.equal(page.title, title);
+    assert.equal(page.position, '12 / 19');
+    assert.match(page.description, opening);
+    assert.match(page.description, ending);
+    assert.match(page.credits, /Ableton Live.*Blender.*Three\.js/);
+    const specs = page.specs;
     assert.match(specs, /6144 × 2048.*30 fps.*01:30/);
     assert.ok(specs.includes(loop));
-    assert.equal(video.style.aspectRatio, '6144 / 2048');
-    assert.equal(video.poster, '/works/assets/posters/' + id + '.jpg');
-    assert.equal(video.loop, true);
-    assert.equal(video.muted, false);
-    assert.equal(video.playCount, 0);
-    assert.equal(page.element('#viewer-video-source').src, url);
-    assert.equal(page.element('#download-preview').href, url);
+    assert.equal(page.aspectRatio, '6144 / 2048');
+    assert.equal(page.poster, '/works/assets/posters/' + id + '.jpg');
+    assert.equal(page.loop, true);
+    assert.equal(page.source, url);
+    assert.equal(page.download, url);
     const card = read(home).split('data-home-film="' + id + '"')[1].split('</a>')[0];
     assert.ok(card.includes(title) && card.includes('01:30') && card.includes(work.poster));
-    page.next();
-    assert.equal(page.location.hash, '#work=residual-stress');
-    assert.equal(video.loop, false);
+    assert.equal(page.next, filmPath('residual-stress', english));
+    assert.equal(readFilm('residual-stress', english).loop, false);
   }
 });
 
@@ -363,25 +299,22 @@ test('Residual Stress keeps its one-way ending and complete artist statement in 
     ['', 'index.html', '잔류응력', /보이지 않는 무수한 우회/, /빠른 국소 점멸/],
     ['?lang=en', 'en/index.html', 'Residual Stress', /countless invisible detours/, /rapid local flashes/i]
   ]) {
-    const page = galleryHarness('#work=' + id, search);
-    assert.equal(page.element('#viewer-title').textContent, title);
-    assert.equal(page.element('#viewer-position').textContent, '13 / 19');
-    const video = page.element('#viewer-video');
-    assert.equal(video.loop, false);
-    assert.equal(video.muted, false);
-    assert.equal(video.playCount, 0);
-    assert.equal(video.poster, '/works/assets/posters/residual-stress.jpg');
-    assert.equal(video.style.aspectRatio, '3840 / 2160');
-    assert.match(page.element('#viewer-specs').innerHTML, /3840 × 2160.*24 fps.*02:40/);
-    assert.equal(page.element('#viewer-video-source').src, film.video);
-    assert.equal(page.element('#download-preview').href, film.video);
-    assert.match(page.element('#viewer-description').textContent, closing);
-    assert.match(page.element('#viewer-description').textContent, notice);
+    const english = Boolean(search);
+    const page = readFilm(id, english);
+    assert.equal(page.title, title);
+    assert.equal(page.position, '13 / 19');
+    assert.equal(page.loop, false);
+    assert.equal(page.poster, '/works/assets/posters/residual-stress.jpg');
+    assert.equal(page.aspectRatio, '3840 / 2160');
+    assert.match(page.specs, /3840 × 2160.*24 fps.*02:40/);
+    assert.equal(page.source, film.video);
+    assert.equal(page.download, film.video);
+    assert.match(page.description, closing);
+    assert.match(page.description, notice);
     const card = read(home).split('data-home-film="' + id + '"')[1].split('</a>')[0];
     assert.ok(card.includes(title) && card.includes('02:40') && card.includes(film.poster));
-    page.next();
-    assert.equal(page.location.hash, '#work=while-crossing-the-seasons');
-    assert.equal(video.loop, true);
+    assert.equal(page.next, filmPath('while-crossing-the-seasons', english));
+    assert.equal(readFilm('while-crossing-the-seasons', english).loop, true);
   }
 });
 
@@ -398,24 +331,21 @@ test('While Crossing the Seasons opens a complete bilingual 3:1 loop and advance
     ['', 'index.html', '사계를 건너는 동안', /하루.*한 해/, /이듬해/],
     ['?lang=en', 'en/index.html', 'While Crossing the Seasons', /day.*year/is, /next spring/i]
   ]) {
-    const page = galleryHarness('#work=' + id, search);
-    assert.equal(page.element('#viewer-title').textContent, title);
-    assert.equal(page.element('#viewer-position').textContent, '14 / 19');
-    assert.match(page.element('#viewer-description').textContent, opening);
-    assert.match(page.element('#viewer-description').textContent, closing);
-    assert.match(page.element('#viewer-specs').innerHTML, /6144 × 2048.*30 fps.*01:12/);
-    const video = page.element('#viewer-video');
-    assert.equal(video.loop, true);
-    assert.equal(video.muted, false);
-    assert.equal(video.playCount, 0);
-    assert.equal(video.poster, '/works/assets/posters/' + id + '.jpg');
-    assert.equal(video.style.aspectRatio, '6144 / 2048');
-    assert.equal(page.element('#viewer-video-source').src, film.video);
-    assert.equal(page.element('#download-preview').href, film.video);
+    const english = Boolean(search);
+    const page = readFilm(id, english);
+    assert.equal(page.title, title);
+    assert.equal(page.position, '14 / 19');
+    assert.match(page.description, opening);
+    assert.match(page.description, closing);
+    assert.match(page.specs, /6144 × 2048.*30 fps.*01:12/);
+    assert.equal(page.loop, true);
+    assert.equal(page.poster, '/works/assets/posters/' + id + '.jpg');
+    assert.equal(page.aspectRatio, '6144 / 2048');
+    assert.equal(page.source, film.video);
+    assert.equal(page.download, film.video);
     const card = read(home).split('data-home-film="' + id + '"')[1].split('</a>')[0];
     assert.ok(card.includes(title) && card.includes('01:12') && card.includes(film.poster));
-    page.next();
-    assert.equal(page.location.hash, '#work=seoul-in-the-making');
+    assert.equal(page.next, filmPath('seoul-in-the-making', english));
   }
 });
 
@@ -430,26 +360,23 @@ test('the Seoul bus film retains its full 3:2 loop and bilingual data credits be
     ['', 'index.html', '서울이 오는 순서', /한강/],
     ['?lang=en', 'en/index.html', 'The Order in Which Seoul Appears', /Han River/]
   ]) {
-    const page = galleryHarness('#work=' + id, search);
-    assert.equal(page.element('#viewer-title').textContent, title);
-    assert.equal(page.element('#viewer-position').textContent, '15 / 19');
-    const description = page.element('#viewer-description').textContent;
+    const english = Boolean(search);
+    const page = readFilm(id, english);
+    assert.equal(page.title, title);
+    assert.equal(page.position, '15 / 19');
+    const description = page.description;
     assert.match(description, river);
     assert.match(description, /654/);
-    assert.match(page.element('#viewer-credits').textContent, /Ableton Live.*Blender.*Three\.js.*T-Data/);
-    assert.match(page.element('#viewer-specs').innerHTML, /3840 × 2560.*24 fps.*12:30/);
-    const video = page.element('#viewer-video');
-    assert.equal(video.loop, true);
-    assert.equal(video.muted, false);
-    assert.equal(video.playCount, 0);
-    assert.equal(video.style.aspectRatio, '3840 / 2560');
-    assert.equal(video.poster, '/works/assets/posters/' + id + '.jpg');
-    assert.equal(page.element('#viewer-video-source').src, film.video);
-    assert.equal(page.element('#download-preview').href, film.video);
+    assert.match(page.credits, /Ableton Live.*Blender.*Three\.js.*T-Data/);
+    assert.match(page.specs, /3840 × 2560.*24 fps.*12:30/);
+    assert.equal(page.loop, true);
+    assert.equal(page.aspectRatio, '3840 / 2560');
+    assert.equal(page.poster, '/works/assets/posters/' + id + '.jpg');
+    assert.equal(page.source, film.video);
+    assert.equal(page.download, film.video);
     const card = read(home).split('data-home-film="' + id + '"')[1].split('</a>')[0];
     assert.ok(card.includes(title) && card.includes('12:30') && card.includes(film.poster));
-    page.next();
-    assert.equal(page.location.hash, '#work=seoul-underside');
+    assert.equal(page.next, filmPath('seoul-underside', english));
   }
 });
 
@@ -468,133 +395,37 @@ test('Gyeol alone lists the March 2027 exhibition without changing its 2026 film
     assert.equal(cards.split(notice).length, 2);
     const gyeolCard = cards.split('data-home-film="gyeol"')[1].split('</article>')[0];
     assert.match(gyeolCard, /aria-describedby="exhibition-gyeol".*id="exhibition-gyeol"/s);
-    const page = galleryHarness('#work=gyeol', search);
-    const gallery = page.element('#work-grid').innerHTML;
-    assert.ok(gallery.split('data-work="gyeol"')[1].split('</article>')[0].includes(notice));
-    assert.equal(gallery.split(notice).length, 2);
-    const description = page.element('#viewer-description');
-    assert.ok(description.textContent.includes(notice));
-    assert.ok(description.textContent.includes(film.description[search ? 'en' : 'ko']));
-    assert.match(page.element('#viewer-english').textContent, /2026$/);
-    page.descriptionLanguage(search ? 'ko' : 'en');
-    assert.ok(description.textContent.includes(alternate));
-    assert.ok(!description.textContent.includes(notice));
-    page.next();
-    assert.doesNotMatch(description.textContent, /서울로미디어캔버스|Seoullo Media Canvas/);
+    const page = readFilm('gyeol', Boolean(search));
+    assert.ok(page.description.includes(notice));
+    assert.ok(page.description.includes(film.description[search ? 'en' : 'ko']));
+    assert.match(page.html, /class="category"[^>]*>FILM <span><\/span> 2026/);
+    assert.ok(page.notes[search ? 'ko' : 'en'].includes(alternate));
+    assert.doesNotMatch(readFilm('sand-pendulum', Boolean(search)).description, /서울로미디어캔버스|Seoullo Media Canvas/);
   }
 });
 
-test('the artist question and bio follow the page language and the bio matches the Person metadata', () => {
-  const { intro, introEn, bio, bioEn } = catalog.artist;
-  for (const [search, question, primary, translation] of [
-    ['', intro, bio, bioEn], ['?lang=en', introEn, bioEn, bio]
-  ]) {
-    const page = galleryHarness('#artist', search);
-    const schema = JSON.parse(page.element('script[type="application/ld+json"]').textContent);
-    const person = schema['@graph'].find(item => item['@type'] === 'Person');
-    assert.equal(page.element('#artist-question').textContent, question);
-    assert.equal(page.element('#artist-bio').textContent, primary);
-    assert.equal(page.element('#artist-bio-en').textContent, translation);
-    assert.equal(person.description, primary);
-  }
+test('the artist question and bio match the gallery and its Person metadata', () => {
+  const html = read('works/index.html');
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const person = schema['@graph'].find(item => item['@type'] === 'Person');
+  assert.ok(html.includes(catalog.artist.intro));
+  assert.ok(html.includes(catalog.artist.bio));
+  assert.ok(html.includes(catalog.artist.bioEn));
+  assert.equal(person.description, catalog.artist.bio);
 });
 
-test('direct English links initialize the shell, artwork player and metadata in English', () => {
-  const page = galleryHarness('#work=ink-breath', '?lang=en');
-  assert.equal(page.document.documentElement.lang, 'en');
-  assert.equal(page.document.title, 'Media art works | Deck · DEXA');
-  assert.equal(page.copy('works').innerHTML, 'Works');
-  assert.match(page.element('#opening-title').innerHTML, /light and sound/);
-  assert.equal(page.element('#artist-name').textContent, 'Deck');
-  assert.match(page.element('#artist-bio').textContent, /^Deck is a media artist/);
-  assert.match(page.element('#featured').innerHTML, /Watch full film/);
-  assert.match(page.element('#work-grid').innerHTML, /Watch Harmonograph in full/);
-  assert.equal(page.element('#viewer-title').textContent, 'Ink Breath');
-  assert.equal(page.element('#viewer-subtitle').textContent, 'Two landscapes, one breath');
-  assert.equal(page.element('#viewer-description').lang, 'en');
-  assert.match(page.element('#viewer-credits').textContent, /programming by Deck/);
-  assert.doesNotMatch(page.element('#viewer-credits').textContent, /[가-힣]/);
-  assert.match(page.element('#viewer-specs').innerHTML, /Preview duration/);
-  assert.equal(page.element('#previous-work').getAttribute('aria-label'), 'Previous work');
-  assert.equal(page.element('#viewer-video').getAttribute('aria-label'), 'Ink Breath, full film, with sound');
-  assert.equal(page.element('#viewer-video').playCount, 0);
-  assert.match(page.copy('downloadPreview').innerHTML, /Download preview/);
-  assert.equal(page.element('meta[property="og:locale"]').getAttribute('content'), 'en_US');
-  const schema = JSON.parse(page.element('script[type="application/ld+json"]').textContent);
-  const collection = schema['@graph'].find(item => item['@type'] === 'CollectionPage');
-  assert.equal(collection.inLanguage, 'en');
-  assert.equal(collection.mainEntity.itemListElement[0].item.name, 'Ink Breath');
-  assert.match(collection.mainEntity.itemListElement[0].item.url, /\?lang=en#work=ink-breath$/);
-});
-
-test('page language links retain the current work and other query parameters through navigation', () => {
-  const page = galleryHarness('#work=ink-breath', '?lang=en&source=review');
-  assert.equal(page.languageLink('ko').href, '/works/?source=review#work=ink-breath');
-  assert.equal(page.languageLink('en').getAttribute('aria-current'), 'page');
-  page.next();
-  assert.equal(page.element('#viewer-title').textContent, 'Gyeol — Wind over the Grass');
-  assert.equal(page.languageLink('ko').href, '/works/?source=review#work=gyeol');
-  assert.equal(page.languageLink('en').href, '/works/?lang=en&source=review#work=gyeol');
-  page.close();
-  assert.equal(page.languageLink('en').href, '/works/?lang=en&source=review');
-  page.hash('#artist');
-  assert.equal(page.languageLink('ko').href, '/works/?source=review#artist');
-  page.hash('#projects');
-  assert.equal(page.languageLink('ko').href, '/works/?source=review#projects');
-});
-
-test('description-only language changes preserve playback and the page language', () => {
-  for (const search of ['', '?lang=en']) {
-    const page = galleryHarness('#work=ink-breath', search);
-    const video = page.element('#viewer-video');
-    const source = page.element('#viewer-video-source').src;
-    const projects = page.element('#project-grid').innerHTML;
-    video.currentTime = 17;
-    const loads = video.loadCount;
-    const pauses = video.pauseCount;
-    page.descriptionLanguage(search ? 'ko' : 'en');
-    assert.equal(page.element('#viewer-description').lang, search ? 'ko' : 'en');
-    assert.equal(page.element('#viewer-title').textContent, search ? 'Ink Breath' : '먹의 호흡');
-    assert.equal(page.document.documentElement.lang, search ? 'en' : 'ko');
-    assert.equal(video.currentTime, 17);
-    assert.equal(video.loadCount, loads);
-    assert.equal(video.pauseCount, pauses);
-    assert.equal(page.element('#viewer-video-source').src, source);
-    assert.equal(page.element('#project-grid').innerHTML, projects);
-  }
-});
-
-test('Korean remains the default and English filters keep the nineteen-work order and file durations', () => {
-  const korean = galleryHarness('#work=gyeol', '?lang=unknown');
-  assert.equal(korean.document.documentElement.lang, 'ko');
-  assert.equal(korean.element('#viewer-title').textContent, '결');
-  assert.equal(korean.copy('works').innerHTML, '작품');
-  const english = galleryHarness('', '?lang=en');
-  english.filter('confluence');
-  const cards = [...english.element('#work-grid').innerHTML.matchAll(/data-work="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(cards, ['gyeol', 'nakhwa']);
-  assert.equal(english.element('#filter-count').textContent, '02 FILMS');
+test('the nineteen films keep their order and exact durations', () => {
   assert.deepEqual(Array.from(catalog.order, id => {
     const work = catalog.works.find(work => work.id === id);
     return [id, work.duration];
   }), [['ink-breath',56.5],['gyeol',60],['sand-pendulum',198.8],['breath-beneath-the-tide',90],['nakhwa',60],['gyeong',60],['joinery',60],['full-house',150],['resolution-of-shade',150],['the-habit-of-a-path',126],['interstice-ink',192],['the-length-of-neighbourhood',90],['residual-stress',160],['while-crossing-the-seasons',72],['seoul-in-the-making',750],['seoul-underside',120],['four-days-the-forest-walked',180],['seoul-after-the-signs',450],['when-we-sang',120]]);
-  assert.match(english.copy('collectionContext').innerHTML, /current preview files/);
-  assert.match(read('works/index.html'), /<source id="viewer-video-source" type="video\/mp4">/);
 });
 
-test('both gallery languages display all nine homepage projects separately from the nineteen films', () => {
+test('both gallery languages have nine projects separate from the nineteen films', () => {
   for (const search of ['', '?lang=en']) {
-    const page = galleryHarness('', search);
-    const projects = page.element('#project-grid').innerHTML;
+    const projects = projectGrid(Boolean(search));
     assert.deepEqual([...projects.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]), projectIds);
-    assert.doesNotMatch(projects, /<details\b|<[^>]*\shidden(?:\s|=|>)/);
-    assert.equal(page.element('#filter-count').textContent, '19 FILMS');
-    assert.equal((page.element('#work-grid').innerHTML.match(/data-work=/g) || []).length, 19);
-    const beforeFilter = projects;
-    page.filter('confluence');
-    assert.equal(page.element('#project-grid').innerHTML, beforeFilter);
     if (search) {
-      assert.equal(page.copy('projects').innerHTML, 'Exhibitions & Projects');
       assert.match(projects, /le voyage dans l&#39;imagenation/);
       assert.match(projects, /single-channel pilot exhibition at 458 Gallery/);
       assert.match(projects, /Afterglow/);
@@ -602,9 +433,7 @@ test('both gallery languages display all nine homepage projects separately from 
       assert.match(projects, /Zandari Festa/);
       assert.match(projects, /Role: Creative direction/);
       assert.doesNotMatch(projects, /[가-힣]/);
-      assert.match(page.element('meta[name="description"]').getAttribute('content'), /19 films and 9 exhibitions and projects/);
     } else {
-      assert.equal(page.copy('projects').innerHTML, '전시·프로젝트');
       assert.match(projects, /상상유랑/);
       assert.match(projects, /잔광/);
       assert.match(projects, /잔다리페스타/);
@@ -615,17 +444,12 @@ test('both gallery languages display all nine homepage projects separately from 
   assert.match(html, /미디어아트 영상 19편과 전시·프로젝트 9개/);
 });
 
-test('English titles retain existing artist wording without repeating their subtitles', () => {
-  const page = galleryHarness('', '?lang=en');
+test('English artwork titles retain the artist wording without repeating their subtitles', () => {
   for (const id of ['gyeol', 'gyeong']) {
     const work = catalog.works.find(work => work.id === id);
-    page.open(id);
-    assert.equal(page.element('#viewer-title').textContent, work.titleEn);
-    assert.equal(page.element('#viewer-subtitle').textContent, '');
-    const card = page.element('#work-grid').innerHTML.match(new RegExp(`<article class="work-card" data-work="${id}">([\\s\\S]*?)</article>`))[1];
-    assert.doesNotMatch(card, /class="card-subtitle"/);
-    const korean = galleryHarness('#work=' + id);
-    assert.equal(korean.element('#viewer-subtitle').textContent, work.subtitle);
+    assert.equal(readFilm(id, true).title, work.titleEn);
+    assert.equal(readFilm(id, true).subtitle, '');
+    assert.equal(readFilm(id).subtitle, work.subtitle);
   }
 });
 
@@ -638,7 +462,7 @@ test('Sumgyeol leads the project archive with an Everyday I Fall in Love cover a
   assert.equal(project.url, '/works/sumgyeol/');
   assert.ok(read('index.html').includes('href="' + project.url + '"'));
   for (const [locale, search, detail] of [['ko', '', '/works/sumgyeol/'], ['en', '?lang=en', '/works/sumgyeol/en/']]) {
-    const markup = galleryHarness('', search).element('#project-grid').innerHTML;
+    const markup = projectGrid(Boolean(search));
     const first = markup.match(/<article[^>]*data-project="project-09"[\s\S]*?<\/article>/)?.[0];
     assert.ok(first, locale);
     assert.ok(first.includes('src="/' + project.image + '"'));
@@ -681,55 +505,51 @@ test('three full-length data films keep their composition, titles, credits and p
     ['seoul-after-the-signs', '서울식당가', 'Seoul, After the Signs', 50, '07:30', true, '서울특별시', 'Seoul Metropolitan Government']
   ];
   for (const english of [false, true]) {
-    const page = galleryHarness('#work=seoul-underside', english ? '?lang=en' : '');
+    let next = filmPath('seoul-underside', english);
     const home = read(english ? 'en/index.html' : 'index.html');
     for (const [i, [id, ko, en, fps, duration, loop, source, sourceEn]] of films.entries()) {
       const title = english ? en : ko;
-      const video = page.element('#viewer-video');
-      assert.equal(page.location.hash, '#work=' + id);
-      assert.equal(page.element('#viewer-title').textContent, title);
-      assert.equal(page.element('#viewer-position').textContent, (16 + i) + ' / 19');
-      assert.ok(page.element('#viewer-credits').textContent.includes(english ? sourceEn : source));
-      assert.match(page.element('#viewer-credits').textContent, /Ableton Live.*Blender.*Three\.js/);
-      assert.match(page.element('#viewer-specs').innerHTML, new RegExp('3840 × 2160.*' + fps + ' fps.*' + duration));
-      assert.equal(video.style.aspectRatio, '3840 / 2160');
-      assert.equal(video.loop, loop);
-      assert.equal(video.muted, false);
-      assert.equal(video.poster, '/works/assets/posters/' + id + '.jpg');
+      assert.equal(next, filmPath(id, english));
+      const page = readFilm(id, english);
+      assert.equal(page.title, title);
+      assert.equal(page.position, (16 + i) + ' / 19');
+      assert.ok(page.credits.includes(english ? sourceEn : source));
+      assert.match(page.credits, /Ableton Live.*Blender.*Three\.js/);
+      assert.match(page.specs, new RegExp('3840 × 2160.*' + fps + ' fps.*' + duration));
+      assert.equal(page.aspectRatio, '3840 / 2160');
+      assert.equal(page.loop, loop);
+      assert.equal(page.poster, '/works/assets/posters/' + id + '.jpg');
       const url = 'https://github.com/DECK6/adxdeck/releases/download/art-films-20261229-noosphere/' + id + '.mp4';
-      assert.equal(page.element('#viewer-video-source').src, url);
-      assert.equal(page.element('#download-preview').href, url);
+      assert.equal(page.source, url);
+      assert.equal(page.download, url);
       const card = home.split('data-home-film="' + id + '"')[1].split('</a>')[0];
-      assert.ok(card.includes(title) && card.includes(duration) && card.includes(video.poster));
-      page.next();
+      assert.ok(card.includes(title) && card.includes(duration) && card.includes(page.poster));
+      next = page.next;
     }
-    assert.equal(page.location.hash, '#work=when-we-sang');
+    assert.equal(next, filmPath('when-we-sang', english));
   }
 });
 
 test('When We Sang closes the collection with the bilingual artist note and a two-minute film', () => {
   const url = 'https://github.com/DECK6/adxdeck/releases/download/art-films-20261230-when-we-sang/when-we-sang.mp4';
   for (const english of [false, true]) {
-    const page = galleryHarness('#work=when-we-sang', english ? '?lang=en' : '');
+    const page = readFilm('when-we-sang', english);
     const title = english ? 'When We Sang' : '우리가 노래하던 날';
-    assert.equal(page.element('#viewer-position').textContent, '19 / 19');
-    assert.equal(page.element('#viewer-title').textContent, title);
-    const note = page.element('#viewer-description').textContent;
+    assert.equal(page.position, '19 / 19');
+    assert.equal(page.title, title);
+    const note = page.description;
     assert.ok(note.includes('5,483') && note.includes(english ? 'a seat in the audience' : '객석 한 자리'));
-    assert.match(page.element('#viewer-credits').textContent, /Ableton Live.*Blender.*Three\.js.*Metal/);
-    assert.match(page.element('#viewer-specs').innerHTML, /3840 × 2160.*24 fps.*02:00/);
-    const video = page.element('#viewer-video');
-    assert.equal(video.style.aspectRatio, '3840 / 2160');
-    assert.equal(video.loop, false);
-    assert.equal(video.muted, false);
-    assert.equal(video.poster, '/works/assets/posters/when-we-sang.jpg');
-    assert.equal(page.element('#viewer-video-source').src, url);
-    assert.equal(page.element('#download-preview').href, url);
+    assert.match(page.credits, /Ableton Live.*Blender.*Three\.js.*Metal/);
+    assert.match(page.specs, /3840 × 2160.*24 fps.*02:00/);
+    assert.equal(page.aspectRatio, '3840 / 2160');
+    assert.equal(page.loop, false);
+    assert.equal(page.poster, '/works/assets/posters/when-we-sang.jpg');
+    assert.equal(page.source, url);
+    assert.equal(page.download, url);
     const home = read(english ? 'en/index.html' : 'index.html');
     const card = home.split('data-home-film="when-we-sang"')[1].split('</a>')[0];
-    assert.ok(card.includes(title) && card.includes('02:00') && card.includes(video.poster));
-    page.next();
-    assert.equal(page.location.hash, '#work=ink-breath');
+    assert.ok(card.includes(title) && card.includes('02:00') && card.includes(page.poster));
+    assert.equal(page.next, filmPath('ink-breath', english));
   }
 });
 
@@ -764,7 +584,7 @@ test('social links point to the film posts on both homes and the standalone gall
   for (const file of ['works/index.html', 'index.html', 'en/index.html']) {
     const html = read(file);
     assert.equal((html.match(/<symbol id="social-/g) || []).length, 4);
-    assert.equal((html.match(/id="viewer-socials"/g) || []).length, 1);
+    assert.equal((html.match(/id="viewer-socials"/g) || []).length, 0);
     const cards = [...html.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m => m[0]);
     for (const film of catalog.works) {
       const attr = file === 'works/index.html' ? 'data-work' : 'data-home-film';
@@ -783,26 +603,19 @@ test('social links point to the film posts on both homes and the standalone gall
   }
 });
 
-test('social links stay with their film across filters, languages and viewer navigation', () => {
+test('each localized film and project page links directly to its own published posts', () => {
+  const featured = read('works/index.html').split('id="featured"')[1].split('</section>')[0];
   const expected = id => Array.from(catalog.works.find(f => f.id === id).social || []);
-  for (const lang of ['', '?lang=en']) {
-    const page = galleryHarness('#work=when-we-sang', lang);
-    const links = () => socialUrls(page.element('#viewer-socials').innerHTML);
-    assert.ok(links().includes('https://www.youtube.com/watch?v=qF2BHRS4LeE'));
-    assert.deepEqual(socialUrls(page.element('#featured').innerHTML), expected(catalog.featured));
-    page.next();
-    assert.deepEqual(links(), expected(ids[0]));
-    for (const film of catalog.works) {
-      page.open(film.id);
-      assert.deepEqual(links(), expected(film.id), film.id);
-      if (!film.social?.length) assert.equal(page.element('#viewer-socials').innerHTML, '');
+  assert.deepEqual(socialUrls(featured), expected(catalog.featured));
+  for (const english of [false, true]) {
+    for (const id of ids) {
+      const { html } = readFilm(id, english);
+      assert.deepEqual(socialUrls(html), expected(id), id);
+      assert.ok(html.includes('data-film-socials="' + id + '"'), id);
     }
-    for (const filter of ['confluence', 'individual', 'all']) {
-      page.filter(filter);
-      const grid = page.element('#work-grid').innerHTML;
-      const posted = catalog.works.filter(f => (filter === 'all' || f.group === filter) && f.social?.length);
-      assert.equal((grid.match(/data-film-socials=/g) || []).length, posted.length);
-      for (const film of posted) assert.ok(grid.includes('data-film-socials="' + film.id + '"'));
+    for (const project of JSON.parse(read('projects.json')).filter(p => p.section === 'work' && p.slug)) {
+      const html = read(filmPath(project.slug, english) + 'index.html');
+      assert.deepEqual(socialUrls(html), (project.links || []).map(link => link.url), project.id);
     }
   }
 });

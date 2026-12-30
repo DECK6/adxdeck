@@ -24,6 +24,7 @@
   },
   {
     "id": "project-08",
+    "slug": "ultraviolet",
     "section": "work",
     "title": "Ultraviolet",
     "englishTitle": "Rosalyn Song — Ultraviolet",
@@ -57,6 +58,7 @@
   },
   {
     "id": "project-01",
+    "slug": "sangsang-yurang",
     "links": [
       {
         "label": "Instagram",
@@ -89,6 +91,7 @@
   },
   {
     "id": "project-02",
+    "slug": "prectxe",
     "links": [
       {
         "label": "Instagram",
@@ -117,6 +120,7 @@
   },
   {
     "id": "project-04",
+    "slug": "afterimage-of-the-hand",
     "links": [
       {
         "label": "Threads",
@@ -147,6 +151,7 @@
   },
   {
     "id": "project-05",
+    "slug": "breath-of-chaos",
     "links": [
       {
         "label": "Threads",
@@ -177,6 +182,7 @@
   },
   {
     "id": "project-06",
+    "slug": "christmas-at-the-incinerator",
     "links": [
       {
         "label": "Threads",
@@ -205,6 +211,7 @@
   },
   {
     "id": "project-07",
+    "slug": "afterglow",
     "section": "work",
     "title": "잔광",
     "englishTitle": "Afterglow",
@@ -227,6 +234,7 @@
   },
   {
     "id": "project-03",
+    "slug": "zandari-festa",
     "links": [
       {
         "label": "Instagram",

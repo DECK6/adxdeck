@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { copyButton, shareMetadata, stillInfo } from './work-pages.mjs';
 import { createHash } from 'node:crypto';
 
 const base = '/works/sumgyeol/';
@@ -15,7 +16,7 @@ function asset(file) {
   return `${base}${file}?v=${version}`;
 }
 
-export function renderSumgyeol(locale, project, esc) {
+export function renderSumgyeol(locale, project, {esc, assetHash, socialLinks, socialIcons}) {
   if (songs.length !== 14 || !cover || poster(cover) !== '/' + project.image) {
     throw new Error('Expected the complete concert programme and the Everyday I Fall in Love cover');
   }
@@ -71,16 +72,15 @@ export function renderSumgyeol(locale, project, esc) {
   <link rel="alternate" hreflang="ko" href="https://dexa.art${project.url}">
   <link rel="alternate" hreflang="en" href="https://dexa.art${project.en.url}">
   <link rel="alternate" hreflang="x-default" href="https://dexa.art${project.url}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="${esc(pageTitle)}">
-  <meta property="og:url" content="${canonical}">
-  <meta property="og:description" content="${esc(description)}">
-  <meta property="og:image" content="https://dexa.art${poster(cover)}">
-  <meta property="og:image:alt" content="${esc(en ? project.en.imageAlt : project.imageAlt)}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://dexa.art${poster(cover)}">
+  ${shareMetadata({
+    en, url:canonical, label:pageTitle, description, image:schema.image,
+    still:stillInfo(poster(cover)), alt:en ? project.en.imageAlt : project.imageAlt, esc
+  })}
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
   <link rel="stylesheet" href="${asset('stage.css')}">
+  <link rel="icon" href="/dexa-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/works/viewer.css?v=${assetHash('works/viewer.css')}">
+  <script src="/works/share.js?v=${assetHash('works/share.js')}" defer></script>
   <script src="${asset('player.js')}" defer></script>
 </head>
 <body>
@@ -100,7 +100,10 @@ export function renderSumgyeol(locale, project, esc) {
           <h1>${esc(title)}</h1>
           <p class="company">${esc(group)}</p>
         </div>
-        <p class="intro-copy">${esc(description)}</p>
+        <div class="intro-copy">
+          <p>${esc(description)}</p>
+          <div class="share">${socialLinks(project,title)}${copyButton(en)}</div>
+        </div>
       </div>
       <section id="stage" aria-labelledby="stage-title">
         <div class="screen">
@@ -136,7 +139,7 @@ export function renderSumgyeol(locale, project, esc) {
     </main>
     <footer><a class="back" href="${gallery}">← ${esc(back)}</a><span>© 2026 Deck</span></footer>
   </div>
-</body>
+${project.links?.length ? '  ' + socialIcons + '\n' : ''}</body>
 </html>
 `;
 }

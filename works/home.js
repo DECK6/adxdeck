@@ -3,8 +3,6 @@
 
   const en = document.documentElement.lang === 'en';
   const header = document.querySelector('.home-chrome');
-  const viewer = document.getElementById('viewer');
-  const lightbox = document.getElementById('image-viewer');
   const video = document.getElementById('hero-preview');
   const toggle = document.getElementById('preview-toggle');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,7 +18,7 @@
         : (en ? 'Pause preview' : '미리보기 일시정지'));
     };
     const sync = () => {
-      if (!wantsMotion || !visible || document.hidden || viewer.open || lightbox.open) {
+      if (!wantsMotion || !visible || document.hidden) {
         video.pause();
         return;
       }
@@ -57,10 +55,6 @@
     }
     observePreview();
     window.addEventListener('resize', observePreview);
-    const observer = new MutationObserver(sync);
-    for (const dialog of [viewer, lightbox]) {
-      observer.observe(dialog, { attributes: true, attributeFilter: ['open'] });
-    }
     document.addEventListener('visibilitychange', sync);
     window.addEventListener('pageshow', sync);
     window.addEventListener('pagehide', () => video.pause());
@@ -100,30 +94,6 @@
   window.addEventListener('hashchange', openSection);
   document.querySelector('a[href="#solutions"]').addEventListener('click', () => {
     document.getElementById('solutions').open = true;
-  });
-
-  if (window.PORTFOLIO && viewer.showModal) document.querySelector('.film-filters').hidden = false;
-
-  // Internal exhibition images open in place. Real project pages and films keep their own links.
-  const image = lightbox.querySelector('img');
-  document.getElementById('project-archive-grid').addEventListener('click', event => {
-    const link = event.target.closest('a.work-image');
-    if (!link || !lightbox.showModal || event.defaultPrevented || event.button > 0 ||
-        event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    const poster = link.querySelector('img');
-    if (poster.src !== link.href) return;
-    event.preventDefault();
-    image.alt = poster.alt;
-    image.src = link.href;
-    document.getElementById('image-title').textContent = link.closest('article').querySelector('h3').textContent;
-    lightbox.showModal();
-    document.body.classList.add('viewer-open');
-  });
-  lightbox.querySelector('button').addEventListener('click', () => lightbox.close());
-  lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
-  lightbox.addEventListener('close', () => {
-    image.removeAttribute('src');
-    document.body.classList.remove('viewer-open');
   });
 
   if ('IntersectionObserver' in window) {

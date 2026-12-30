@@ -2,12 +2,21 @@
 
 ## DEXA 홈과 작품 목록 관리
 
-[한국어 홈](https://dexa.art/)과 [영문 홈](https://dexa.art/en/)은 대표 영상으로 시작합니다. Works와 Exhibitions에 이어 Dev Lab, 최근 글 세 편, About, Contact를 보여 줍니다. [작품 포트폴리오](https://dexa.art/works/)와 개별 작품의 `#work=작품ID` 주소도 유지합니다.
+[한국어 홈](https://dexa.art/)과 [영문 홈](https://dexa.art/en/)은 대표 영상으로 시작합니다. Works와 Exhibitions에 이어 Dev Lab, 최근 글 세 편, About, Contact를 보여 줍니다. [작품 포트폴리오](https://dexa.art/works/)에서 작품을 고르면 한국어 `/works/작품ID/` 또는 영어 `/works/작품ID/en/`가 열립니다. 예전 `/works/#work=작품ID`와 `/works/?lang=en#work=작품ID`는 브라우저에서 새 주소로 이동합니다. 공유 서비스는 # 뒤의 값을 받지 못하므로 새 글에는 작품 페이지의 ‘링크 복사’로 얻은 주소를 사용합니다.
 
 - `works/works.js`에서 대표작, 공개 영상 순서와 한영 설명을 관리합니다. `preview`에는 첫 화면에서 반복할 짧은 무음 파일의 경로를 넣습니다. 값이 없으면 포스터를 표시합니다.
-- `projects.json`에서 전시, 개발 프로젝트와 교육 내용을 관리합니다. Dev Lab은 DEXA Dome Lab, Anamorphic Sim, Ringsplat을 먼저 보여 주고 전체 목록을 펼칠 수 있습니다.
+- `projects.json`에서 전시, 개발 프로젝트와 교육 내용을 관리합니다. 전시에는 고유한 `slug`를 지정합니다. 별도 공연 플레이어를 쓰는 〈숨결〉은 기존 한영 `url`을 유지합니다. Dev Lab은 DEXA Dome Lab, Anamorphic Sim, Ringsplat을 먼저 보여 주고 전체 목록을 펼칠 수 있습니다.
 - 영상의 `social` 배열에는 공개가 확인된 작품별 게시물 주소를 YouTube, Instagram, LinkedIn, Threads 순으로 넣습니다. 전시는 `links`의 `url`과 `label`을 사용합니다. 한 채널에 영상이 두 편이면 `label`에 각 영상의 제목을 적어 구분합니다. 계정 홈, 예약 주소, 추적 매개변수는 넣지 않습니다. 공개 게시물이 없는 작품은 해당 항목을 생략합니다.
-- `node blog/build.js`로 작품 목록과 두 홈, [블로그](blog/BLOG-GUIDE.md)를 함께 생성합니다. 한국어 홈의 `SHARED_NAV`와 `SHARED_FOOTER`를 바꾸면 블로그 목록과 개별 글에도 반영됩니다. 생성된 작품과 최근 글 영역은 원본에서 수정합니다.
+- `node blog/build.js`로 작품 목록, 한영 상세 페이지, 포스터별 공유 정보, 사이트맵, 두 홈과 [블로그](blog/BLOG-GUIDE.md)를 함께 생성합니다. 한국어 홈의 `SHARED_NAV`와 `SHARED_FOOTER`를 바꾸면 블로그 목록과 개별 글에도 반영됩니다. 생성된 작품과 최근 글 영역은 원본에서 수정합니다.
+
+### 공개 게시물 반영
+
+`works/posts.js`는 링크가 비어 있는 영상의 경우에만 읽기 전용 [게시물 목록](https://dexa-works-posts.dexa-art.workers.dev/v1/films.json)을 조회합니다. 화면을 다시 열거나 화면이 보이는 동안 약 2분마다 확인합니다. 이미 출력한 링크를 유지하고 누락된 채널만 채웁니다. 예약 시간, 비공개 영상 ID, 계정 인증 정보는 사이트에 넣지 않습니다.
+
+- YouTube 설명에는 해당 작품의 전체 주소를 한 줄에 하나 넣습니다. 예시는 `https://dexa.art/works/when-we-sang/en/`입니다. [공식 채널 피드](https://www.youtube.com/feeds/videos.xml?channel_id=UCql4ECTCGjDx5jFG65SIyZg)에 실제로 공개된 뒤 채널, 게시 시각과 단일 작품 주소가 일치하면 표시합니다. 피드 갱신과 캐시로 지연될 수 있습니다. 최초 확인한 주소는 KV에 보존합니다.
+- Instagram, LinkedIn, Threads는 발행자가 공개된 원문에서 작성 계정, 게시물 고유 주소, 해당 작품명, 첨부 영상을 확인합니다. [검증 자료 가져오기](scripts/work-posts/README.md)를 실행하면 확인한 주소가 게시물 목록과 다음 정적 빌드에 반영됩니다. 예약 화면과 임시 주소는 근거로 사용하지 않습니다.
+
+### 검사
 
 저장소 루트에서 생성 결과를 확인합니다. 사이트맵 검사가 블로그 파일을 다시 쓰므로 전체 테스트는 파일별로 순서대로 실행합니다.
 

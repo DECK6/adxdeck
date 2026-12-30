@@ -199,15 +199,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-offset: 5
 .work-copy p:not(.eyebrow) { font-size: 15px; line-height: 1.8; color: #c4c5c7; text-wrap: pretty; margin-top: 12px; max-width: 60ch; }
 .work-copy p.credit { font-size: 12px; color: var(--dim); }
 .work-copy .text-link { margin: 18px 24px 0 0; border-bottom: 1px solid var(--rule); padding-bottom: 3px; }
-#image-viewer { background: var(--ink-display); }
-#image-viewer > img { width: 100%; max-height: calc(100dvh - 120px); object-fit: contain; }
-#image-viewer .viewer-bar { background: var(--ink); border-color: var(--rule); color: var(--paper); }
-#viewer .work-english, #viewer .eyebrow, #viewer .mono { font-size: 12px; color: var(--muted); }
-#viewer .viewer-body { overflow-wrap: anywhere; }
-#viewer .viewer-step { flex: none; }
-#viewer .text-link { color: var(--ink); }
-#viewer .specs { word-break: normal; }
-#viewer .viewer-bar { background: var(--paper); }
 
 /* The studio tools are a single row of three, with the full inventory below. */
 #devlab .home-wrap { border-top: 0; }
@@ -379,10 +370,6 @@ details[open] > summary .expand-mark { transform: rotate(45deg); }
   .about-studio { grid-template-columns: 1fr; }
   .about-studio figure { width: 58%; }
   .form-row { grid-template-columns: 1fr; gap: 0; }
-  #viewer .viewer-step { gap: 7px; }
-  #viewer .viewer-heading { align-items: flex-start; flex-direction: column; }
-  #viewer .viewer-heading h2 { font-size: 26px; }
-  #viewer .viewer-step button { width: 44px; height: 44px; }
 }
 @media (max-width: 370px) {
   .home-chrome .dx-nav-links a { font-size: 9.5px; }

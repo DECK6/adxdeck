@@ -15,7 +15,9 @@ test('a crawler receives all nineteen collection entries and usable video links 
   const collection = html.match(/<div id="work-grid"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
   assert.deepEqual([...collection.matchAll(/data-work="([^"]+)"/g)].map(match => match[1]), entries);
   for (const id of entries) {
-    assert.ok(collection.includes(`href="${videos.get(id)}"`), id);
+    assert.ok(collection.includes(`href="/works/${id}/"`), id);
+    const detail = fs.readFileSync(path.join(root, 'works', id, 'index.html'), 'utf8');
+    assert.ok(detail.includes(`<source src="${videos.get(id)}" type="video/mp4">`), id);
   }
   assert.match(collection, /먹의 호흡/);
   assert.match(collection, /하모노그래프/);
@@ -64,32 +66,32 @@ test('collection structured data preserves nineteen entries and nineteen distinc
   assert.equal(collection.mainEntity.numberOfItems, 19);
   const items = collection.mainEntity.itemListElement;
   assert.deepEqual(items.map(value => value.position), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
-  assert.equal(items[7].item.url, 'https://dexa.art/works/#work=full-house');
+  assert.equal(items[7].item.url, 'https://dexa.art/works/full-house/');
   assert.equal(items[7].item.alternateName, 'Full House');
-  assert.equal(items[8].item.url, 'https://dexa.art/works/#work=resolution-of-shade');
+  assert.equal(items[8].item.url, 'https://dexa.art/works/resolution-of-shade/');
   assert.equal(items[8].item.alternateName, 'The Resolution of Shade');
-  assert.equal(items[9].item.url, 'https://dexa.art/works/#work=the-habit-of-a-path');
+  assert.equal(items[9].item.url, 'https://dexa.art/works/the-habit-of-a-path/');
   assert.equal(items[9].item.alternateName, 'The Habit of a Path');
-  assert.equal(items[10].item.url, 'https://dexa.art/works/#work=interstice-ink');
+  assert.equal(items[10].item.url, 'https://dexa.art/works/interstice-ink/');
   assert.equal(items[10].item.name, '간극 · 먹');
   assert.equal(items[10].item.alternateName, 'Interstice · Ink');
-  assert.equal(items[11].item.url, 'https://dexa.art/works/#work=the-length-of-neighbourhood');
+  assert.equal(items[11].item.url, 'https://dexa.art/works/the-length-of-neighbourhood/');
   assert.equal(items[11].item.name, '이웃의 길이');
   assert.equal(items[11].item.alternateName, 'The Length of Neighbourhood');
-  assert.equal(items[12].item.url, 'https://dexa.art/works/#work=residual-stress');
+  assert.equal(items[12].item.url, 'https://dexa.art/works/residual-stress/');
   assert.equal(items[12].item.name, '잔류응력');
   assert.equal(items[12].item.alternateName, 'Residual Stress');
-  assert.equal(items[13].item.url, 'https://dexa.art/works/#work=while-crossing-the-seasons');
+  assert.equal(items[13].item.url, 'https://dexa.art/works/while-crossing-the-seasons/');
   assert.equal(items[13].item.name, '사계를 건너는 동안');
   assert.equal(items[13].item.alternateName, 'While Crossing the Seasons');
-  assert.equal(items[14].item.url, 'https://dexa.art/works/#work=seoul-in-the-making');
+  assert.equal(items[14].item.url, 'https://dexa.art/works/seoul-in-the-making/');
   assert.equal(items[14].item.name, '서울이 오는 순서');
   assert.equal(items[14].item.alternateName, 'The Order in Which Seoul Appears');
   assert.deepEqual(items.slice(15).map(({ item }) => [item.url, item.name, item.alternateName]), [
-    ['https://dexa.art/works/#work=seoul-underside', '서울의 뒷면', 'The Underside of Seoul'],
-    ['https://dexa.art/works/#work=four-days-the-forest-walked', '숲이 걸은 나흘', 'Four Days the Forest Walked'],
-    ['https://dexa.art/works/#work=seoul-after-the-signs', '서울식당가', 'Seoul, After the Signs'],
-    ['https://dexa.art/works/#work=when-we-sang', '우리가 노래하던 날', 'When We Sang']
+    ['https://dexa.art/works/seoul-underside/', '서울의 뒷면', 'The Underside of Seoul'],
+    ['https://dexa.art/works/four-days-the-forest-walked/', '숲이 걸은 나흘', 'Four Days the Forest Walked'],
+    ['https://dexa.art/works/seoul-after-the-signs/', '서울식당가', 'Seoul, After the Signs'],
+    ['https://dexa.art/works/when-we-sang/', '우리가 노래하던 날', 'When We Sang']
   ]);
   const films = items.flatMap(value => [value.item, ...(value.item.hasPart || [])]);
   assert.equal(new Set(films.map(film => film.url)).size, 19);
