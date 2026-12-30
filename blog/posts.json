@@ -1,5 +1,34 @@
 [
   {
+    "slug": "weaving-diagonals-from-the-same-two-colors",
+    "file": "_built/weaving-diagonals-from-the-same-two-colors.md",
+    "title": "색의 양은 그대로인데 사선이 생긴다, Three.js로 짜는 두 색의 직물",
+    "description": "주황색 날실 12개와 남색 씨실 8개로 평직과 두 방향의 능직을 짠다. AI에게 작은 조직도를 먼저 그리게 하고 Three.js에서 리본을 실제로 오르내리게 만들어, 교차점의 색과 높이를 확인한다.",
+    "category": "Article",
+    "track": "media-art",
+    "trackLabel": "Media Art",
+    "tags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ],
+    "date": "2026-12-30",
+    "modified": "2026-12-30",
+    "thumbnail": "images/weave-draft-cover.png",
+    "author": "육대근",
+    "mediaArtCategory": "기술·제작",
+    "mediaArtCategorySlug": "technology-making",
+    "mediaArtTags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ]
+  },
+  {
     "slug": "drawing-seven-shadows-with-one-light-angle",
     "file": "_built/drawing-seven-shadows-with-one-light-angle.md",
     "title": "해를 낮추면 일곱 줄이 길어진다, Three.js로 그리는 그림자 악보",
