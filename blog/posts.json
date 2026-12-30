@@ -29,6 +29,25 @@
     ]
   },
   {
+    "slug": "why-two-and-twelve-tickets-need-different-polish-words",
+    "file": "_built/why-two-and-twelve-tickets-need-different-polish-words.md",
+    "title": "AI가 번역한 박물관 예매 화면에서 2장과 12장은 왜 다르게 쓸까?",
+    "description": "박물관 입장권 2장은 폴란드어로 ‘2 bilety’, 12장은 ‘12 biletów’입니다. AI에 맡길 번역 단위와 예매 시스템이 결정할 복수형을 나누고, 일곱 가지 수량으로 실제 화면 문구를 검수합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "localization",
+      "quality-assurance",
+      "work-design"
+    ],
+    "date": "2026-12-30",
+    "modified": "2026-12-30",
+    "thumbnail": "images/why-two-and-twelve-tickets-need-different-polish-words-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "drawing-seven-shadows-with-one-light-angle",
     "file": "_built/drawing-seven-shadows-with-one-light-angle.md",
     "title": "해를 낮추면 일곱 줄이 길어진다, Three.js로 그리는 그림자 악보",

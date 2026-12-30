@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI가 번역한 박물관 예매 화면에서 2장과 12장은 왜 다르게 쓸까? | DEXA Blog</title>
+    <meta name="description" content="박물관 입장권 2장은 폴란드어로 ‘2 bilety’, 12장은 ‘12 biletów’입니다. AI에 맡길 번역 단위와 예매 시스템이 결정할 복수형을 나누고, 일곱 가지 수량으로 실제 화면 문구를 검수합니다." />
+    <link rel="canonical" href="https://dexa.art/blog/posts/why-two-and-twelve-tickets-need-different-polish-words/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="AI가 번역한 박물관 예매 화면에서 2장과 12장은 왜 다르게 쓸까?" />
+    <meta property="og:description" content="박물관 입장권 2장은 폴란드어로 ‘2 bilety’, 12장은 ‘12 biletów’입니다. AI에 맡길 번역 단위와 예매 시스템이 결정할 복수형을 나누고, 일곱 가지 수량으로 실제 화면 문구를 검수합니다." />
+    <meta property="og:url" content="https://dexa.art/blog/posts/why-two-and-twelve-tickets-need-different-polish-words/" />
+    <meta property="og:image" content="https://dexa.art/blog/images/why-two-and-twelve-tickets-need-different-polish-words-cover.png" />
+    <meta property="og:site_name" content="DEXA" />
+    <meta property="article:published_time" content="2026-12-30" />
+    <meta property="article:modified_time" content="2026-12-30" />
+    <meta property="article:author" content="육대근" />
+    <meta property="article:tag" content="AI" />
+    <meta property="article:tag" content="localization" />
+    <meta property="article:tag" content="quality-assurance" />
+    <meta property="article:tag" content="work-design" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI가 번역한 박물관 예매 화면에서 2장과 12장은 왜 다르게 쓸까?" />
+    <meta name="twitter:description" content="박물관 입장권 2장은 폴란드어로 ‘2 bilety’, 12장은 ‘12 biletów’입니다. AI에 맡길 번역 단위와 예매 시스템이 결정할 복수형을 나누고, 일곱 가지 수량으로 실제 화면 문구를 검수합니다." />
+    <meta name="twitter:image" content="https://dexa.art/blog/images/why-two-and-twelve-tickets-need-different-polish-words-cover.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ko-KR","headline":"AI가 번역한 박물관 예매 화면에서 2장과 12장은 왜 다르게 쓸까?","description":"박물관 입장권 2장은 폴란드어로 ‘2 bilety’, 12장은 ‘12 biletów’입니다. AI에 맡길 번역 단위와 예매 시스템이 결정할 복수형을 나누고, 일곱 가지 수량으로 실제 화면 문구를 검수합니다.","image":"https://dexa.art/blog/images/why-two-and-twelve-tickets-need-different-polish-words-cover.png","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Person","name":"육대근"},"publisher":{"@type":"Organization","name":"DEXA","logo":{"@type":"ImageObject","url":"https://dexa.art/dexa_logo.jpg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dexa.art/blog/posts/why-two-and-twelve-tickets-need-different-polish-words/"},"articleSection":"AI · AX","keywords":"AI, localization, quality-assurance, work-design"}</script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/dexa-theme.css" />
+</head>
+<body>
+    <!-- SHARED_NAV_START -->
+<nav class="dx-nav" aria-label="Main navigation">
+        <a href="/" class="dx-nav-brand">
+            <svg viewBox="4 4 112 98" width="34" height="30" aria-hidden="true">
+                <g stroke-linejoin="round">
+                    <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
+                    <path d="M60 20 79 53H41Z" fill="#17181B"></path>
+                    <path d="M36 57 55 90H17Z" fill="#17181B"></path>
+                    <path d="M84 57 103 90H65Z" fill="#FF5A1F"></path>
+                    <path d="M60 51 79 84H41Z" fill="#F5F1E6" stroke="#17181B" stroke-width="3.5"></path>
+                </g>
+            </svg>
+            <span class="wordmark">DEXA<span class="dot">.</span></span>
+            <span class="dx-nav-tag">AI × MEDIA ART STUDIO</span>
+        </a>
+        <div class="dx-nav-links">
+            <a href="/#works">WORKS</a>
+            <a href="/#portfolio">EXHIBITIONS</a>
+            <a href="/#devlab">DEV LAB</a>
+            <a href="/blog/" class="active" aria-current="page">BLOG</a>
+            <a href="/#about">ABOUT</a>
+            <a href="/#contact">CONTACT</a>
+        </div>
+        <button id="mobile-menu-btn" class="dx-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+    <!-- Mobile Navigation -->
+    <nav aria-label="Mobile navigation" id="mobile-menu" class="dx-mobile-menu hidden">
+        <a href="/#works">WORKS</a>
+        <a href="/#portfolio">EXHIBITIONS</a>
+        <a href="/#devlab">DEV LAB</a>
+        <a href="/blog/" class="active" aria-current="page">BLOG</a>
+        <a href="/#about">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+    </nav>
+    <!-- SHARED_NAV_END -->
+    <main style="padding:128px 24px 96px;">
+        <article style="max-width:720px;margin:0 auto;">
+            <div style="margin-bottom:40px;">
+                <a href="/blog/" class="btn-ghost" style="padding-left:0;">← Back to Blog</a>
+                <div class="dx-meta" style="margin-top:20px;">
+                    <span class="dx-badge">AI · AX</span>
+                    <span class="dx-date">Article · 2026.12.30</span>
+                </div>
+            </div>
+            <div class="prose">
+                <h1>AI가 번역한 박물관 예매 화면에서 2장과 12장은 왜 다르게 쓸까?</h1>
+                <p style="color:var(--muted);font-size:17px;">박물관 입장권 2장은 폴란드어로 ‘2 bilety’, 12장은 ‘12 biletów’입니다. AI에 맡길 번역 단위와 예매 시스템이 결정할 복수형을 나누고, 일곱 가지 수량으로 실제 화면 문구를 검수합니다.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;"><span class="dx-tag-chip">AI</span><span class="dx-tag-chip">localization</span><span class="dx-tag-chip">quality-assurance</span><span class="dx-tag-chip">work-design</span></div>
+<p><img src="/blog/images/why-two-and-twelve-tickets-need-different-polish-words-cover.png" alt="박물관 매표소의 나무 카운터 위에 낱장 입장권과 여러 장의 입장권을 놓은 개념 표지" loading="lazy"></p>
+<p><em>표지는 GPT Image 2로 제작한 개념 이미지입니다.</em></p>
+<p>박물관 예매 화면에 ‘입장권 2장’이 보인다. 언어를 폴란드어로 바꾸면 <strong>2 bilety</strong>다. 이제 단체 관람객이 열 명 더 합류해 수량을 12로 바꾼다. 숫자만 갈아 끼운 화면에는 <strong>12 bilety</strong>가 뜬다. 이 자리에 들어갈 표기는 <strong>12 biletów</strong>다. 번역 검수자가 두 장을 담아 보았을 때는 발견할 수 없었던 오류다.</p>
+<p>이 글의 예매 화면은 가상의 사례다. 장바구니 한 줄에 독립적으로 표시할 ‘수량 + 입장권’이라는 짧은 명사구를 다룬다. 번역 모델에 한국어 예시 한 줄을 건네 번역문 한 줄을 받는 작업에서, 빠진 납품물이 무엇인지 살펴보자.</p>
+<h2>번역 문구를 두 칸만 받으면 어디서 틀릴까</h2>
+<p>영어판에서 입장권 수량을 <code>1 ticket</code>과 <code>2 tickets</code>로 시험했다고 하자. 같은 방식으로 폴란드어판도 ‘한 장일 때 bilet, 그 밖에는 bilety’ 두 칸만 받으면 검수용 수량 1과 2는 모두 통과한다. 다른 수량을 넣어 보면 차이가 보인다.</p>
+<div class="table-scroll"><table><thead><tr><th>수량</th><th>두 칸짜리 화면</th><th>이 화면에 쓸 표기</th><th>폴란드어 기수 범주</th></tr></thead><tbody><tr><td>0</td><td>0 bilety</td><td>0 biletów</td><td>many</td></tr><tr><td>1</td><td>1 bilet</td><td>1 bilet</td><td>one</td></tr><tr><td>2</td><td>2 bilety</td><td>2 bilety</td><td>few</td></tr><tr><td>5</td><td>5 bilety</td><td>5 biletów</td><td>many</td></tr><tr><td>12</td><td>12 bilety</td><td>12 biletów</td><td>many</td></tr><tr><td>21</td><td>21 bilety</td><td>21 biletów</td><td>many</td></tr><tr><td>22</td><td>22 bilety</td><td>22 bilety</td><td>few</td></tr></tbody></table></div>
+<p>표에서 유심히 볼 쌍은 2와 12, 12와 22다. 세 수 모두 끝자리가 2다. 폴란드어 기수 규칙에서 정수의 끝자리가 2·3·4여도 끝 두 자리가 12·13·14라면 <code>few</code>에 들지 않는다. ‘끝자리 2’를 보고 낱말을 고르는 임시 수정은 12에서 다시 틀린다. 마찬가지로 21의 끝자리가 1이어도 이 표에서 <code>one</code>인 수는 1뿐이다. <a href="https://www.unicode.org/cldr/charts/49/supplemental/language_plural_rules.html#pl">Unicode CLDR의 폴란드어 수량 규칙</a></p>
+<h2>모델에 줄 일과 코드에 남길 일</h2>
+<p>번역을 의뢰할 때는 문구가 들어갈 화면도 보여 준다. 예를 들어 ‘박물관 장바구니의 독립된 줄, 품목은 일반 입장권, 수량은 0 이상의 정수, 예시는 1·2·5·12·22장’이라고 적는다. 모델에는 각 범주에 맞는 <strong>문구 후보</strong>를 받고, 폴란드어 검토자는 실제 화면에 들어갈 표현을 승인한다. 입장권을 뜻하는 <em>bilet</em>의 굴절표에서도 <em>bilety</em>와 <em>biletów</em>를 대조할 수 있다. <a href="https://pl.wiktionary.org/wiki/bilet">폴란드어 사전의 bilet 굴절표</a></p>
+<p>사용자가 수량을 변경할 때마다 모델에 다시 물을 필요는 없다. 브라우저의 <code>Intl.PluralRules</code>가 해당 수의 범주를 고르면, 화면은 그 키에 연결한 승인 문구를 꺼낸다. <code>select(12)</code>가 돌려주는 값은 <code>many</code>다. 이 값에 어떤 단어를 연결할지는 번역 리소스가 책임진다. <a href="https://tc39.es/ecma402/#sec-intl.pluralrules.prototype.select">ECMA-402의 Intl.PluralRules.prototype.select</a></p>
+<pre><code class="language-js">const rules = new Intl.PluralRules(&quot;pl&quot;, { type: &quot;cardinal&quot; });
+const forms = { one: &quot;bilet&quot;, few: &quot;bilety&quot;, many: &quot;biletów&quot; };
+
+function ticketLabel(count) {
+  if (!Number.isSafeInteger(count) || count &lt; 0) {
+    throw new RangeError(&quot;Expected a nonnegative ticket count&quot;);
+  }
+  const category = rules.select(count);
+  if (!Object.hasOwn(forms, category)) {
+    throw new Error(&quot;Missing ticket form: &quot; + category);
+  }
+  return count + &quot; &quot; + forms[category];
+}
+
+for (const count of [0, 1, 2, 5, 12, 21, 22]) {
+  console.log(ticketLabel(count));
+}</code></pre>
+<p>폴란드어를 지원하는 JavaScript 런타임에서 위 코드를 실행하면 출력 순서대로 <strong>0 biletów, 1 bilet, 2 bilety, 5 biletów, 12 biletów, 21 biletów, 22 bilety</strong>가 나온다. 구현에는 정수만 받는 조건이 있다. 소수 수량을 파는 상품으로 예제를 옮길 때는 <code>other</code>를 포함한 범주와 표시 자릿수를 다시 검토해야 한다. ‘첫 번째 관람객’ 같은 순서 표현도 별도 문구다.</p>
+<h2>검수자가 실제 장바구니에서 확인할 것</h2>
+<p>번역 납품서에 <strong>화면 위치, 수량, 기대 문구</strong>를 한 세트로 남긴다. 검수자는 같은 장바구니에서 2장을 담고, 12장으로 늘렸다가 22장으로 바꾼다. 이 순서에서는 숫자와 단어가 함께 바뀌는지, 수량만 갱신되고 이전 단어가 남는지 눈으로 확인할 수 있다. 0장일 때 상품 줄을 숨기는 서비스라면 ‘0 biletów’ 표기는 함수 검사에 남겨 두고, 화면 검사에는 ‘상품 줄이 사라짐’을 기대 결과로 쓴다.</p>
+<p>마지막으로 장바구니의 한 줄과 결제 확인 메일의 완전한 문장은 따로 승인한다. 품목 이름이 문장 안에서 맡는 역할에 따라 격이나 어순이 달라질 수 있다. 팀이 다음에도 쓸 수 있는 자료는 <strong>어떤 화면에서 어떤 수량으로 어떤 문구를 확인했는지</strong> 적어 둔 검수표다. 다음 기획자가 새 화면에 입장권 수량을 넣을 때, 번역을 그대로 가져와도 되는 범위를 그 표에서 확인할 수 있다.</p>
+            </div>
+            <aside class="panel-card" style="padding:24px;margin-top:40px;" aria-label="AX 실무 읽기 안내">
+                <span class="dx-kicker">AI · AX / NEXT STEP</span>
+                <h2 style="font-size:22px;margin:12px 0;">도구에서 업무 전환으로</h2>
+                <p style="color:var(--muted);line-height:1.7;">이 글의 주제를 업무 설계, 지식 관리, 자동화, 검증과 연결해 보세요. 특정 도구에 한정되지 않는 읽기 경로를 정리했습니다.</p>
+                <a class="btn-ghost" href="/blog/ax/">AX 실무 가이드 보기 →</a>
+            </aside>
+            <nav class="spec-list" style="margin-top:64px;" aria-label="Post navigation">
+                <a id="prev-post" href="/blog/posts/drawing-seven-shadows-with-one-light-angle/" class="spec-row" style="text-decoration:none;"><span class="k">← PREV</span><span>해를 낮추면 일곱 줄이 길어진다, Three.js로 그리는 그림자 악보</span></a>
+                <a id="next-post" href="/blog/posts/weaving-diagonals-from-the-same-two-colors/" class="spec-row" style="text-decoration:none;"><span>색의 양은 그대로인데 사선이 생긴다, Three.js로 짜는 두 색의 직물</span><span class="k">NEXT →</span></a>
+            </nav>
+        </article>
+    </main>
+    <!-- SHARED_FOOTER_START -->
+<footer class="dx-footer">
+    <a href="/"><img src="/dexa_logo_light.svg" alt="DEXA" width="145" height="46" loading="lazy"></a>
+    <div class="footer-links">
+      <h4>Sitemap</h4>
+      <a href="/#works">Works</a><a href="/#portfolio">Exhibitions</a><a href="/#devlab">Dev Lab</a>
+      <a href="/blog/">Blog</a><a href="/#about">About</a><a href="/#solutions">Education &amp; AX</a><a href="/#contact">Contact</a>
+    </div>
+    <div class="footer-legal">
+      <h4>Legal</h4>
+      <p class="dx-footer-note">© 2026 DEXA. All rights reserved.</p>
+    </div>
+  </footer>
+    <!-- SHARED_FOOTER_END -->
+    <script src="/blog/blog.js"></script>
+</body>
+</html>
