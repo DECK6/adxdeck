@@ -1,10 +1,9 @@
 import { publicNative, validSlug } from './catalog.mjs';
+import { channel, videoId as idPattern, recentPublicVideos } from './youtube-public.mjs';
 
 // The public channel is the source of truth. Never ship a list of future video IDs.
-const channel = 'UCql4ECTCGjDx5jFG65SIyZg';
 const source = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + channel;
 const key = 'published-youtube-v1';
-const idPattern = /^[\w-]{11}$/;
 
 function workId(link) {
   try {
@@ -14,6 +13,12 @@ function workId(link) {
     if (url.pathname === '/works/') return url.hash.match(/^#work=([a-z0-9-]+)$/)?.[1];
     return url.pathname.match(/^\/works\/([a-z0-9-]+)(?:\/en)?\/?$/)?.[1];
   } catch { return; }
+}
+
+function singleWork(text) {
+  const links = text.replaceAll('&amp;', '&').match(/https:\/\/dexa\.art\/works\/[^\s<>"']+/g) || [];
+  const slugs = new Set(links.map(workId).filter(slug => slug && validSlug(slug)));
+  if (slugs.size === 1) return [...slugs][0];
 }
 
 export function parseFeed(xml, now) {
@@ -28,9 +33,8 @@ export function parseFeed(xml, now) {
     if (!idPattern.test(id) || !entry.includes('<yt:channelId>' + channel + '</yt:channelId>') ||
         !Number.isFinite(published) || published > now) continue;
     const text = entry.match(/<media:description>([\s\S]*?)<\/media:description>/)?.[1] || '';
-    const links = text.replaceAll('&amp;', '&').match(/https:\/\/dexa\.art\/works\/[^\s<>"']+/g) || [];
-    const slugs = new Set(links.map(workId).filter(slug => slug && validSlug(slug)));
-    if (slugs.size === 1) entries.push({slug: [...slugs][0], id, published});
+    const slug = singleWork(text);
+    if (slug) entries.push({slug, id, published});
   }
   return entries;
 }
@@ -41,22 +45,36 @@ export async function publicPosts(history, requestFeed, now = Date.now()) {
   const saved = await history.get(key, 'json').catch(() => { canWrite = false; return null; });
   const films = new Map(Object.entries(saved || {}).filter(([slug, entry]) =>
     validSlug(slug) && idPattern.test(entry?.id || '') && Number.isFinite(entry.published) && entry.published <= now));
-  let changed = false;
+  let entries = [];
   try {
-    const response = await requestFeed(source, { redirect: 'manual', signal: AbortSignal.timeout(6500) });
+    const response = await requestFeed(source, { redirect: 'manual', signal: AbortSignal.timeout(2750) });
     if (!response.ok) throw Error('Channel HTTP ' + response.status);
     const xml = await response.text();
     if (xml.length > 1024 * 1024) throw Error('Feed too large');
-    for (const {slug, id, published} of parseFeed(xml, now)) {
-      if ((films.get(slug)?.published ?? -1) >= published) continue;
-      films.set(slug, {id, published});
-      changed = true;
-    }
+    entries = parseFeed(xml, now);
   } catch (error) {
     const category = /^(?:Channel HTTP \d{3}|Unexpected public feed|Feed too large)$/.test(error.message)
       ? error.message : error.name === 'TimeoutError' ? 'timeout' : 'transport ' + error.name;
     console.warn('work-feed:', category);
-    if (!films.size) throw error;
+    try {
+      const known = new Set([...films.values()].map(film => film.id));
+      const videos = await recentPublicVideos(requestFeed, known, now);
+      for (const {id,published,description} of videos) {
+        const slug = singleWork(description);
+        if (slug) entries.push({slug,id,published});
+      }
+    } catch (failure) {
+      const label = /^(?:HTTP \d{3}|wrong channel|wrong tab|missing data|invalid data|oversize response|truncated data)$/.test(failure.message)
+        ? failure.message : failure.name;
+      console.warn('work-feed: public listing', label);
+    }
+    if (!films.size && !entries.length) throw error;
+  }
+  let changed = false;
+  for (const {slug,id,published} of entries) {
+    if ((films.get(slug)?.published ?? -1) >= published) continue;
+    films.set(slug, {id,published});
+    changed = true;
   }
   if (canWrite && changed) await history.put(key, JSON.stringify(Object.fromEntries(films))).catch(() => {});
   return Object.fromEntries([...films].map(([slug, film]) => [slug, film.id]));

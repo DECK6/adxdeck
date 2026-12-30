@@ -545,6 +545,7 @@ window.PORTFOLIO = {
       "captionEn": "Seoul folds overhead as the balance between arrivals and departures shifts at its subway stations. By evening, the light casts just two shadows.",
       "creditEn": "Concept, direction, programming and music by DECK · Ableton Live · Blender · Three.js · Hourly ridership and station locations from Seoul Metro",
       "social": [
+        "https://www.youtube.com/watch?v=uyIKJz9FlSU",
         "https://www.instagram.com/dexaart/reel/DhiPyo-tfGK/",
         "https://www.linkedin.com/feed/update/urn:li:activity:7543678128230096896/",
         "https://www.threads.com/@dexaart/post/DhiPTB6mQ3K"
@@ -607,7 +608,12 @@ window.PORTFOLIO = {
       "credit": "구상·연출·프로그래밍·음악 육대근(DECK) · Ableton Live · Blender · Three.js · Metal · 서울특별시 일반음식점 인허가 자료",
       "subtitleEn": "Letters Shared by Twenty-Five Districts",
       "captionEn": "A neon letter lights up only when it appears in restaurant names in all 25 districts of Seoul. As the signs go dark, the city’s name survives in borrowed light.",
-      "creditEn": "Concept, direction, programming and music by DECK · Ableton Live · Blender · Three.js · Metal · Restaurant licensing records from the Seoul Metropolitan Government"
+      "creditEn": "Concept, direction, programming and music by DECK · Ableton Live · Blender · Three.js · Metal · Restaurant licensing records from the Seoul Metropolitan Government",
+      "social": [
+        "https://www.instagram.com/dexaart/reel/DhjvsJKyGvC/",
+        "https://www.linkedin.com/feed/update/urn:li:activity:7543888631837540353/",
+        "https://www.threads.com/@dexaart/post/DhjvsIRE-0S"
+      ]
     },
     {
       "id": "when-we-sang",

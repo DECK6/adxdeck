@@ -187,3 +187,69 @@ test('a failed history read never overwrites confirmed videos with a partial fee
   assert.deepEqual(await publicPosts(store,async()=>new Response(feed(live)),now),{'when-we-sang':'qF2BHRS4LeE'});
   assert.equal(writes,0);
 });
+
+const listed = (ids, author = channel) => {
+  const contents = ids.map(contentId => ({
+    richItemRenderer: {content: {lockupViewModel: {contentId, contentType:'LOCKUP_CONTENT_TYPE_VIDEO'}}}
+  }));
+  const tabRenderer = {selected:true,endpoint:{commandMetadata:{webCommandMetadata:{url:'/@dexa_generative_art/videos'}}},content:{richGridRenderer:{contents}}};
+  const data = {metadata:{channelMetadataRenderer:{externalId:author}},contents:{twoColumnBrowseResultsRenderer:{tabs:[{tabRenderer}]}}};
+  return '<script>var ytInitialData = ' + JSON.stringify(data) + ';</script>';
+};
+function player(id, details = {}, micro = {}, status = 'OK') {
+  const data = {
+    videoDetails:{videoId:id,channelId:channel,shortDescription:'A film }; with a quote " and a link\n'+origin+'?lang=en#work=example',isPrivate:false,...details},
+    playabilityStatus:{status},
+    microformat:{playerMicroformatRenderer:{publishDate:'2026-12-30T03:56:00Z',isUnlisted:false,...micro}}
+  };
+  return '<script>var ytInitialPlayerResponse = ' + JSON.stringify(data) + ';var tail = {};</script>';
+}
+
+test('Atom 503 can recover a newly public film from the official channel videos tab and the matching public player', async () => {
+  const history = store();
+  const initial = {'when-we-sang':'qF2BHRS4LeE'};
+  assert.deepEqual(await publicPosts(history,async()=>new Response(feed(live)),now),initial);
+  const requested=[];
+  const query = async (url,options) => {
+    assert.equal(options.redirect,'manual');
+    requested.push(url);
+    if(url.includes('/feeds/')) return new Response('',{status:503});
+    if(url.endsWith('/videos'))return new Response(listed(['qF2BHRS4LeE','ExampleA_01','bad!','ExampleA_01']));
+    return new Response(player('ExampleA_01'));
+  };
+  const recovered={...initial,example:'ExampleA_01'};
+  assert.deepEqual(await publicPosts(history,query,now),recovered);
+  assert.deepEqual(requested,[
+    'https://www.youtube.com/feeds/videos.xml?channel_id='+channel,
+    'https://www.youtube.com/channel/'+channel+'/videos',
+    'https://www.youtube.com/watch?v=ExampleA_01'
+  ]);
+  assert.deepEqual(await publicPosts(history,query,now),recovered);
+  assert.equal(requested.filter(url=>url.includes('/watch')).length,1,'never re-read a known video');
+  assert.equal(history.writes,2);
+});
+
+test('channel fallback rejects unlisted, wrong, private, forthcoming, blocked, ambiguous or malformed players',async()=>{
+  const id='ExampleA_01';
+  const invalid = [
+    player(id,{isPrivate:true}),player(id,{channelId:'other'}),player(id,{isUpcoming:true}),
+    player(id,{}, {isUnlisted:true}),player(id,{isLiveContent:true}),player('ExampleB_02'),
+    player(id,{}, {publishDate:'2030-01-01T04:00:00Z'}),player(id,{}, {publishDate:'unknown'}),
+    player(id,{}, {},'LOGIN_REQUIRED'),player(id,{shortDescription:origin+'one/ and '+origin+'two/'}),
+    '<script>var ytInitialPlayerResponse = alert(1);</script>'
+  ];
+  for(const body of invalid){
+    const history=store();
+    await publicPosts(history,async()=>new Response(feed(live)),now);
+    const load=async url=>url.includes('/feeds/')?new Response('',{status:503}):
+      new Response(url.endsWith('/videos')?listed([id]):body);
+    assert.deepEqual(await publicPosts(history,load,now),{'when-we-sang':'qF2BHRS4LeE'});
+    assert.equal(history.writes,1);
+  }
+  let calls=0;
+  await assert.rejects(publicPosts(store(),async url=>{
+    calls++;
+    return url.includes('/feeds/')?new Response('',{status:503}):new Response(listed([id],'wrong channel'));
+  },now));
+  assert.equal(calls,2);
+});
