@@ -12,7 +12,7 @@ const post = (link, id = 'qF2BHRS4LeE', published = '2026-12-30T00:14:34Z', auth
 const feed = (...posts) => `<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015"><author><uri>https://www.youtube.com/channel/${channel}</uri></author>${posts.join('')}</feed>`;
 const origin = 'https://dexa.art/works/';
 const live = post(origin + '?lang=en#work=when-we-sang');
-const next = post(origin + 'four-days-the-forest-walked/en/', 'ExampleA_01', '2026-12-30T04:00:00Z');
+const next = post(origin + 'example-next-film/en/', 'ExampleA_01', '2026-12-30T04:00:00Z');
 
 test('a scheduled upload needs public evidence, the right channel, one exact work address and a past publication date', () => {
   const xml = feed(live, next,
@@ -21,7 +21,7 @@ test('a scheduled upload needs public evidence, the right channel, one exact wor
     post('https://example.net/works/other/'), post(origin + 'one/ and ' + origin + 'two/'),
     post(origin + 'bad-id/', 'bad/format!'), post(origin + 'constructor/'));
   assert.deepEqual(parseFeed(xml, now).map(x => x.slug), ['when-we-sang']);
-  assert.deepEqual(parseFeed(xml, now + 61000).map(x => x.slug), ['when-we-sang','four-days-the-forest-walked']);
+  assert.deepEqual(parseFeed(xml, now + 61000).map(x => x.slug), ['when-we-sang','example-next-film']);
   assert.deepEqual(parseFeed(feed(post(origin + 'ink-breath/'), post(origin + '#work=gyeol')), now).map(x => x.slug), ['ink-breath','gyeol']);
   assert.throws(() => parseFeed('<html>unavailable</html>', now));
   assert.throws(() => parseFeed(feed(live).replace(channel, 'other'), now));
@@ -47,7 +47,7 @@ test('public post lookup keeps confirmed history outside the feed, tolerates out
   assert.deepEqual(await read(feed(live, next)), expected);
   assert.deepEqual(await read(feed(live, next)), expected);
   assert.equal(history.writes, 1);
-  const both = { ...expected, 'four-days-the-forest-walked':'ExampleA_01' };
+  const both = { ...expected, 'example-next-film':'ExampleA_01' };
   assert.deepEqual(await read(feed(next), now + 61000), both);
   assert.deepEqual(await read('<html>try again</html>', now + 62000), both);
   assert.deepEqual(await publicPosts(history, async () => {throw Error('offline');}, now + 64000), both);
@@ -75,7 +75,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 test('live posts fill all matching cards once in order, invalid and unconfirmed IDs stay absent', async () => {
-  const rows = ['ink-breath','ink-breath','gyeol','seoul-underside','when-we-sang'].map((filmSocials,i) => ({
+  const rows = ['ink-breath','ink-breath','gyeol','example-release','when-we-sang'].map((filmSocials,i) => ({
     dataset:{filmSocials,filmTitle:'Work '+i}, hidden:i!==4,
     children:i===4?[{href:'https://www.youtube.com/watch?v=qF2BHRS4LeE'}]:[],
     querySelectorAll() { return this.children; },
@@ -113,7 +113,7 @@ test('live posts fill all matching cards once in order, invalid and unconfirmed 
   native = {
     'ink-breath':{threads:'ExampleB_02',instagram:'reel/ExampleA_01',linkedin:'activity:1234567890123456789'},
     gyeol:{instagram:'../invalid',linkedin:'javascript:alert(1)',threads:'https://invalid.example/'},
-    'seoul-underside':{instagram:'reel/ExampleA_01',threads:'ExampleB_02'}
+    'example-release':{instagram:'reel/ExampleA_01',threads:'ExampleB_02'}
   };
   await events.visibilitychange();
   for (const row of rows.slice(0,2)) {
@@ -122,8 +122,8 @@ test('live posts fill all matching cards once in order, invalid and unconfirmed 
   }
   assert.ok(rows[2].hidden);
   assert.equal(rows[3].hidden,false);
-  upcoming['seoul-underside']='ExampleC_03';
-  native['seoul-underside'].linkedin='activity:1234567890123456789';
+  upcoming['example-release']='ExampleC_03';
+  native['example-release'].linkedin='activity:1234567890123456789';
   await events.visibilitychange();
   await events.visibilitychange();
   assert.equal(rows[1].children.length,4);

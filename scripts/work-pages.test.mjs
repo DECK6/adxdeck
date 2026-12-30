@@ -69,7 +69,7 @@ test('a crawler gets the correct URL, artwork title and distinct cover in every 
       assert.ok(html.includes('src="/works/share.js?v='),url);
     }
   }
-  assert.equal(images.size,27);
+  assert.equal(images.size,25);
 });
 
 test('a portrait JPEG with camera rotation has the same displayed dimensions in the page and its share preview', () => {
@@ -126,7 +126,7 @@ test('each film page keeps its media, controls, localized artist statement, cred
   }
 });
 
-test('sitemap includes all 54 localized work canonical URLs once', () => {
+test('sitemap includes all 50 localized work canonical URLs once', () => {
   const xml = read('sitemap.xml');
   for (const id of [...order, ...projectRoutes]) for (const en of [false,true]) {
     const url='https://dexa.art'+route(id,en);

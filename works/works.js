@@ -17,8 +17,6 @@ window.PORTFOLIO = {
     "residual-stress",
     "while-crossing-the-seasons",
     "seoul-in-the-making",
-    "seoul-underside",
-    "four-days-the-forest-walked",
     "when-we-sang"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
@@ -515,71 +513,6 @@ window.PORTFOLIO = {
         "https://www.instagram.com/dexaart/reel/DhcbcdivU4Y/",
         "https://www.linkedin.com/feed/update/urn:li:activity:7542859513335357440/",
         "https://www.threads.com/@dexaart/post/Dhcbcvtmbqr"
-      ]
-    },
-    {
-      "id": "seoul-underside",
-      "title": "서울의 뒷면",
-      "subtitle": "아침과 저녁 사이",
-      "titleEn": "The Underside of Seoul",
-      "year": 2026,
-      "group": "individual",
-      "caption": "오후 두 시, 서울이 머리 위로 건너간다. 저녁빛이 스물일곱 곳을 훑자 두 그림자가 남는다.",
-      "description": {
-        "ko": "아침에 서 있던 자리에 저녁에도 서 있는 사람을 보았다면, 그가 온종일 거기 있었다고 말할 수 있을까. 나는 이 질문을 서울이라는 크기로 옮겨 보았다.\n\n2025년 9월 10일, 서울 지하철 1~8호선의 승하차 기록을 한 시간씩 읽었다. 여러 노선이 만나는 역은 노선마다 따로 세었다. 그렇게 서울을 272곳으로 나누었다.\n\n카메라는 한자리에 세워 두고 서울을 움직였다. 아침 여덟 시와 견주어 타는 사람과 내리는 사람 중 더 많은 쪽이 바뀌면, 그 일대의 건물들이 지평선을 건넌다. 오후 두 시, 머리 위의 도시가 발밑의 도시보다 커진다. 길의 뒷면이 처마가 된다.\n\n저녁 여섯 시에 아침과 같은 쪽에 서 있는 스물일곱 곳 중 스물다섯 곳은 이미 반대편을 다녀왔다. 나는 그사이에 흐른 시간을 건물의 재료로 쓰기로 했다. 돌아온 건물의 바닥을 빛이 통과하게 했다.\n\n저녁빛이 거리를 훑고 지나가면 두 그림자가 남는다. 2호선 홍대입구에서는 줄곧 내리는 사람이, 8호선 모란에서는 줄곧 타는 사람이 더 많았다. 제자리를 지킨 두 곳이 서로 반대 방향으로 긴 그림자를 드리운다.",
-        "en": "If you saw someone standing in the same spot at dawn and at dusk, could you say they had been there all day? I wanted to ask that question on the scale of Seoul.\n\nI read the hourly passenger counts for Seoul’s subway lines 1 through 8 on September 10, 2025. At an interchange, I counted each line separately. That gave me 272 places.\n\nI kept the camera still and let Seoul move. At each station, I compared the number of people boarding with the number getting off. Wherever the balance reverses from eight in the morning, a cluster of buildings crosses the horizon. By two in the afternoon, there is more city overhead than underfoot. The underside of a road becomes a roof.\n\nAt six in the evening, twenty-seven places stand on the same side as they did that morning. Twenty-five have already crossed over and come back. I wanted to build the intervening hours into the architecture, so I let light pass through the floors of every building that returned.\n\nTwo shadows remain. All day, more people got off than boarded at Hongik University on Line 2. At Moran on Line 8, the reverse held true. The two places that stayed put cast their shadows in opposite directions."
-      },
-      "poster": "/works/assets/posters/seoul-underside.jpg",
-      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261229-noosphere/seoul-underside.mp4",
-      "resolution": [
-        3840,
-        2160
-      ],
-      "fps": 30,
-      "duration": 120,
-      "sound": true,
-      "loop": false,
-      "credit": "구상·연출·프로그래밍·음악 육대근(DECK) · Ableton Live · Blender · Three.js · 서울교통공사 지하철 승하차·역사 위치 자료",
-      "subtitleEn": "Between Morning and Evening",
-      "captionEn": "Seoul folds overhead as the balance between arrivals and departures shifts at its subway stations. By evening, the light casts just two shadows.",
-      "creditEn": "Concept, direction, programming and music by DECK · Ableton Live · Blender · Three.js · Hourly ridership and station locations from Seoul Metro",
-      "social": [
-        "https://www.youtube.com/watch?v=uyIKJz9FlSU",
-        "https://www.instagram.com/dexaart/reel/DhiPyo-tfGK/",
-        "https://www.linkedin.com/feed/update/urn:li:activity:7543678128230096896/",
-        "https://www.threads.com/@dexaart/post/DhiPTB6mQ3K"
-      ]
-    },
-    {
-      "id": "four-days-the-forest-walked",
-      "title": "숲이 걸은 나흘",
-      "subtitle": "나무를 세던 사람들의 걸음",
-      "titleEn": "Four Days the Forest Walked",
-      "year": 2026,
-      "group": "individual",
-      "caption": "뉴욕의 가로수를 세던 사람들의 걸음이 숲의 발이 된다. 숲이 지나간 길에 네 그루의 나무가 거꾸로 선다.",
-      "description": {
-        "ko": "나무를 세고 나면 장부에는 나무가 남는다. 한 그루에서 다음 한 그루까지, 길을 건너고 모퉁이를 돌았을 사람들의 걸음은 어디에 남을까.\n\n나는 그 걸음을 모아서 나무에게 돌려주고 싶었다.\n\n뉴욕의 가로수 조사에서 살아 있다고 기록된 나무는 652,173그루다. 자원봉사자와 전담 조사원, 시 공원국 직원의 기록이 다섯 자치구에서 모두 겹친 날을 찾았다. 506일 가운데 나흘이었다. 그 나흘이 모두 2015년 가을의 마흔 날 안에 들어 있었다.\n\n다섯 자치구는 숲을 떠받치는 다섯 다발의 뿌리가 되었다. 다발마다 세 갈래가 감겨 있다. 기록이 비는 갈래는 땅을 쥔다. 10월 27일, 마흔 날 중 가장 많은 6,494그루를 센 날에도 숲의 양 끝은 여전히 땅에 붙어 있다.\n\n앞발이 다음 자리를 움켜쥔 뒤에도 뒷발은 한동안 처음 디딘 자리를 놓지 않는다. 나는 그 짧은 동안 서로 얼굴도 모를 사람들이 한 몸의 무게를 나누어 드는 모습을 본다.\n\n네 번째 걸음이 끝난 뒤에는 숲이 떠난 길을 조금 더 바라본다. 위에는 빈 하늘인데 물속에는 나무가 한 그루씩 서 있다. 오른쪽으로 걸어간 숲의 발소리가 이번에는 왼쪽으로 돌아온다.",
-        "en": "When the count is over, the trees remain in the ledger. Where do we keep the footsteps of the people who crossed streets and turned corners to get from one tree to the next?\n\nI wanted to gather those footsteps and give them back to the trees.\n\nNew York City’s street tree census recorded 652,173 living trees. I looked for dates when volunteers, census staff and city parks employees had all made entries in each of the five boroughs. In a span of 506 days, I found four. All four fell within forty days in the autumn of 2015.\n\nEach borough becomes a bundle of roots, each bundle a braid of three strands. A strand with no entry that day holds on to the ground. On October 27, the busiest day of those forty, 6,494 trees were recorded. The leaves flash silver. Both ends of the forest stay planted.\n\nEven after a front foot grips the road ahead, a hind foot holds on for a moment. In that brief interval I can see people who may never have met sharing the weight of a single body.\n\nAfter the fourth step, linger on the road. There is only sky above it, yet a tree stands in each pool of water. The forest walked to the right. The sound of its steps travels back to the left."
-      },
-      "poster": "/works/assets/posters/four-days-the-forest-walked.jpg",
-      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261229-noosphere/four-days-the-forest-walked.mp4",
-      "resolution": [
-        3840,
-        2160
-      ],
-      "fps": 30,
-      "duration": 180,
-      "sound": true,
-      "loop": true,
-      "credit": "구상·연출·프로그래밍·음악 육대근(DECK) · Ableton Live · Blender · Three.js · 뉴욕시 공원국 2015 가로수 총조사",
-      "subtitleEn": "The Footsteps of the Tree Counters",
-      "captionEn": "A forest borrows the footsteps of the people who counted New York City’s street trees. In 506 days of records, it takes just four steps.",
-      "creditEn": "Concept, direction, programming and music by DECK · Ableton Live · Blender · Three.js · Street tree data from NYC Parks, 2015 Street Tree Census",
-      "social": [
-        "https://www.instagram.com/dexaart/reel/DhjbAAjyFec/",
-        "https://www.linkedin.com/feed/update/urn:li:activity:7543843378732613632/",
-        "https://www.threads.com/@dexaart/post/DhjbDuJjT4s"
       ]
     },
     {
