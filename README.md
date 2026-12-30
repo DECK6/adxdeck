@@ -6,6 +6,7 @@
 
 - `works/works.js`에서 대표작, 공개 영상 순서와 한영 설명을 관리합니다. `preview`에는 첫 화면에서 반복할 짧은 무음 파일의 경로를 넣습니다. 값이 없으면 포스터를 표시합니다.
 - `projects.json`에서 전시, 개발 프로젝트와 교육 내용을 관리합니다. Dev Lab은 DEXA Dome Lab, Anamorphic Sim, Ringsplat을 먼저 보여 주고 전체 목록을 펼칠 수 있습니다.
+- 영상의 `social` 배열에는 공개가 확인된 작품별 게시물 주소를 YouTube, Instagram, LinkedIn, Threads 순으로 넣습니다. 전시는 `links`의 `url`과 `label`을 사용합니다. 한 채널에 영상이 두 편이면 `label`에 각 영상의 제목을 적어 구분합니다. 계정 홈, 예약 주소, 추적 매개변수는 넣지 않습니다. 공개 게시물이 없는 작품은 해당 항목을 생략합니다.
 - `node blog/build.js`로 작품 목록과 두 홈, [블로그](blog/BLOG-GUIDE.md)를 함께 생성합니다. 한국어 홈의 `SHARED_NAV`와 `SHARED_FOOTER`를 바꾸면 블로그 목록과 개별 글에도 반영됩니다. 생성된 작품과 최근 글 영역은 원본에서 수정합니다.
 
 저장소 루트에서 생성 결과를 확인합니다. 사이트맵 검사가 블로그 파일을 다시 쓰므로 전체 테스트는 파일별로 순서대로 실행합니다.

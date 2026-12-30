@@ -187,6 +187,9 @@ function galleryHarness(hash = '', search = '') {
     return elements.get(selector);
   };
   const html = read('works/index.html');
+  for (const [outerHTML, id] of html.matchAll(/<div class="work-socials" data-film-socials="([^"]+)">[\s\S]*?<\/div>/g)) {
+    nodes.push({ attributes: { 'data-film-socials': id }, dataset: { filmSocials: id }, outerHTML });
+  }
   for (const match of html.matchAll(/<[a-z][\w-]*\b([^>]*\bdata-(?:copy|page-language|language|filter|project-count)[^>]*)>/g)) {
     const attributes = Object.fromEntries([...match[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(m => [m[1], m[2]]));
     const key = attributes.id ? `#${attributes.id}` : match[0];
@@ -727,5 +730,79 @@ test('When We Sang closes the collection with the bilingual artist note and a tw
     assert.ok(card.includes(title) && card.includes('02:00') && card.includes(video.poster));
     page.next();
     assert.equal(page.location.hash, '#work=ink-breath');
+  }
+});
+
+function socialUrls(markup) {
+  const row = markup.match(/<div class="work-socials"[^>]*>([\s\S]*?)<\/div>/)?.[1] || '';
+  return [...row.matchAll(/<a ([^>]+)>([\s\S]*?)<\/a>/g)].map(([, attrs, content]) => {
+    const url = attrs.match(/href="([^"]+)"/)[1];
+    const names = { 'www.youtube.com': 'YouTube', 'www.instagram.com': 'Instagram',
+      'www.linkedin.com': 'LinkedIn', 'www.threads.com': 'Threads' };
+    const name = names[new URL(url).hostname];
+    assert.ok(name, url);
+    assert.match(attrs, /target="_blank"/);
+    assert.match(attrs, /rel="noopener noreferrer"/);
+    assert.match(attrs, new RegExp('aria-label="' + name + ' · [^"]+"'));
+    assert.match(content, /<svg [^>]*aria-hidden="true"[^>]*>/);
+    assert.ok(content.includes('href="#social-' + name.toLowerCase() + '"'), url);
+    assert.equal(content.replace(/<[^>]+>/g, '').trim(), name);
+    return url;
+  });
+}
+
+test('social links point to the film posts on both homes and the standalone gallery', () => {
+  const newest = catalog.works.find(work => work.id === 'when-we-sang');
+  assert.deepEqual(Array.from(newest.social || []), [
+    'https://www.youtube.com/watch?v=qF2BHRS4LeE',
+    'https://www.instagram.com/dexaart/reel/DhjVWM-hmfS/',
+    'https://www.linkedin.com/feed/update/urn:li:activity:7543830928503029760/',
+    'https://www.threads.com/@dexaart/post/DhjVBsAmbnw'
+  ]);
+  assert.ok(catalog.works.find(work => work.id === 'ink-breath').social.includes('https://www.instagram.com/dexaart/reel/DfKEqzKBpFl/'));
+  const projects = JSON.parse(read('projects.json')).filter(p => p.section === 'work');
+  for (const file of ['works/index.html', 'index.html', 'en/index.html']) {
+    const html = read(file);
+    assert.equal((html.match(/<symbol id="social-/g) || []).length, 4);
+    assert.equal((html.match(/id="viewer-socials"/g) || []).length, 1);
+    const cards = [...html.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m => m[0]);
+    for (const film of catalog.works) {
+      const attr = file === 'works/index.html' ? 'data-work' : 'data-home-film';
+      const card = cards.find(s => s.includes(attr + '="' + film.id + '"'));
+      assert.deepEqual(socialUrls(card), Array.from(film.social || []), file + ' ' + film.id);
+      assert.doesNotMatch(card, /<a [^>]*data-open=[^>]*>(?:(?!<\/a>)[\s\S])*work-socials/);
+    }
+    for (const project of projects) {
+      const card = cards.find(s => s.includes('data-project="' + project.id + '"'));
+      assert.deepEqual(socialUrls(card), (project.links || []).map(link => link.url), file + ' ' + project.id);
+      if (project.id === 'project-08') {
+        assert.match(card, /aria-label="YouTube · [^"]*Official Music Video"/);
+        assert.match(card, /aria-label="YouTube · [^"]*Psytechnographer"/);
+      }
+    }
+  }
+});
+
+test('social links stay with their film across filters, languages and viewer navigation', () => {
+  const expected = id => Array.from(catalog.works.find(f => f.id === id).social || []);
+  for (const lang of ['', '?lang=en']) {
+    const page = galleryHarness('#work=when-we-sang', lang);
+    const links = () => socialUrls(page.element('#viewer-socials').innerHTML);
+    assert.ok(links().includes('https://www.youtube.com/watch?v=qF2BHRS4LeE'));
+    assert.deepEqual(socialUrls(page.element('#featured').innerHTML), expected(catalog.featured));
+    page.next();
+    assert.deepEqual(links(), expected(ids[0]));
+    for (const film of catalog.works) {
+      page.open(film.id);
+      assert.deepEqual(links(), expected(film.id), film.id);
+      if (!film.social?.length) assert.equal(page.element('#viewer-socials').innerHTML, '');
+    }
+    for (const filter of ['confluence', 'individual', 'all']) {
+      page.filter(filter);
+      const grid = page.element('#work-grid').innerHTML;
+      const posted = catalog.works.filter(f => (filter === 'all' || f.group === filter) && f.social?.length);
+      assert.equal((grid.match(/data-film-socials=/g) || []).length, posted.length);
+      for (const film of posted) assert.ok(grid.includes('data-film-socials="' + film.id + '"'));
+    }
   }
 });

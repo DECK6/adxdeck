@@ -103,6 +103,36 @@ function exhibitionLine(work, locale) {
   return notice ? `<span class="work-exhibition" id="exhibition-${esc(work.id)}">${esc(notice)}</span>` : '';
 }
 
+// Shared by the static cards and the viewer. No platform widgets or remote icons.
+const networks = [
+  ['YouTube', /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/],
+  ['Instagram', /^https:\/\/www\.instagram\.com\/dexaart\/(?:reel|p)\/[\w-]+\/$/],
+  ['LinkedIn', /^https:\/\/www\.linkedin\.com\/feed\/update\/urn:li:(?:activity|ugcPost):\d+\/$/],
+  ['Threads', /^https:\/\/www\.threads\.com\/@dexaart\/post\/[\w-]+$/]
+];
+const socialIcons = `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <symbol id="social-youtube" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 4c-2.1 0-7.4.1-8.8.5C1.9 4.8 1.2 5.7.9 7A29 29 0 0 0 .5 12c0 2 .1 3.7.4 5 .3 1.3 1 2.2 2.3 2.5 1.4.4 6.7.5 8.8.5s7.4-.1 8.8-.5c1.3-.3 2-1.2 2.3-2.5.3-1.3.4-3 .4-5s-.1-3.7-.4-5c-.3-1.3-1-2.2-2.3-2.5C19.4 4.1 14.1 4 12 4Zm-2.5 4v8l7-4Z"/></symbol>
+    <symbol id="social-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2.1" y="2.1" width="19.8" height="19.8" rx="5.7"/><circle cx="12" cy="12" r="4.7"/></g><circle cx="18" cy="6.1" r="1.35" fill="currentColor"/></symbol>
+    <symbol id="social-linkedin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5Zm3.3 3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM4.7 9.6v10H8v-10Zm5.2 0v10h3.2v-5.2c0-1.5.6-2.3 1.9-2.3 1.2 0 1.6.8 1.6 2.3v5.2h3.2v-5.9c0-2.8-1.2-4.3-3.7-4.3-1.4 0-2.5.7-3.1 1.6V9.6Z"/></symbol>
+    <symbol id="social-threads" viewBox="0 0 24 24"><path d="M20.7 8.3C19.8 4 17 1.7 12 1.7 5.9 1.7 3 5.6 3 12s3 10.3 9 10.3c5.1 0 8.3-2.6 8.3-6.1 0-3.2-2.8-5.1-7.2-5.1-3 0-5 1.2-5 3.2 0 1.8 1.5 3 3.5 3 2.9 0 4.5-1.9 4.5-5.6 0-3.4-1.3-5.1-4.1-5.1-1.6 0-2.8.6-3.6 1.8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>`;
+
+function socialLinks(item, title = item.titleEn) {
+  const links = item.social?.map(url => ({ url })) || item.links;
+  if (!links?.length) return '';
+  const seen = new Set();
+  const anchors = links.map(({ url, label }) => {
+    const [name] = networks.find(([, pattern]) => pattern.test(url)) || [];
+    if (!name || seen.has(url)) throw new Error(`Invalid or duplicate social post for ${item.id}: ${url}`);
+    seen.add(url);
+    const detail = label && label !== name ? label : '';
+    const description = esc([name, title, detail].filter(Boolean).join(' · '));
+    return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${description}"${detail ? ` title="${esc(detail)}"` : ''}><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#social-${name.toLowerCase()}"></use></svg>${name}</a>`;
+  });
+  const film = item.social ? ` data-film-socials="${esc(item.id)}"` : '';
+  return `<div class="work-socials"${film}>${anchors.join('')}</div>`;
+}
+
 function galleryCard(work, index) {
   return `<article class="work-card" data-work="${esc(work.id)}">
           <a class="card-image" href="${esc(work.video)}" aria-label="${esc(work.title)} 전체 영상 보기">
@@ -112,7 +142,7 @@ function galleryCard(work, index) {
           <div class="card-info"><span class="card-index">${number(index)}</span><div>
             <h3><a class="card-title" href="${esc(work.video)}">${esc(work.title)}<span class="card-subtitle">${esc(work.subtitle)}</span></a></h3>
             <p class="work-english" lang="en">${esc(work.titleEn)}</p>${exhibitionLine(work, 'ko')}
-          </div><div class="card-spec">${seriesByFilm.has(work.id) ? `연작 · ${seriesByFilm.get(work.id).works.length}편` : duration(work.duration)}<br>${work.sound ? 'Sound' : 'Silent'}${work.loop ? ' · Loop' : ''}</div></div>
+          </div><div class="card-spec">${seriesByFilm.has(work.id) ? `연작 · ${seriesByFilm.get(work.id).works.length}편` : duration(work.duration)}<br>${work.sound ? 'Sound' : 'Silent'}${work.loop ? ' · Loop' : ''}</div></div>${socialLinks(work)}
         </article>`;
 }
 
@@ -127,7 +157,7 @@ function projectCard(project, index, locale, homepage = false) {
   const classes = ['work-card', 'project-card'];
   if (homepage && project.aspect === 'cinematic') classes.push('featured');
   if (project.aspect === 'panorama') classes.push('panorama');
-  const links = (project.links || []).map(link => `<a class="text-link" href="${esc(link.url)}">${esc(link.label)} <span aria-hidden="true">↗</span></a>`).join('');
+  const links = socialLinks(project, copy.title);
   return `<article class="${classes.join(' ')}" data-project="${esc(project.id)}"><a class="${homepage ? 'work-image' : 'project-image'}" href="${copy.url ? esc(copy.url) : image}" aria-label="${copy.url ? title + ' · ' + esc(copy.action) : imageLabel}"><img src="${image}" alt="${alt}" loading="lazy" decoding="async"></a><div class="${homepage ? 'work-copy' : 'project-copy'}"><p class="eyebrow" lang="en">${number(index)} / ${esc(project.category)}</p><h3>${title}</h3><p>${esc(copy.description)}</p>${en ? `<p class="${homepage ? 'credit' : 'project-credit'}">${esc(copy.credit)}</p>` : ''}${action}${links}</div></article>`;
 }
 
@@ -141,6 +171,7 @@ function replaceBlock(html, name, content) {
 }
 
 function galleryPage(html) {
+  html = replaceBlock(html, 'PORTFOLIO_SOCIAL_ICONS', socialIcons);
   html = replaceBlock(html, 'PORTFOLIO_SEO', galleryMetadata());
   html = replaceBlock(html, 'PORTFOLIO_SECTIONS', `<nav class="portfolio-sections" aria-label="포트폴리오 섹션" data-copy-aria="portfolioSections"><a href="#works"><span data-copy="films">영상 작품</span><span class="mono">${number(catalog.works.length - 1)}</span></a><a href="#projects"><span data-copy="projects">전시·프로젝트</span><span class="mono">${number(projects.length - 1)}</span></a></nav>`);
   html = replaceBlock(html, 'PORTFOLIO_FEATURED', `<section id="featured" class="featured" aria-label="대표 작품" data-copy-aria="featured">
@@ -149,7 +180,7 @@ function galleryPage(html) {
           <span class="featured-play"><span class="play-icon" aria-hidden="true">▶</span> 전체 영상 보기</span>
           <span class="image-corner">${duration(featured.duration)} / ${featured.resolution.join(' × ')}</span>
         </a>
-        <div class="featured-caption"><div><h2>${esc(featured.title)}<span>${esc(featured.subtitle)}</span></h2><p class="work-english" lang="en">${esc(featured.titleEn)} · ${featured.year}</p></div><p>${esc(featured.caption)}</p></div>
+        <div class="featured-caption"><div><h2>${esc(featured.title)}<span>${esc(featured.subtitle)}</span></h2><p class="work-english" lang="en">${esc(featured.titleEn)} · ${featured.year}</p>${socialLinks(featured)}</div><p>${esc(featured.caption)}</p></div>
       </section>`);
   html = replaceBlock(html, 'PORTFOLIO_COLLECTION', `<div id="work-grid" class="work-grid">\n        ${collection.map(galleryCard).join('\n        ')}\n        </div>`);
   html = replaceBlock(html, 'PORTFOLIO_PROJECTS', `<section id="projects" class="projects-section" aria-labelledby="projects-title" data-project-count="${projects.length}">
@@ -218,7 +249,7 @@ function homeFilm(work, index, en) {
               <div><h3>${title}</h3><p lang="${en ? 'ko' : 'en'}">${esc(en ? work.title : work.titleEn)}</p>${exhibitionLine(work, locale)}</div>
               <span class="mono">${duration(work.duration)}</span>
             </div>
-          </a>
+          </a>${socialLinks(work)}
         </article>`;
 }
 
@@ -270,7 +301,7 @@ function homePage(html, en, dialog) {
   html = replaceBlock(html, 'HOME_LAB', homeLab(en));
   html = replaceBlock(html, 'HOME_ACADEMY', entries.filter(p => p.section === 'academy').map(p =>
     `<div><h4>${esc(p.title)}</h4><p>${esc(en ? p.descriptionEn : p.description)}</p></div>`).join('\n          '));
-  html = replaceBlock(html, 'HOME_VIEWER', dialog);
+  html = replaceBlock(html, 'HOME_VIEWER', socialIcons + '\n  ' + dialog);
   html = html.replace(/(<sup id="work-count">)\d+/, (_, tag) => tag + count(collection))
              .replace(/(<sup id="project-count">)\d+/, (_, tag) => tag + count(projects))
              .replace(/(<link rel="preload" as="image" href=")[^"]+"/, (_, tag) => tag + esc(featured.poster) + '"')

@@ -57,6 +57,16 @@
   },
   {
     "id": "project-01",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/dexaart/p/DcNsf5ilHiN/"
+      },
+      {
+        "label": "Threads",
+        "url": "https://www.threads.com/@dexaart/post/DOIqPQ8kpA4"
+      }
+    ],
     "section": "work",
     "title": "상상유랑",
     "englishTitle": "le voyage dans l'imagenation",
@@ -79,6 +89,12 @@
   },
   {
     "id": "project-02",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/dexaart/p/DcNsf5ilHiN/"
+      }
+    ],
     "section": "work",
     "title": "PRECTXE",
     "englishTitle": "",
@@ -101,6 +117,12 @@
   },
   {
     "id": "project-04",
+    "links": [
+      {
+        "label": "Threads",
+        "url": "https://www.threads.com/@dexaart/post/DXLf5SlAKvs"
+      }
+    ],
     "section": "work",
     "title": "손의 잔향",
     "englishTitle": "Afterimage of the Hand",
@@ -125,6 +147,12 @@
   },
   {
     "id": "project-05",
+    "links": [
+      {
+        "label": "Threads",
+        "url": "https://www.threads.com/@dexaart/post/DXLf5SlAKvs"
+      }
+    ],
     "section": "work",
     "title": "혼돈의 호흡",
     "englishTitle": "Breath of Chaos",
@@ -149,6 +177,12 @@
   },
   {
     "id": "project-06",
+    "links": [
+      {
+        "label": "Threads",
+        "url": "https://www.threads.com/@dexaart/post/DSMEGP_E_Q0"
+      }
+    ],
     "section": "work",
     "title": "소각장의 크리스마스",
     "englishTitle": "Christmas at the Incinerator",
@@ -193,6 +227,12 @@
   },
   {
     "id": "project-03",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/dexaart/p/DcNsf5ilHiN/"
+      }
+    ],
     "section": "work",
     "title": "잔다리페스타",
     "englishTitle": "Zandari Festa",

@@ -5,6 +5,10 @@
   const seriesByFilm = new Map((data.series || []).flatMap(series => series.works.map(id => [id, series])));
   const works = data.order.map(id => byId.get(id)).filter(work => work && (!seriesByFilm.has(work.id) || seriesByFilm.get(work.id).id === work.id));
   const $ = selector => document.querySelector(selector);
+  // Keep the static post links available when filters rebuild the cards.
+  const socialByFilm = new Map(Array.from(document.querySelectorAll('[data-film-socials]'),
+    row => [row.dataset.filmSocials, row.outerHTML]));
+  const socialLinks = work => socialByFilm.get(work.id) || '';
   const escape = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
   const number = index => String(index + 1).padStart(2, '0');
   const duration = seconds => {
@@ -152,6 +156,7 @@
           <h3><button type="button" class="card-title" data-open="${escape(work.id)}">${escape(localized(work, 'title'))}${subtitle(work) ? `<span class="card-subtitle">${escape(subtitle(work))}</span>` : ''}</button></h3>
           <p class="work-english" lang="${secondaryLocale}">${escape(secondaryTitle(work))}</p>${work.exhibition ? `<span class="work-exhibition">${escape(work.exhibition[pageLocale])}</span>` : ''}
         </div><div class="card-spec">${seriesByFilm.has(work.id) ? copy.seriesCount(seriesByFilm.get(work.id).works.length) : duration(work.duration)}<br>${work.sound ? 'Sound' : 'Silent'}${work.loop ? ' · Loop' : ''}</div></div>
+        ${socialLinks(work)}
       </article>`).join('');
     document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
   }
@@ -164,7 +169,7 @@
         <span class="featured-play"><span class="play-icon" aria-hidden="true">▶</span> ${copy.watch}</span>
         <span class="image-corner">${duration(featured.duration)} / ${featured.resolution[0]} × ${featured.resolution[1]}</span>
       </button>
-      <div class="featured-caption"><div><h2>${escape(localized(featured, 'title'))}${subtitle(featured) ? `<span>${escape(subtitle(featured))}</span>` : ''}</h2><p class="work-english" lang="${secondaryLocale}">${escape(secondaryTitle(featured))} · ${featured.year}</p></div><p>${escape(localized(featured, 'caption'))}</p></div>`;
+      <div class="featured-caption"><div><h2>${escape(localized(featured, 'title'))}${subtitle(featured) ? `<span>${escape(subtitle(featured))}</span>` : ''}</h2><p class="work-english" lang="${secondaryLocale}">${escape(secondaryTitle(featured))} · ${featured.year}</p>${socialLinks(featured)}</div><p>${escape(localized(featured, 'caption'))}</p></div>`;
     $('#work-count').textContent = String(works.length).padStart(2, '0');
     $('#artist-name').textContent = localized(data.artist, 'name');
     $('#artist-signature').textContent = localized(data.artist, 'name');
@@ -220,6 +225,7 @@
     $('#viewer-subtitle').textContent = subtitle(work);
     $('#viewer-english').textContent = `${secondaryTitle(work)} · ${work.year}`;
     $('#viewer-english').lang = secondaryLocale;
+    $('#viewer-socials').innerHTML = socialLinks(work);
     const entry = byId.get(seriesByFilm.get(work.id)?.id) || work;
     $('#viewer-position').textContent = `${number(works.indexOf(entry))} / ${String(works.length).padStart(2, '0')}`;
     const fields = [

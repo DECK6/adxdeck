@@ -56,3 +56,47 @@ body.viewer-open{overflow:hidden}
 .series-film{padding:3px}
 .series-film span{font-size:10px;padding:6px 0 3px}}
 html[lang=en] .viewer-downloads a{line-height:1.6}
+
+/* Direct artwork links on the gallery, studio home and film viewer. */
+.work-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  gap: 0 18px;
+  margin-top: 8px;
+  container: social-row / inline-size;
+  color: #50574c;
+}
+.work-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: inherit;
+  font: 500 12px/1.4 system-ui, sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.work-socials svg { flex: none; }
+.work-socials a:hover, .work-socials a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.work-socials a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.exhibition-hall .work-socials { color: #c4c5c7; }
+.exhibition-hall .work-socials a:is(:hover, :focus-visible) { color: var(--cyan); }
+.card-info + .work-socials { margin-left: 24px; }
+.film-tile > .work-socials { margin-left: 36px; }
+.project-copy .work-socials { margin-top: 0; }
+#viewer-socials:empty { display: none; }
+#viewer-socials:not(:empty) + .specs { margin-top: 12px; }
+@media (max-width: 1110px) { .film-tile > .work-socials { margin-left: 28px; } }
+@media (min-width: 641px) and (max-width: 900px) { .landscape .work-socials { margin-left: 0; } }
+@media (pointer: coarse) { .work-socials a { min-height: 44px; } }
+@container social-row (max-width: 380px) {
+  .work-socials:has(> a:nth-child(4)) a { flex-basis: calc(50% - 9px); }
+}
+@container social-row (max-width: 280px) {
+  .work-socials a { gap: 4px; font-size: 11px; }
+}
+@container social-row (max-width: 246px) {
+  .work-socials a { flex-basis: calc(50% - 9px); }
+}
