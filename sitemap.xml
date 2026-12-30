@@ -143,6 +143,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dexa.art/works/a-reserve-of-night/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dexa.art/works/a-reserve-of-night/en/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dexa.art/works/sumgyeol/</loc>
     <priority>0.8</priority>
   </url>

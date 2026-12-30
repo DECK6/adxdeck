@@ -9,9 +9,9 @@ const html = fs.readFileSync(path.join(root, 'works/index.html'), 'utf8');
 const catalogContext = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'works/works.js'), 'utf8'), catalogContext);
 const videos = new Map(catalogContext.window.PORTFOLIO.works.map(work => [work.id, work.video]));
-const entries = ['ink-breath', 'gyeol', 'sand-pendulum', 'breath-beneath-the-tide', 'nakhwa', 'gyeong', 'joinery', 'full-house', 'resolution-of-shade', 'the-habit-of-a-path', 'interstice-ink', 'the-length-of-neighbourhood', 'residual-stress', 'while-crossing-the-seasons', 'seoul-in-the-making', 'when-we-sang'];
+const entries = ['ink-breath', 'gyeol', 'sand-pendulum', 'breath-beneath-the-tide', 'nakhwa', 'gyeong', 'joinery', 'full-house', 'resolution-of-shade', 'the-habit-of-a-path', 'interstice-ink', 'the-length-of-neighbourhood', 'residual-stress', 'while-crossing-the-seasons', 'seoul-in-the-making', 'when-we-sang', 'a-reserve-of-night'];
 
-test('a crawler receives all sixteen collection entries and usable video links without running JavaScript', () => {
+test('a crawler receives all seventeen collection entries and usable video links without running JavaScript', () => {
   const collection = html.match(/<div id="work-grid"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
   assert.deepEqual([...collection.matchAll(/data-work="([^"]+)"/g)].map(match => match[1]), entries);
   for (const id of entries) {
@@ -56,16 +56,16 @@ test('search and social metadata describe the real gallery and its canonical pre
   assert.ok(fs.existsSync(path.join(root, new URL(content('og:image')).pathname)));
 });
 
-test('collection structured data preserves sixteen entries and sixteen distinct films without a self-referencing series', () => {
+test('collection structured data preserves seventeen entries and seventeen distinct films without a self-referencing series', () => {
   const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
   const graph = scripts.flatMap(value => value['@graph'] || [value]);
   const collection = graph.find(value => value['@type'] === 'CollectionPage');
   assert.ok(collection, 'gallery must have CollectionPage structured data');
   assert.equal(collection.url, 'https://dexa.art/works/');
   assert.equal(collection.inLanguage, 'ko-KR');
-  assert.equal(collection.mainEntity.numberOfItems, 16);
+  assert.equal(collection.mainEntity.numberOfItems, 17);
   const items = collection.mainEntity.itemListElement;
-  assert.deepEqual(items.map(value => value.position), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
+  assert.deepEqual(items.map(value => value.position), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]);
   assert.equal(items[7].item.url, 'https://dexa.art/works/full-house/');
   assert.equal(items[7].item.alternateName, 'Full House');
   assert.equal(items[8].item.url, 'https://dexa.art/works/resolution-of-shade/');
@@ -88,10 +88,11 @@ test('collection structured data preserves sixteen entries and sixteen distinct 
   assert.equal(items[14].item.name, '서울이 오는 순서');
   assert.equal(items[14].item.alternateName, 'The Order in Which Seoul Appears');
   assert.deepEqual(items.slice(15).map(({ item }) => [item.url, item.name, item.alternateName]), [
-    ['https://dexa.art/works/when-we-sang/', '우리가 노래하던 날', 'When We Sang']
+    ['https://dexa.art/works/when-we-sang/', '우리가 노래하던 날', 'When We Sang'],
+    ['https://dexa.art/works/a-reserve-of-night/', '밤의 예비량', 'A Reserve of Night']
   ]);
   const films = items.flatMap(value => [value.item, ...(value.item.hasPart || [])]);
-  assert.equal(new Set(films.map(film => film.url)).size, 16);
+  assert.equal(new Set(films.map(film => film.url)).size, 17);
   assert.ok(films.every(film => film.image.startsWith('https://dexa.art/works/assets/posters/')));
   assert.ok(films.every(film => film.creator['@id'] === 'https://dexa.art/works/#artist'));
   assert.ok(films.every(film => !film.hasPart?.some(part => part['@id'] === film['@id'])));

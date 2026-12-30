@@ -69,7 +69,7 @@ test('a crawler gets the correct URL, artwork title and distinct cover in every 
       assert.ok(html.includes('src="/works/share.js?v='),url);
     }
   }
-  assert.equal(images.size,25);
+  assert.equal(images.size,26);
 });
 
 test('a portrait JPEG with camera rotation has the same displayed dimensions in the page and its share preview', () => {

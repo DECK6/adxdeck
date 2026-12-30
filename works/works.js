@@ -17,7 +17,8 @@ window.PORTFOLIO = {
     "residual-stress",
     "while-crossing-the-seasons",
     "seoul-in-the-making",
-    "when-we-sang"
+    "when-we-sang",
+    "a-reserve-of-night"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
   "artist": {
@@ -547,6 +548,34 @@ window.PORTFOLIO = {
         "https://www.linkedin.com/feed/update/urn:li:activity:7543830928503029760/",
         "https://www.threads.com/@dexaart/post/DhjVBsAmbnw"
       ]
+    },
+    {
+      "id": "a-reserve-of-night",
+      "title": "밤의 예비량",
+      "subtitle": "",
+      "titleEn": "A Reserve of Night",
+      "year": 2026,
+      "group": "individual",
+      "caption": "마지막까지 불이 돌아오지 않는 방들이 있습니다. 그 곁에서 다시 일을 시작한 방들이 여전히 깜빡입니다.",
+      "description": {
+        "ko": "피곤한 날에는 제가 하려는 말이 입보다 먼저 문장 끝에 가 있습니다. 한참을 기다려야 그 말이 나옵니다.\n\n다시 일을 시작하고 나서야 제가 돌아온 ‘평소’가 전과 조금 다르다는 걸 알았습니다.\n\n〈밤의 예비량〉에는 7,680개의 작은 방이 있습니다. 한 방이 잠깐 어두워졌다가 다시 밝아지는 동안 옆방은 계속 일합니다. 일이 몰리면 쉬는 틈이 점점 짧아집니다. 마침내 온통 하얗게 달아오른 화면에서 검은 자리가 번집니다.\n\n모든 불이 꺼지고 몇 초 뒤, 한 방에 불이 들어옵니다. 조금 떨어진 곳에서 또 하나가 켜집니다.\n\n마지막까지 불이 돌아오지 않는 방들이 있습니다. 그 곁에서 다시 일을 시작한 방들이 여전히 깜빡입니다.\n\n요즘 저는 그 짧은 어둠이 얼마나 남아 있는지 생각합니다.",
+        "en": "On tired days, I reach the end of a sentence in my head while my mouth is still waiting for a word. It can take a while for that word to come.\n\nOnly when I went back to work did I notice how much my ordinary day had changed.\n\nThere are 7,680 rooms in A Reserve of Night. While one dims for a moment and brightens again, the room next door keeps working. As the work piles up, the intervals of rest grow shorter. The field glows white hot. Dark patches begin to spread.\n\nA few seconds after every light goes out, one room lights up. Some distance away, another follows.\n\nIn a few rooms the light never returns. Beside them, the rooms that have gone back to work are still flickering.\n\nLately I find myself wondering how much of that brief darkness I have left."
+      },
+      "poster": "/works/assets/posters/a-reserve-of-night.jpg",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20261230-night/a-reserve-of-night.mp4",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration": 60,
+      "sound": true,
+      "loop": false,
+      "credit": "구상·연출 육대근(DECK) · Three.js · Claude Code로 코드 작성 보조 · Suno로 음악 생성 후 편집",
+      "subtitleEn": "",
+      "captionEn": "In a few rooms the light never returns. Beside them, the rooms that have gone back to work are still flickering.",
+      "creditEn": "Concept and direction by DECK · Three.js · Coding assistance from Claude Code · Music generated with Suno and edited by DECK",
+      "social": []
     }
   ],
   "series": []
