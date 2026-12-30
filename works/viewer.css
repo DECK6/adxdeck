@@ -89,7 +89,9 @@ html[lang=en] .viewer-downloads a{line-height:1.6}
 #viewer-socials:empty { display: none; }
 #viewer-socials:not(:empty) + .specs { margin-top: 12px; }
 @media (max-width: 1110px) { .film-tile > .work-socials { margin-left: 28px; } }
-@media (min-width: 641px) and (max-width: 900px) { .landscape .work-socials { margin-left: 0; } }
+/* Match the home film number even at fractional CSS widths under browser zoom. */
+@media (max-width: 900px) { .landscape .work-socials { margin-left: 0; } }
+@media (max-width: 640px) { .landscape .work-socials { margin-left: 28px; } }
 @media (pointer: coarse) { .work-socials a { min-height: 44px; } }
 @container social-row (max-width: 380px) {
   .work-socials:has(> a:nth-child(4)) a { flex-basis: calc(50% - 9px); }
