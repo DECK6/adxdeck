@@ -575,7 +575,12 @@ window.PORTFOLIO = {
       "subtitleEn": "",
       "captionEn": "In a few rooms the light never returns. Beside them, the rooms that have gone back to work are still flickering.",
       "creditEn": "Concept and direction by DECK · Three.js · Coding assistance from Claude Code · Music generated with Suno and edited by DECK",
-      "social": []
+      "social": [
+        "https://www.youtube.com/watch?v=eYLs4cW4xXk",
+        "https://www.instagram.com/dexaart/reel/DhktK72BcQU/",
+        "https://www.linkedin.com/feed/update/urn:li:activity:7544024526678867968/",
+        "https://www.threads.com/@dexaart/post/Dhksn4PmoOI"
+      ]
     }
   ],
   "series": []
