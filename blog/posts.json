@@ -1,5 +1,34 @@
 [
   {
+    "slug": "finding-the-hanging-point-of-a-threejs-mobile",
+    "file": "_built/finding-the-hanging-point-of-a-threejs-mobile.md",
+    "title": "세 배 무거운 구는 어디에 매달까, Three.js 모빌의 균형점",
+    "description": "Three.js에서 주황색과 청록색 구를 양끝에 매달고 질량을 바꾼다. 막대가 수평을 이루는 받침점, 구의 부피와 실 길이를 나누어 설계하고 AI의 계산을 정면 인화에서 확인한다.",
+    "category": "Article",
+    "track": "media-art",
+    "trackLabel": "Media Art",
+    "tags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ],
+    "date": "2027-01-01",
+    "modified": "2027-01-01",
+    "thumbnail": "images/balance-mobile-cover.png",
+    "author": "육대근",
+    "mediaArtCategory": "기술·제작",
+    "mediaArtCategorySlug": "technology-making",
+    "mediaArtTags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ]
+  },
+  {
     "slug": "bending-straight-rods-with-a-slit-scan",
     "file": "_built/bending-straight-rods-with-a-slit-scan.md",
     "title": "곧은 막대가 사진 안에서 휘는 이유, Three.js 슬릿 스캔",
