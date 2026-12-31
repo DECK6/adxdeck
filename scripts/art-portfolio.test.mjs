@@ -88,13 +88,13 @@ test('Dome Lab, Anamorphic Sim and Ringsplat lead the dev archive in that order'
   assert.equal(lab.length, 17);
 });
 
-test('the seventeen-film catalog has valid stills, public media, sound and individual loop settings', () => {
-  assert.equal(catalog.works.length, 17);
-  assert.equal(new Set(catalog.order).size, 17);
+test('the eighteen-film catalog has valid stills, public media, sound and individual loop settings', () => {
+  assert.equal(catalog.works.length, 18);
+  assert.equal(new Set(catalog.order).size, 18);
   for (const work of catalog.works) {
     assert.ok(catalog.order.includes(work.id));
     assert.ok(fs.existsSync(path.join(root, work.poster)), work.poster);
-    assert.match(work.video, /^https:\/\/github.com\/DECK6\/adxdeck\/releases\/download\/art-films-\d{8}(?:-resolution-of-shade|-the-habit-of-a-path|-interstice-ink|-the-length-of-neighbourhood|-residual-stress|-while-crossing-the-seasons|-seoul-in-the-making|-when-we-sang|-night|-works-loops)?\/[\w-]+\.mp4$/);
+    assert.match(work.video, /^https:\/\/github.com\/DECK6\/adxdeck\/releases\/download\/art-films-\d{8}(?:-resolution-of-shade|-the-habit-of-a-path|-interstice-ink|-the-length-of-neighbourhood|-residual-stress|-while-crossing-the-seasons|-seoul-in-the-making|-when-we-sang|-night|-hangang-skyline-zone|-works-loops)?\/[\w-]+\.mp4$/);
     assert.equal(work.sound, true);
     assert.ok(work.description.ko && work.description.en);
   }
@@ -197,7 +197,7 @@ function projectGrid(english) {
 
 test('the gallery replaces Yunseul and the whole seasonal series with the new ocean artwork', () => {
   const cards = [...read('works/index.html').matchAll(/data-work="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(cards, ['ink-breath','gyeol','sand-pendulum','breath-beneath-the-tide','nakhwa','gyeong','joinery','full-house','resolution-of-shade','the-habit-of-a-path','interstice-ink','the-length-of-neighbourhood','residual-stress','while-crossing-the-seasons','seoul-in-the-making','when-we-sang','a-reserve-of-night']);
+  assert.deepEqual(cards, ['ink-breath','gyeol','sand-pendulum','breath-beneath-the-tide','nakhwa','gyeong','joinery','full-house','resolution-of-shade','the-habit-of-a-path','interstice-ink','the-length-of-neighbourhood','residual-stress','while-crossing-the-seasons','seoul-in-the-making','when-we-sang','a-reserve-of-night','hangang-skyline-zone']);
   for (const id of ['weave','yunseul','four-seasons','spring','summer','autumn','winter']) {
     assert.ok(!catalog.works.some(w=>w.id===id));
     assert.doesNotMatch(read('works/index.html'), new RegExp('data-work="'+id+'"'));
@@ -218,14 +218,14 @@ test('the retired Weave film is absent from public pages and metadata', () => {
 });
 
 for (const film of [
-  { id: 'full-house', titles: ['만석', 'Full House'], position: '08 / 17', time: '02:30', description: [/42.*18/, /42.*18/],
+  { id: 'full-house', titles: ['만석', 'Full House'], position: '08 / 18', time: '02:30', description: [/42.*18/, /42.*18/],
     credits: /Blender.*Three\.js.*Surge XT/, next: 'resolution-of-shade', aspect: '3840 / 2160' },
-  { id: 'resolution-of-shade', titles: ['그늘의 해상도', 'The Resolution of Shade'], position: '09 / 17', time: '02:30', description: [/한강/, /Han River/],
+  { id: 'resolution-of-shade', titles: ['그늘의 해상도', 'The Resolution of Shade'], position: '09 / 18', time: '02:30', description: [/한강/, /Han River/],
     credits: /Ableton Live.*Blender.*Three\.js/, next: 'the-habit-of-a-path', aspect: '3840 / 2160' },
-  { id: 'the-habit-of-a-path', titles: ['길의 버릇', 'The Habit of a Path'], position: '10 / 17', time: '02:06', description: [/창신동.*첫눈/, /first snow.*Changsin-dong/],
+  { id: 'the-habit-of-a-path', titles: ['길의 버릇', 'The Habit of a Path'], position: '10 / 18', time: '02:06', description: [/창신동.*첫눈/, /first snow.*Changsin-dong/],
     credits: /Ableton Live.*Blender.*Three\.js.*WBDS v6.*Fukuchi.*Fukuchi.*Duarte.*10\.6084\/m9\.figshare\.5722711\.v6.*CC BY 4\.0/, next: 'interstice-ink', aspect: '3840 / 2160' },
   { id: 'interstice-ink', titles: ['간극 · 먹', 'Interstice · Ink'], subtitles: ['오디오비주얼 작업', 'Audiovisual work'],
-    position: '11 / 17', time: '03:12', fps: 60, description: [/타격 사이/, /between the strikes/i],
+    position: '11 / 18', time: '03:12', fps: 60, description: [/타격 사이/, /between the strikes/i],
     credits: /Ableton Live.*Blender.*Three\.js/, next: 'the-length-of-neighbourhood', aspect: '6144 / 2048' }
 ]) {
   test(film.titles[1] + ' opens in both languages and the player adapts on navigation', () => {
@@ -268,7 +268,7 @@ test('The Length of Neighbourhood opens its complete bilingual loop and advances
     const english = Boolean(search);
     const page = readFilm(id, english);
     assert.equal(page.title, title);
-    assert.equal(page.position, '12 / 17');
+    assert.equal(page.position, '12 / 18');
     assert.match(page.description, opening);
     assert.match(page.description, ending);
     assert.match(page.credits, /Ableton Live.*Blender.*Three\.js/);
@@ -302,7 +302,7 @@ test('Residual Stress keeps its one-way ending and complete artist statement in 
     const english = Boolean(search);
     const page = readFilm(id, english);
     assert.equal(page.title, title);
-    assert.equal(page.position, '13 / 17');
+    assert.equal(page.position, '13 / 18');
     assert.equal(page.loop, false);
     assert.equal(page.poster, '/works/assets/posters/residual-stress.jpg');
     assert.equal(page.aspectRatio, '3840 / 2160');
@@ -334,7 +334,7 @@ test('While Crossing the Seasons opens a complete bilingual 3:1 loop and advance
     const english = Boolean(search);
     const page = readFilm(id, english);
     assert.equal(page.title, title);
-    assert.equal(page.position, '14 / 17');
+    assert.equal(page.position, '14 / 18');
     assert.match(page.description, opening);
     assert.match(page.description, closing);
     assert.match(page.specs, /6144 × 2048.*30 fps.*01:12/);
@@ -363,7 +363,7 @@ test('the Seoul bus film retains its full 3:2 loop and bilingual data credits be
     const english = Boolean(search);
     const page = readFilm(id, english);
     assert.equal(page.title, title);
-    assert.equal(page.position, '15 / 17');
+    assert.equal(page.position, '15 / 18');
     const description = page.description;
     assert.match(description, river);
     assert.match(description, /654/);
@@ -414,14 +414,14 @@ test('the artist question and bio match the gallery and its Person metadata', ()
   assert.equal(person.description, catalog.artist.bio);
 });
 
-test('the seventeen films keep their order and exact durations', () => {
+test('the eighteen films keep their order and exact durations', () => {
   assert.deepEqual(Array.from(catalog.order, id => {
     const work = catalog.works.find(work => work.id === id);
     return [id, work.duration];
-  }), [['ink-breath',56.5],['gyeol',60],['sand-pendulum',198.8],['breath-beneath-the-tide',90],['nakhwa',60],['gyeong',60],['joinery',60],['full-house',150],['resolution-of-shade',150],['the-habit-of-a-path',126],['interstice-ink',192],['the-length-of-neighbourhood',90],['residual-stress',160],['while-crossing-the-seasons',72],['seoul-in-the-making',750],['when-we-sang',120],['a-reserve-of-night',60]]);
+  }), [['ink-breath',56.5],['gyeol',60],['sand-pendulum',198.8],['breath-beneath-the-tide',90],['nakhwa',60],['gyeong',60],['joinery',60],['full-house',150],['resolution-of-shade',150],['the-habit-of-a-path',126],['interstice-ink',192],['the-length-of-neighbourhood',90],['residual-stress',160],['while-crossing-the-seasons',72],['seoul-in-the-making',750],['when-we-sang',120],['a-reserve-of-night',60],['hangang-skyline-zone',96]]);
 });
 
-test('both gallery languages have nine projects separate from the seventeen films', () => {
+test('both gallery languages have nine projects separate from the eighteen films', () => {
   for (const search of ['', '?lang=en']) {
     const projects = projectGrid(Boolean(search));
     assert.deepEqual([...projects.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]), projectIds);
@@ -441,7 +441,7 @@ test('both gallery languages have nine projects separate from the seventeen film
   }
   const html = read('works/index.html');
   assert.match(html, /<a href="#projects"><span data-copy="projects">/);
-  assert.match(html, /미디어아트 영상 17편과 전시·프로젝트 9개/);
+  assert.match(html, /미디어아트 영상 18편과 전시·프로젝트 9개/);
 });
 
 test('English artwork titles retain the artist wording without repeating their subtitles', () => {
@@ -503,7 +503,7 @@ test('When We Sang opens with the bilingual artist note and a two-minute film', 
   for (const english of [false, true]) {
     const page = readFilm('when-we-sang', english);
     const title = english ? 'When We Sang' : '우리가 노래하던 날';
-    assert.equal(page.position, '16 / 17');
+    assert.equal(page.position, '16 / 18');
     assert.equal(page.title, title);
     const note = page.description;
     assert.ok(note.includes('5,483') && note.includes(english ? 'a seat in the audience' : '객석 한 자리'));
@@ -588,15 +588,34 @@ test('each localized film and project page links directly to its own published p
   }
 });
 
-test('A Reserve of Night closes the collection with the complete one-minute film', () => {
+test('A Reserve of Night plays the complete one-minute film', () => {
   for (const english of [false, true]) {
     const page = readFilm('a-reserve-of-night', english);
-    assert.equal(page.position, '17 / 17');
+    assert.equal(page.position, '17 / 18');
     assert.equal(page.title, english ? 'A Reserve of Night' : '밤의 예비량');
     assert.match(page.description, /7,680/);
     assert.match(page.credits, /Three\.js.*Claude Code.*Suno/);
     assert.match(page.specs, /1920 × 1080.*30 fps.*01:00/);
-    assert.equal(page.next, filmPath('ink-breath', english));
+    assert.equal(page.next, filmPath('hangang-skyline-zone', english));
     assert.equal(page.source, page.download);
+  }
+});
+
+test('Hangang Skyline Zone closes the loop with the bilingual note and all three stations', () => {
+  const id = 'hangang-skyline-zone';
+  for (const english of [false, true]) {
+    const page = readFilm(id, english);
+    assert.equal(page.position, '18 / 18');
+    assert.equal(page.title, english ? 'Hangang Skyline Zone' : '한강 스카이라인 존');
+    assert.match(page.description, english ? /^I wanted Seoul.*Sonic 3, my favorite game growing up/ : /^어릴적 가장 즐겨하던 게임인 〈소닉 3〉/);
+    assert.match(page.description, english ? /September 27, 2025.*Yeouido, Yeouinaru and Mapo.*Teal.*getting off.*gold.*getting on/s :
+      /2025년 9월 27일.*여의도역·여의나루역·마포역.*시간대별 승하차 인원.*하차는 청록빛, 승차는 금빛/s);
+    assert.match(page.credits, /Riverline FM/);
+    assert.match(page.specs, /3840 × 2160.*60 fps.*01:36/);
+    assert.equal(page.poster, '/works/assets/posters/hangang-skyline-zone.jpg');
+    assert.equal(page.source, 'https://github.com/DECK6/adxdeck/releases/download/art-films-20270101-hangang-skyline-zone/hangang-skyline-zone.mp4');
+    assert.equal(page.source, page.download);
+    assert.equal(page.loop, true);
+    assert.equal(page.next, filmPath('ink-breath', english));
   }
 });

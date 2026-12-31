@@ -47,11 +47,11 @@ test('language switches and content remain accessible without JavaScript', () =>
     const href = attr(a, 'href');
     if (href?.startsWith('#')) assert.ok(ids.includes(href.slice(1)), `anchor ${href}`);
   }
-  assert.equal((english.match(/data-home-film=/g) || []).length, 17);
+  assert.equal((english.match(/data-home-film=/g) || []).length, 18);
   assert.equal((english.match(/data-project=/g) || []).length, 9);
-  assert.equal((english.match(/<article class="work-card/g) || []).length, 26);
+  assert.equal((english.match(/<article class="work-card/g) || []).length, 27);
   assert.match(english, /href="\/works\/sumgyeol\/en\/">Watch all 14 highlights/);
-  for (const title of ['Ink Breath', 'Gyeol — Wind over the Grass', 'Harmonograph', 'Interstice · Ink', 'The Length of Neighbourhood', 'Residual Stress', 'While Crossing the Seasons', 'The Order in Which Seoul Appears', 'When We Sang', 'A Reserve of Night']) assert.ok(english.includes(title));
+  for (const title of ['Ink Breath', 'Gyeol — Wind over the Grass', 'Harmonograph', 'Interstice · Ink', 'The Length of Neighbourhood', 'Residual Stress', 'While Crossing the Seasons', 'The Order in Which Seoul Appears', 'When We Sang', 'A Reserve of Night', 'Hangang Skyline Zone']) assert.ok(english.includes(title));
   assert.match(english, /AI agent and MCP/);
   assert.match(english, /knowledge-management/);
   assert.match(english, /Korean/);

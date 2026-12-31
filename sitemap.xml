@@ -151,6 +151,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dexa.art/works/hangang-skyline-zone/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dexa.art/works/hangang-skyline-zone/en/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dexa.art/works/sumgyeol/</loc>
     <priority>0.8</priority>
   </url>

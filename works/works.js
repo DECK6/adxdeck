@@ -18,7 +18,8 @@ window.PORTFOLIO = {
     "while-crossing-the-seasons",
     "seoul-in-the-making",
     "when-we-sang",
-    "a-reserve-of-night"
+    "a-reserve-of-night",
+    "hangang-skyline-zone"
   ],
   "materialsUrl": "mailto:deck@dexa.art?subject=Media%20art%20screening%20inquiry",
   "artist": {
@@ -581,6 +582,34 @@ window.PORTFOLIO = {
         "https://www.linkedin.com/feed/update/urn:li:activity:7544024526678867968/",
         "https://www.threads.com/@dexaart/post/Dhk-u7kj171"
       ]
+    },
+    {
+      "id": "hangang-skyline-zone",
+      "title": "한강 스카이라인 존",
+      "subtitle": "",
+      "titleEn": "Hangang Skyline Zone",
+      "year": 2027,
+      "group": "individual",
+      "caption": "어릴적 가장 즐겨하던 게임인 〈소닉 3〉의 배경처럼 서울을 옆으로 흘려보내고 싶었습니다. 눈앞의 난간은 순식간에 지나가고, 멀리 남산타워는 한참을 따라옵니다. 같은 속도로 달려도 풍경마다 제 곁에 머무는 시간이 다릅니다.",
+      "description": {
+        "ko": "어릴적 가장 즐겨하던 게임인 〈소닉 3〉의 배경처럼 서울을 옆으로 흘려보내고 싶었습니다. 눈앞의 난간은 순식간에 지나가고, 멀리 남산타워는 한참을 따라옵니다. 같은 속도로 달려도 풍경마다 제 곁에 머무는 시간이 다릅니다.\n\n서울세계불꽃축제가 열린 2025년 9월 27일, 5호선 여의도역·여의나루역·마포역의 시간대별 승하차 인원을 차창의 빛으로 옮겼습니다. 하차는 청록빛, 승차는 금빛입니다.\n\n밤이면 하늘에 둥글게 피어난 불꽃을 한강이 물결 따라 길게 풀어놓습니다.",
+        "en": "I wanted Seoul to scroll past like the scenery in Sonic 3, my favorite game growing up. The railing flashes by, while N Seoul Tower lingers in the distance. Even at a steady speed, each part of the city stays with me for a different length of time.\n\nI lit the train windows with Seoul Metro’s hourly passenger counts for September 27, 2025, the day of the Seoul International Fireworks Festival. I used three stations on Line 5 — Yeouido, Yeouinaru and Mapo. Teal is for people getting off and gold for those getting on.\n\nAt night, fireworks bloom in circles overhead. The ripples of the Han River draw them out into long strands of light."
+      },
+      "poster": "/works/assets/posters/hangang-skyline-zone.jpg",
+      "video": "https://github.com/DECK6/adxdeck/releases/download/art-films-20270101-hangang-skyline-zone/hangang-skyline-zone.mp4",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 60,
+      "duration": 96,
+      "sound": true,
+      "loop": true,
+      "credit": "구상·연출 육대근(DECK) · 오리지널 음악 〈Riverline FM〉 · 데이터 서울교통공사",
+      "subtitleEn": "",
+      "captionEn": "I wanted Seoul to scroll past like the scenery in Sonic 3, my favorite game growing up. The railing flashes by, while N Seoul Tower lingers in the distance. Even at a steady speed, each part of the city stays with me for a different length of time.",
+      "creditEn": "Concept and direction by DECK · Original score “Riverline FM” · Data from Seoul Metro",
+      "social": []
     }
   ],
   "series": []
