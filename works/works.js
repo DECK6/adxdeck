@@ -609,7 +609,12 @@ window.PORTFOLIO = {
       "subtitleEn": "",
       "captionEn": "I wanted Seoul to scroll past like the scenery in Sonic 3, my favorite game growing up. The railing flashes by, while N Seoul Tower lingers in the distance. Even at a steady speed, each part of the city stays with me for a different length of time.",
       "creditEn": "Concept and direction by DECK · Original score “Riverline FM” · Data from Seoul Metro",
-      "social": []
+      "social": [
+        "https://www.youtube.com/watch?v=i-JkLIlpz3M",
+        "https://www.instagram.com/dexaart/reel/DhobJIqhFvz/",
+        "https://www.linkedin.com/feed/update/urn:li:activity:7544547585202536448/",
+        "https://www.threads.com/@dexaart/post/DhoaytumEx_"
+      ]
     }
   ],
   "series": []
