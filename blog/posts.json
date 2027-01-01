@@ -29,6 +29,25 @@
     ]
   },
   {
+    "slug": "why-new-years-day-belongs-in-last-years-weekly-report",
+    "file": "_built/why-new-years-day-belongs-in-last-years-weekly-report.md",
+    "title": "1월 1일 관람객 의견은 어느 해의 AI 주간 보고서에 들어갈까?",
+    "description": "2027년 1월 1일은 금요일이고, ISO 주차로는 2026년 53주차입니다. 전시장 의견함의 가상 기록 10건을 묶어 보고, 새해 첫 주간 보고서에서 같은 주의 의견 5건이 빠지는 이유를 확인합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "automation",
+      "reporting",
+      "work-design"
+    ],
+    "date": "2027-01-01",
+    "modified": "2027-01-01",
+    "thumbnail": "images/why-new-years-day-belongs-in-last-years-weekly-report-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "bending-straight-rods-with-a-slit-scan",
     "file": "_built/bending-straight-rods-with-a-slit-scan.md",
     "title": "곧은 막대가 사진 안에서 휘는 이유, Three.js 슬릿 스캔",
