@@ -428,11 +428,18 @@ test('only the three AICon films credit their completed SEOULCON 2026 exhibition
   }
 });
 
-test('Works lists the two exhibited development tools below the projects, with both shows and working demos', () => {
+test('Works places Development immediately before Exhibitions in both navigation and reading order', () => {
+  const html = read('works/index.html');
+  const nav = html.match(/<nav class="portfolio-sections"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  const order = ['works', 'development', 'projects'];
+  assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), order);
+  const sections = [...html.matchAll(/<section id="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(sections.slice(sections.indexOf('works')), [...order, 'artist', 'collaboration']);
+});
+
+test('Works lists both exhibited development tools with their shows and working demos', () => {
   const html = read('works/index.html');
   assert.match(html, /href="#development"><span data-copy="development">개발<\/span><span class="mono">02<\/span>/);
-  assert.ok(html.indexOf('id="development"') > html.indexOf('id="projects"'));
-  assert.ok(html.indexOf('id="collaboration"') > html.indexOf('id="development"'));
   const section = html.split('id="development"')[1].split('</section>')[0];
   const tools = JSON.parse(read('projects.json')).filter(item => ['dev-02', 'dev-09'].includes(item.id));
   for (const en of [false, true]) {

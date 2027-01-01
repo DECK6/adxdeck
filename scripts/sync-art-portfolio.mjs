@@ -198,7 +198,7 @@ function replaceBlock(html, name, content) {
 function galleryPage(html) {
   html = replaceBlock(html, 'PORTFOLIO_SOCIAL_ICONS', socialIcons);
   html = replaceBlock(html, 'PORTFOLIO_SEO', galleryMetadata());
-  html = replaceBlock(html, 'PORTFOLIO_SECTIONS', `<nav class="portfolio-sections" aria-label="포트폴리오 섹션" data-copy-aria="portfolioSections"><a href="#works"><span data-copy="films">영상 작품</span><span class="mono">${number(catalog.works.length - 1)}</span></a><a href="#projects"><span data-copy="projects">전시·프로젝트</span><span class="mono">${number(projects.length - 1)}</span></a><a href="#development"><span data-copy="development">개발</span><span class="mono">${number(development.length - 1)}</span></a></nav>`);
+  html = replaceBlock(html, 'PORTFOLIO_SECTIONS', `<nav class="portfolio-sections" aria-label="포트폴리오 섹션" data-copy-aria="portfolioSections"><a href="#works"><span data-copy="films">영상 작품</span><span class="mono">${number(catalog.works.length - 1)}</span></a><a href="#development"><span data-copy="development">개발</span><span class="mono">${number(development.length - 1)}</span></a><a href="#projects"><span data-copy="projects">전시·프로젝트</span><span class="mono">${number(projects.length - 1)}</span></a></nav>`);
   html = replaceBlock(html, 'PORTFOLIO_FEATURED', `<section id="featured" class="featured" aria-label="대표 작품" data-copy-aria="featured">
         <a class="featured-image" href="${workPath(featured)}" aria-label="${esc(featured.title)} 전체 영상 보기">
           <img src="${esc(featured.poster)}" width="1920" height="640" alt="${esc(featured.title)} 작품 장면" fetchpriority="high">
@@ -208,15 +208,15 @@ function galleryPage(html) {
         <div class="featured-caption"><div><h2>${esc(featured.title)}<span>${esc(featured.subtitle)}</span></h2><p class="work-english" lang="en">${esc(featured.titleEn)} · ${featured.year}</p>${socialLinks(featured)}</div><p>${esc(featured.caption)}</p></div>
       </section>`);
   html = replaceBlock(html, 'PORTFOLIO_COLLECTION', `<div id="work-grid" class="work-grid">\n        ${collection.map(galleryCard).join('\n        ')}\n        </div>`);
-  html = replaceBlock(html, 'PORTFOLIO_PROJECTS', `<section id="projects" class="projects-section" aria-labelledby="projects-title" data-project-count="${projects.length}">
-        <div class="section-heading"><div><p class="eyebrow">EXHIBITIONS &amp; PROJECTS</p><h2 id="projects-title"><span data-copy="projects">전시·프로젝트</span> <sup>${number(projects.length - 1)}</sup></h2></div><p class="section-note" data-copy="projectsHint">전시, 설치, 페스티벌과 오디오비주얼 작업.</p></div>
-        <div id="project-grid" class="project-grid">\n          ${projects.map((project, index) => projectCard(project, index, 'ko')).join('\n          ')}\n        </div>
-        <template id="projects-en">\n          ${projects.map((project, index) => projectCard(project, index, 'en')).join('\n          ')}\n        </template>
-      </section>`);
   html = replaceBlock(html, 'PORTFOLIO_DEVELOPMENT', `<section id="development" class="projects-section development-section" aria-labelledby="development-title">
         <div class="section-heading"><div><p class="eyebrow">CREATIVE TOOLS</p><h2 id="development-title"><span data-copy="development">개발</span> <sup>${number(development.length - 1)}</sup></h2></div><p class="section-note" data-copy="developmentHint">육대근(DECK)이 미디어아트 전시를 위해 개발한 도구입니다.</p></div>
         <div id="development-grid" class="project-grid">\n          ${development.map((item, index) => developmentCard(item, index, false)).join('\n          ')}\n        </div>
         <template id="development-en">\n          ${development.map((item, index) => developmentCard(item, index, true)).join('\n          ')}\n        </template>
+      </section>`);
+  html = replaceBlock(html, 'PORTFOLIO_PROJECTS', `<section id="projects" class="projects-section" aria-labelledby="projects-title" data-project-count="${projects.length}">
+        <div class="section-heading"><div><p class="eyebrow">EXHIBITIONS &amp; PROJECTS</p><h2 id="projects-title"><span data-copy="projects">전시·프로젝트</span> <sup>${number(projects.length - 1)}</sup></h2></div><p class="section-note" data-copy="projectsHint">전시, 설치, 페스티벌과 오디오비주얼 작업.</p></div>
+        <div id="project-grid" class="project-grid">\n          ${projects.map((project, index) => projectCard(project, index, 'ko')).join('\n          ')}\n        </div>
+        <template id="projects-en">\n          ${projects.map((project, index) => projectCard(project, index, 'en')).join('\n          ')}\n        </template>
       </section>`);
   for (const [id, value] of [['work-count', number(collection.length - 1)], ['filter-count', `${number(collection.length - 1)} FILMS`], ['artist-question', catalog.artist.intro], ['artist-bio', catalog.artist.bio], ['artist-bio-en', catalog.artist.bioEn]]) {
     const element = new RegExp(`(<(?:p|sup|span)\\b[^>]*id="${id}"[^>]*>)[\\s\\S]*?(<\\/(?:p|sup|span)>)`);
