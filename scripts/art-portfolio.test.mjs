@@ -406,23 +406,22 @@ test('Gyeol alone lists the March 2027 exhibition without changing its 2026 film
 
 test('only the three AICon films credit their completed SEOULCON 2026 exhibition in both languages', () => {
   const selected = ['full-house', 'resolution-of-shade', 'the-habit-of-a-path'];
+  const credit = 'SEOULCON 2026 (AICon at DDP)';
   const gallery = read('works/index.html');
-  for (const [locale, home, pattern] of [
-    ['ko', 'index.html', /SEOULCON 2026 \(DDP\).*세부 프로그램 AICon에서 전시했습니다/],
-    ['en', 'en/index.html', /Exhibited at AICon, a program of SEOULCON 2026 \(DDP\)/]
-  ]) {
+  for (const [locale, home] of [['ko', 'index.html'], ['en', 'en/index.html']]) {
     assert.deepEqual(ids.filter(id => catalog.works.find(work => work.id === id).exhibition?.[locale].includes('AICon')), selected);
     const cards = read(home).split('<!-- HOME_FILMS:START -->')[1].split('<!-- HOME_FILMS:END -->')[0];
     assert.equal(cards.split('AICon').length - 1, selected.length);
     for (const id of selected) {
       const work = catalog.works.find(item => item.id === id);
       const card = gallery.split('data-work="' + id + '"')[1].split('</article>')[0];
-      assert.ok(card.includes(work.exhibition.ko), id);
+      assert.equal(work.exhibition[locale], credit, id);
       assert.ok(card.includes('aria-describedby="exhibition-' + id + '"'), id);
-      assert.ok(card.includes('id="exhibition-' + id + '"'), id);
-      assert.match(cards.split('data-home-film="' + id + '"')[1].split('</article>')[0], pattern);
+      const notice = 'id="exhibition-' + id + '">' + credit + '</span>';
+      assert.ok(card.includes(notice), id);
+      assert.ok(cards.split('data-home-film="' + id + '"')[1].split('</article>')[0].includes(notice), id);
       const film = readFilm(id, locale === 'en');
-      assert.match(film.description, pattern);
+      assert.equal(film.description.split('\n')[0], credit);
       assert.ok(film.description.includes(work.description[locale]));
       assert.equal(film.source, work.video);
     }

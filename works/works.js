@@ -267,8 +267,8 @@ window.PORTFOLIO = {
       "id": "full-house",
       "title": "만석",
       "exhibition": {
-        "ko": "SEOULCON 2026 (DDP) 세부 프로그램 AICon에서 전시했습니다.",
-        "en": "Exhibited at AICon, a program of SEOULCON 2026 (DDP)."
+        "ko": "SEOULCON 2026 (AICon at DDP)",
+        "en": "SEOULCON 2026 (AICon at DDP)"
       },
       "subtitle": "한 번의 박수, 두 번의 대답",
       "titleEn": "Full House",
@@ -303,8 +303,8 @@ window.PORTFOLIO = {
       "id": "resolution-of-shade",
       "title": "그늘의 해상도",
       "exhibition": {
-        "ko": "SEOULCON 2026 (DDP) 세부 프로그램 AICon에서 전시했습니다.",
-        "en": "Exhibited at AICon, a program of SEOULCON 2026 (DDP)."
+        "ko": "SEOULCON 2026 (AICon at DDP)",
+        "en": "SEOULCON 2026 (AICon at DDP)"
       },
       "subtitle": "한쪽 빛으로 읽는 서울",
       "titleEn": "The Resolution of Shade",
@@ -339,8 +339,8 @@ window.PORTFOLIO = {
       "id": "the-habit-of-a-path",
       "title": "길의 버릇",
       "exhibition": {
-        "ko": "SEOULCON 2026 (DDP) 세부 프로그램 AICon에서 전시했습니다.",
-        "en": "Exhibited at AICon, a program of SEOULCON 2026 (DDP)."
+        "ko": "SEOULCON 2026 (AICon at DDP)",
+        "en": "SEOULCON 2026 (AICon at DDP)"
       },
       "subtitle": "창신동의 첫눈",
       "titleEn": "The Habit of a Path",
