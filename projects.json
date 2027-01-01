@@ -326,7 +326,7 @@
     "action": "소개와 시연 보기",
     "actionEn": "Explore the tool",
     "exhibitions": [
-      "KOCCA AI SHOWCASE FESTIVAL (COEX)",
+      "KOCCA AI CREATOR SHOWCASE (COEX)",
       "KAIST CTSCAPE 2026 × G-Artience"
     ],
     "category": "TypeScript · WebGL",
@@ -350,7 +350,7 @@
     "action": "360° 체험하기",
     "actionEn": "Explore in 360°",
     "exhibitions": [
-      "KOCCA AI SHOWCASE FESTIVAL (COEX)",
+      "KOCCA AI CREATOR SHOWCASE (COEX)",
       "KAIST CTSCAPE 2026 × G-Artience"
     ],
     "category": "Python · 3DGS",

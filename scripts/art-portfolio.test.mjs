@@ -453,7 +453,7 @@ test('Works lists both exhibited development tools with their shows and working 
       assert.ok(card.includes('href="' + tool.url + '"') && fs.existsSync(path.join(root, tool.url, 'index.html')));
       assert.ok(fs.existsSync(path.join(root, card.match(/<img src="([^"]+)"/)[1])));
       assert.ok(card.includes(en ? 'Exhibited at' : '전시 이력'));
-      for (const name of ['KOCCA AI SHOWCASE FESTIVAL (COEX)', 'KAIST CTSCAPE 2026 × G-Artience']) {
+      for (const name of ['KOCCA AI CREATOR SHOWCASE (COEX)', 'KAIST CTSCAPE 2026 × G-Artience']) {
         assert.equal(card.split(name).length - 1, 1, tool.title + ' · ' + name);
       }
     }
