@@ -14,6 +14,7 @@ test('blog rebuild preserves approved public routes and is deterministic', () =>
     const missing = locations(committed).filter(url => !rebuilt.has(url));
     assert.deepEqual(missing, [], 'build must preserve approved live sitemap routes');
     assert.ok(rebuilt.has('https://dexa.art/anamorphic-sim/'));
+    assert.ok(rebuilt.has('https://dexa.art/ringsplat/'));
     assert.equal(rebuilt.size, locations(first).length, 'no duplicate sitemap URLs');
     execFileSync(process.execPath, ['blog/build.js'], { cwd: root, stdio: 'pipe' });
     assert.equal(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), first);

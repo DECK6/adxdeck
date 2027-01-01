@@ -304,6 +304,7 @@
     "id": "dev-17",
     "section": "dev",
     "title": "DEXA Dome Lab",
+    "image": "works/assets/dome.svg",
     "category": "Fulldome · macOS",
     "year": "2026",
     "description": "풀돔 영상을 만들고, 관객석에 앉았을 때 돔 천장에 장면이 어떻게 펼쳐지는지 미리 살펴보는 제작 도구입니다.",
@@ -320,6 +321,14 @@
     "id": "dev-02",
     "section": "dev",
     "title": "Anamorphic Sim",
+    "titleKo": "아나모픽 심",
+    "image": "works/assets/anamorphic.svg",
+    "action": "소개와 시연 보기",
+    "actionEn": "Explore the tool",
+    "exhibitions": [
+      "KOCCA AI SHOWCASE FESTIVAL (COEX)",
+      "KAIST CTSCAPE 2026 × G-Artience"
+    ],
     "category": "TypeScript · WebGL",
     "year": "2026",
     "description": "곡면 미디어월에 맞춰 아나모픽 영상을 설계하고, 관람 위치에 따른 입체감을 시뮬레이션합니다.",
@@ -336,6 +345,14 @@
     "id": "dev-09",
     "section": "dev",
     "title": "Ringsplat",
+    "titleKo": "링스플랫",
+    "image": "works/assets/ringsplat.svg",
+    "action": "360° 체험하기",
+    "actionEn": "Explore in 360°",
+    "exhibitions": [
+      "KOCCA AI SHOWCASE FESTIVAL (COEX)",
+      "KAIST CTSCAPE 2026 × G-Artience"
+    ],
     "category": "Python · 3DGS",
     "year": "2026",
     "description": "360° 파노라마에서 몰입형 입체 공간을 만들어 다양한 이머시브 전시에 활용합니다.",

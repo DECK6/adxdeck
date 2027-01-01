@@ -8,18 +8,16 @@
     ko: {
       skip: '작품 목록으로 건너뛰기', home: 'DEXA 홈페이지', navigation: '주요 메뉴',
       works: '작품', artist: '작가', collaboration: '협업', pageLanguage: '페이지 언어',
-      portfolioSections: '포트폴리오 섹션', films: '영상 작품', projects: '전시·프로젝트',
+      portfolioSections: '포트폴리오 섹션', films: '영상 작품', projects: '전시·프로젝트', development: '개발',
       projectsHint: '전시, 설치, 페스티벌과 오디오비주얼 작업.',
+      developmentHint: '육대근(DECK)이 미디어아트 전시를 위해 개발한 도구입니다.',
       openingTitle: '빛과 소리로<br>남은 움직임.', openingAside: '보이지 않는 힘이<br>하나의 장면이 되는 순간.',
       featured: '대표 작품', watch: '전체 영상 보기', collection: '영상 작품',
       collectionHint: '장면을 선택해 전체 영상을 감상하세요.', filters: '작품 분류',
       all: '전체', confluence: '합류', individual: '개별 작품',
       collectionContext: '표기된 재생 시간은 현재 감상용 파일 기준입니다. 작품은 전시·상영 환경에 맞춰 조정하거나 확장할 수 있습니다.',
       alternateBio: 'Artist bio in English', visit: 'DEXA 방문 <span aria-hidden="true">↗</span>',
-      collaborationTitle: '화면 너머의 공간으로.',
-      collaborationBody: 'AI를 활용한 아나모픽 영상 제작과 커브드 스크린에 맞춘 출력을 돕는 제작 도구입니다. 미디어월 파일럿, 아티스트 워크숍, 스크린 사양에 맞춘 작품 제작을 함께 논의합니다.',
-      demo: '소개와 데모 보기 <span aria-hidden="true">↗</span>', demoAria: 'Anamorphic Sim 소개와 데모 새 창에서 보기', demoAlt: 'Anamorphic Sim의 아나모픽 제작 화면',
-      contactTitle: '작품과 공간이 만날 때.', contactBody: '작품 검토와 전시·제작 협업 문의',
+      contactTitle: '작품과 공간이 만날 때.', contactBody: '전시·제작 협업, 미디어월 시연 및 작가 워크숍 문의',
       materials: '전시·상영 자료 문의 <span aria-hidden="true">↗</span>',
       view: title => `${title} 전체 영상 보기`,
       still: title => `${title} 작품 장면`
@@ -27,18 +25,16 @@
     en: {
       skip: 'Skip to works', home: 'DEXA home', navigation: 'Main navigation',
       works: 'Works', artist: 'Artist', collaboration: 'Collaboration', pageLanguage: 'Page language',
-      portfolioSections: 'Portfolio sections', films: 'Films', projects: 'Exhibitions & Projects',
+      portfolioSections: 'Portfolio sections', films: 'Films', projects: 'Exhibitions & Projects', development: 'Development',
       projectsHint: 'Exhibitions, installations, festivals and audiovisual work.',
+      developmentHint: 'Tools developed by DECK for media art exhibitions.',
       openingTitle: 'Motion held<br>in light and sound.', openingAside: 'When invisible forces<br>become a scene.',
       featured: 'Featured work', watch: 'Watch full film', collection: 'Films',
       collectionHint: 'Select a scene to watch the full film.', filters: 'Filter films',
       all: 'All', confluence: 'Confluence', individual: 'Individual films',
       collectionContext: 'Durations describe the current preview files. Works can be adapted or extended for exhibition and screening environments.',
       alternateBio: 'Artist bio in Korean', visit: 'Visit DEXA <span aria-hidden="true">↗</span>',
-      collaborationTitle: 'Beyond the screen.',
-      collaborationBody: 'Anamorphic Sim is a production tool for creating anamorphic video with AI and preparing output for curved screens. Get in touch about media wall pilots, artist workshops and work adapted to your screen specifications.',
-      demo: 'Explore the tool and demo <span aria-hidden="true">↗</span>', demoAria: 'Explore Anamorphic Sim and its demo in a new tab', demoAlt: 'Anamorphic Sim production interface',
-      contactTitle: 'When works meet spaces.', contactBody: 'Artwork review, exhibitions and production collaborations',
+      contactTitle: 'When works meet spaces.', contactBody: 'Exhibitions, production, media wall demos and artist workshops',
       materials: 'Request exhibition and screening materials <span aria-hidden="true">↗</span>',
       view: title => `Watch ${title} in full`,
       still: title => `Still from ${title}`
@@ -71,7 +67,6 @@
   document.documentElement.lang = pageLocale;
   document.querySelectorAll('[data-copy]').forEach(element => { element.innerHTML = copy[element.dataset.copy]; });
   document.querySelectorAll('[data-copy-aria]').forEach(element => { element.setAttribute('aria-label', copy[element.dataset.copyAria]); });
-  document.querySelectorAll('[data-copy-alt]').forEach(element => { element.alt = copy[element.dataset.copyAlt]; });
 
   function updateLanguageLinks() {
     document.querySelectorAll('[data-page-language]').forEach(link => {
@@ -95,9 +90,10 @@
     const byId = new Map(data.works.map(work => [work.id, work]));
     const featured = byId.get(data.featured) || data.works[0];
     $('#project-grid').innerHTML = $('#projects-en').innerHTML;
+    $('#development-grid').innerHTML = $('#development-en').innerHTML;
     const canonical = 'https://dexa.art/works/?lang=en';
     const title = `Media art works | ${data.artist.nameEn} · DEXA`;
-    const description = `Explore ${data.works.length} films and ${$('#projects').dataset.projectCount} exhibitions and projects by ${data.artist.nameEn}, including Ink Breath, Gyeol and Harmonograph. Contact the artist about exhibitions, screenings and production collaborations.`;
+    const description = `Explore ${data.works.length} films and ${$('#projects').dataset.projectCount} exhibitions and projects by ${data.artist.nameEn}, then try the tools the artist developed for media art exhibitions.`;
     document.title = title;
     $('link[rel="canonical"]').href = canonical;
     for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) $(selector).setAttribute('content', title);

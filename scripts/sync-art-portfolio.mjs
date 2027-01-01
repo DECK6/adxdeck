@@ -11,6 +11,12 @@ vm.runInNewContext(fs.readFileSync(path.join(root, 'works/works.js'), 'utf8'), c
 const catalog = context.window.PORTFOLIO;
 const entries = JSON.parse(fs.readFileSync(path.join(root, 'projects.json'), 'utf8'));
 const projects = entries.filter(project => project.section === 'work');
+const development = entries.filter(item => item.section === 'dev' && item.exhibitions?.length);
+for (const item of development) {
+  if (!item.titleKo || !item.descriptionEn || !item.image || !item.url || !item.action || !item.actionEn) {
+    throw new Error(`Missing development showcase metadata: ${item.id}`);
+  }
+}
 for (const project of projects) {
   if (!project.en?.title || !project.en.description || !project.en.credit || !project.en.imageAlt) {
     throw new Error(`Missing English project metadata: ${project.id}`);
@@ -50,7 +56,7 @@ function filmSchema(work) {
 
 function galleryMetadata() {
   const title = '미디어아트 작품 | 육대근(DECK) · DEXA';
-  const description = `육대근(DECK)의 미디어아트 영상 ${catalog.works.length}편과 전시·프로젝트 ${projects.length}개. 먹의 호흡, 결, 하모노그래프와 전시·설치·페스티벌 프로젝트를 살펴보고 협업을 문의하세요.`;
+  const description = `육대근(DECK)의 미디어아트 영상 ${catalog.works.length}편과 전시·프로젝트 ${projects.length}개. 작품과 전시 이력을 살펴보고, 작가가 직접 개발한 미디어아트 도구를 체험하세요.`;
   const image = new URL(featured.poster, canonical).href;
   const schema = {
     '@context': 'https://schema.org',
@@ -100,6 +106,10 @@ function galleryMetadata() {
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
 }
 
+function exhibitionReference(work, locale) {
+  return work.exhibition?.[locale] ? ` aria-describedby="exhibition-${esc(work.id)}"` : '';
+}
+
 function exhibitionLine(work, locale) {
   const notice = work.exhibition?.[locale];
   return notice ? `<span class="work-exhibition" id="exhibition-${esc(work.id)}">${esc(notice)}</span>` : '';
@@ -131,7 +141,7 @@ function socialLinks(item, title = item.titleEn) {
 
 function galleryCard(work, index) {
   return `<article class="work-card" data-work="${esc(work.id)}" data-group="${esc(work.group)}">
-          <a class="card-image" href="${workPath(work)}" aria-label="${esc(work.title)} 전체 영상 보기">
+          <a class="card-image" href="${workPath(work)}" aria-label="${esc(work.title)} 전체 영상 보기"${exhibitionReference(work, 'ko')}>
             <img src="${esc(work.poster)}" width="1920" height="640" alt="${esc(work.title)} 작품 장면" loading="lazy" decoding="async">
             <span class="card-play" aria-hidden="true">▶</span>
           </a>
@@ -157,6 +167,25 @@ function projectCard(project, index, locale, homepage = false) {
   return `<article class="${classes.join(' ')}" data-project="${esc(project.id)}"><a class="${homepage ? 'work-image' : 'project-image'}" href="${href}" aria-label="${copy.action ? title + ' · ' + esc(copy.action) : title}"><img src="${image}" alt="${alt}" loading="lazy" decoding="async"></a><div class="${homepage ? 'work-copy' : 'project-copy'}"><p class="eyebrow" lang="en">${number(index)} / ${esc(project.category)}</p><h3><a href="${href}">${title}</a></h3><p>${esc(copy.description)}</p>${en ? `<p class="${homepage ? 'credit' : 'project-credit'}">${esc(copy.credit)}</p>` : ''}${action}${links}</div></article>`;
 }
 
+function developmentCard(item, index, en) {
+  const title = esc(item.title);
+  const action = esc(en ? item.actionEn : item.action);
+  const shows = item.exhibitions.map(name => `<dd lang="en">${esc(name)}</dd>`).join('\n              ');
+  return `<article class="development-card" data-dev="${esc(item.id)}">
+            <a class="development-demo" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
+              <img src="/${esc(item.image)}" alt="" width="440" height="232" loading="lazy" decoding="async">
+              <span class="eyebrow" lang="en">${number(index)} / ${esc(item.category)}</span>
+              <h3><span lang="en">${title}</span>${en ? '' : ` <small>${esc(item.titleKo)}</small>`}</h3>
+              <span class="text-link">${action} <span aria-hidden="true">↗</span></span>
+            </a>
+            <p>${esc(en ? item.descriptionEn : item.description)}</p>
+            <dl>
+              <dt>${en ? 'Exhibited at' : '전시 이력'}</dt>
+              ${shows}
+            </dl>
+          </article>`;
+}
+
 function replaceBlock(html, name, content) {
   const start = `<!-- ${name}:START -->`;
   const end = `<!-- ${name}:END -->`;
@@ -169,7 +198,7 @@ function replaceBlock(html, name, content) {
 function galleryPage(html) {
   html = replaceBlock(html, 'PORTFOLIO_SOCIAL_ICONS', socialIcons);
   html = replaceBlock(html, 'PORTFOLIO_SEO', galleryMetadata());
-  html = replaceBlock(html, 'PORTFOLIO_SECTIONS', `<nav class="portfolio-sections" aria-label="포트폴리오 섹션" data-copy-aria="portfolioSections"><a href="#works"><span data-copy="films">영상 작품</span><span class="mono">${number(catalog.works.length - 1)}</span></a><a href="#projects"><span data-copy="projects">전시·프로젝트</span><span class="mono">${number(projects.length - 1)}</span></a></nav>`);
+  html = replaceBlock(html, 'PORTFOLIO_SECTIONS', `<nav class="portfolio-sections" aria-label="포트폴리오 섹션" data-copy-aria="portfolioSections"><a href="#works"><span data-copy="films">영상 작품</span><span class="mono">${number(catalog.works.length - 1)}</span></a><a href="#projects"><span data-copy="projects">전시·프로젝트</span><span class="mono">${number(projects.length - 1)}</span></a><a href="#development"><span data-copy="development">개발</span><span class="mono">${number(development.length - 1)}</span></a></nav>`);
   html = replaceBlock(html, 'PORTFOLIO_FEATURED', `<section id="featured" class="featured" aria-label="대표 작품" data-copy-aria="featured">
         <a class="featured-image" href="${workPath(featured)}" aria-label="${esc(featured.title)} 전체 영상 보기">
           <img src="${esc(featured.poster)}" width="1920" height="640" alt="${esc(featured.title)} 작품 장면" fetchpriority="high">
@@ -183,6 +212,11 @@ function galleryPage(html) {
         <div class="section-heading"><div><p class="eyebrow">EXHIBITIONS &amp; PROJECTS</p><h2 id="projects-title"><span data-copy="projects">전시·프로젝트</span> <sup>${number(projects.length - 1)}</sup></h2></div><p class="section-note" data-copy="projectsHint">전시, 설치, 페스티벌과 오디오비주얼 작업.</p></div>
         <div id="project-grid" class="project-grid">\n          ${projects.map((project, index) => projectCard(project, index, 'ko')).join('\n          ')}\n        </div>
         <template id="projects-en">\n          ${projects.map((project, index) => projectCard(project, index, 'en')).join('\n          ')}\n        </template>
+      </section>`);
+  html = replaceBlock(html, 'PORTFOLIO_DEVELOPMENT', `<section id="development" class="projects-section development-section" aria-labelledby="development-title">
+        <div class="section-heading"><div><p class="eyebrow">CREATIVE TOOLS</p><h2 id="development-title"><span data-copy="development">개발</span> <sup>${number(development.length - 1)}</sup></h2></div><p class="section-note" data-copy="developmentHint">육대근(DECK)이 미디어아트 전시를 위해 개발한 도구입니다.</p></div>
+        <div id="development-grid" class="project-grid">\n          ${development.map((item, index) => developmentCard(item, index, false)).join('\n          ')}\n        </div>
+        <template id="development-en">\n          ${development.map((item, index) => developmentCard(item, index, true)).join('\n          ')}\n        </template>
       </section>`);
   for (const [id, value] of [['work-count', number(collection.length - 1)], ['filter-count', `${number(collection.length - 1)} FILMS`], ['artist-question', catalog.artist.intro], ['artist-bio', catalog.artist.bio], ['artist-bio-en', catalog.artist.bioEn]]) {
     const element = new RegExp(`(<(?:p|sup|span)\\b[^>]*id="${id}"[^>]*>)[\\s\\S]*?(<\\/(?:p|sup|span)>)`);
@@ -234,7 +268,7 @@ function homeFilm(work, index, en) {
   const title = homeTitle(work, en);
   const [w, h] = work.resolution;
   const id = esc(work.id);
-  const notice = work.exhibition?.[locale] ? ` aria-describedby="exhibition-${id}"` : '';
+  const notice = exhibitionReference(work, locale);
   return `<article class="work-card film-tile ${w / h > 2 ? 'panoramic' : 'landscape'}">
           <a data-home-film="${id}" data-group="${esc(work.group)}" href="${workPath(work, en)}" aria-label="${en ? 'Watch ' + title : title + ' 전체 영상 보기'}"${notice}>
             <div class="film-still"><img src="${esc(work.poster)}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"><span class="film-play">${playIcon}</span></div>
@@ -252,10 +286,10 @@ function homeLab(en) {
   const summary = item => esc(en ? item.descriptionEn || item.category : item.summary || item.description);
   const repo = item => item.repo ? `<a class="repo" href="${esc(item.repo)}" aria-label="${esc(item.title)} GitHub">GitHub ↗</a>` : '';
   const featuredIds = ['dev-17', 'dev-02', 'dev-09'];
-  const cards = featuredIds.map((id, index) => {
+  const cards = featuredIds.map(id => {
     const item = dev.find(item => item.id === id);
     if (!item) throw new Error('Missing featured Dev Lab project ' + id);
-    const label = index === 1 ? (en ? 'Explore the tool' : '소개와 시연 보기') : (en ? 'Explore in 360°' : '360° 체험하기');
+    const label = esc(en ? item.actionEn : item.action);
     const action = item.url
       ? `<a class="lab-go" href="${esc(item.url)}">${label} <span aria-hidden="true">↗</span></a>${repo(item)}`
       : `<details id="dome-lab">
@@ -264,7 +298,7 @@ function homeLab(en) {
               <a class="text-link" href="#contact">${en ? 'Contact the studio' : '제작 문의'} ↘</a>
             </details>`;
     return `<article class="lab-feature" data-dev="${esc(id)}">
-            <img src="/works/assets/${['dome', 'anamorphic', 'ringsplat'][index]}.svg" alt="" width="440" height="232" loading="lazy">
+            <img src="/${esc(item.image)}" alt="" width="440" height="232" loading="lazy">
             <p class="eyebrow">${esc(item.category)}</p>
             <h3>${esc(item.title)}</h3>
             <p>${summary(item)}</p>

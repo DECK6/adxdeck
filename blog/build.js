@@ -872,7 +872,7 @@ fs.writeFileSync(path.join(mediaArtDir, 'index.html'), mediaArtGuideHtml(postsPu
 const staticUrls = [
     { loc: `${SITE_URL}/`, priority: '1.0' },
     { loc: `${SITE_URL}/en/`, lastmod: '2026-10-24', priority: '0.9' },
-    { loc: `${SITE_URL}/works/`, lastmod: '2026-12-19', priority: '0.9' },
+    { loc: `${SITE_URL}/works/`, lastmod: '2027-01-01', priority: '0.9' },
     ...workRoutes.map(route => ({ loc: SITE_URL + route, priority: '0.8' })),
     { loc: `${SITE_URL}/blog/`, priority: '0.9' },
     { loc: `${SITE_URL}/blog/media-art/`, lastmod: '2026-09-12', priority: '0.9' },
@@ -885,6 +885,7 @@ const staticUrls = [
     { loc: `${SITE_URL}/gptersakm/`, lastmod: '2026-08-16', priority: '0.8' },
     { loc: `${SITE_URL}/mice-safety/`, lastmod: '2026-09-09', priority: '0.8' },
     { loc: `${SITE_URL}/anamorphic-sim/`, lastmod: '2026-10-12', priority: '0.8' },
+    { loc: `${SITE_URL}/ringsplat/`, lastmod: '2026-11-07', priority: '0.8' },
     { loc: `${SITE_URL}/virme/`, lastmod: '2026-08-22', priority: '0.8' }
 ];
 // Guard: build.js is the ONLY author of sitemap.xml. If a new top-level page

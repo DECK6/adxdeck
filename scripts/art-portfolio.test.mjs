@@ -404,6 +404,56 @@ test('Gyeol alone lists the March 2027 exhibition without changing its 2026 film
   }
 });
 
+test('only the three AICon films credit their completed SEOULCON 2026 exhibition in both languages', () => {
+  const selected = ['full-house', 'resolution-of-shade', 'the-habit-of-a-path'];
+  const gallery = read('works/index.html');
+  for (const [locale, home, pattern] of [
+    ['ko', 'index.html', /SEOULCON 2026 \(DDP\).*세부 프로그램 AICon에서 전시했습니다/],
+    ['en', 'en/index.html', /Exhibited at AICon, a program of SEOULCON 2026 \(DDP\)/]
+  ]) {
+    assert.deepEqual(ids.filter(id => catalog.works.find(work => work.id === id).exhibition?.[locale].includes('AICon')), selected);
+    const cards = read(home).split('<!-- HOME_FILMS:START -->')[1].split('<!-- HOME_FILMS:END -->')[0];
+    assert.equal(cards.split('AICon').length - 1, selected.length);
+    for (const id of selected) {
+      const work = catalog.works.find(item => item.id === id);
+      const card = gallery.split('data-work="' + id + '"')[1].split('</article>')[0];
+      assert.ok(card.includes(work.exhibition.ko), id);
+      assert.ok(card.includes('aria-describedby="exhibition-' + id + '"'), id);
+      assert.ok(card.includes('id="exhibition-' + id + '"'), id);
+      assert.match(cards.split('data-home-film="' + id + '"')[1].split('</article>')[0], pattern);
+      const film = readFilm(id, locale === 'en');
+      assert.match(film.description, pattern);
+      assert.ok(film.description.includes(work.description[locale]));
+      assert.equal(film.source, work.video);
+    }
+  }
+});
+
+test('Works lists the two exhibited development tools below the projects, with both shows and working demos', () => {
+  const html = read('works/index.html');
+  assert.match(html, /href="#development"><span data-copy="development">개발<\/span><span class="mono">02<\/span>/);
+  assert.ok(html.indexOf('id="development"') > html.indexOf('id="projects"'));
+  assert.ok(html.indexOf('id="collaboration"') > html.indexOf('id="development"'));
+  const section = html.split('id="development"')[1].split('</section>')[0];
+  const tools = JSON.parse(read('projects.json')).filter(item => ['dev-02', 'dev-09'].includes(item.id));
+  for (const en of [false, true]) {
+    const grid = en ? section.split('<template id="development-en">')[1].split('</template>')[0]
+      : section.split('id="development-grid"')[1].split('<template')[0];
+    assert.deepEqual([...grid.matchAll(/data-dev="([^"]+)"/g)].map(m => m[1]), ['dev-02', 'dev-09']);
+    if (en) assert.doesNotMatch(grid, /[가-힣]/);
+    for (const tool of tools) {
+      const card = grid.split('data-dev="' + tool.id + '"')[1].split('</article>')[0];
+      assert.ok(card.includes(tool.title) && card.includes(en ? tool.descriptionEn : tool.description));
+      assert.ok(card.includes('href="' + tool.url + '"') && fs.existsSync(path.join(root, tool.url, 'index.html')));
+      assert.ok(fs.existsSync(path.join(root, card.match(/<img src="([^"]+)"/)[1])));
+      assert.ok(card.includes(en ? 'Exhibited at' : '전시 이력'));
+      for (const name of ['KOCCA AI SHOWCASE FESTIVAL (COEX)', 'KAIST CTSCAPE 2026 × G-Artience']) {
+        assert.equal(card.split(name).length - 1, 1, tool.title + ' · ' + name);
+      }
+    }
+  }
+});
+
 test('the artist question and bio match the gallery and its Person metadata', () => {
   const html = read('works/index.html');
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
