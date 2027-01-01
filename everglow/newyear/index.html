@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060d20">
+  <meta name="referrer" content="no-referrer">
+  <title>설빛 · 복주머니에 수놓는 새해 덕담</title>
+  <meta name="description" content="색동 복주머니에 모인 새해 덕담을 2027년 2월 7일 설날에 열어 보세요.">
+  <meta property="og:title" content="설빛 · 복주머니에 수놓는 새해 덕담">
+  <meta property="og:description" content="소중한 사람의 복주머니에 새해 덕담을 빛으로 수놓아 주세요.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://dexa.art/everglow/newyear/">
+  <meta property="og:url" content="https://dexa.art/everglow/newyear/">
+  <meta property="og:image" content="https://dexa.art/everglow/newyear/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="다섯 빛이 물 위에서 만나 새해 덕담을 품는 모습">
+  <link rel="icon" href="./assets/seal.svg">
+  <link rel="preload" href="./assets/korean.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=5e5af838ed55">
+  <script src="./config.js?v=204c69cd6f8b"></script>
+  <script type="module" src="./app.js?v=b4f87886f60c"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 32 32"><path d="M16 0C17.5 13 19 14.5 32 16C19 17.5 17.5 19 16 32C14.5 19 13 17.5 0 16C13 14.5 14.5 13 16 0Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="sky" viewBox="0 0 32 32">
+    <path d="M4 3C5 12 27 10 28 20C29 29 12 31 5 24M10 3C9 14 28 12 24 22C22 28 9 27 5 21M28 3C26 14 3 10 4 21C5 31 22 31 28 22M21 3C23 12 4 14 9 22C13 27 24 25 27 20"/>
+    <path d="M16 13Q16.8 18 21 18.5Q16.8 19 16 24Q15.4 19 11 18.5Q15.4 18 16 13" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 9v6"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><path d="M8 8c0-5 8-5 8-.4 0 2.8-4 2.8-4 6.4M12 18.5v.25" stroke-width="1.9"/></symbol>
+  <symbol id="orbit" viewBox="0 0 32 22"><path d="M12 5C6.2 5.5 2 7.6 2 11c0 3.9 6.4 6.5 14 6.5S30 15 30 11c0-3.4-4.2-5.5-10-6M8 2l4 3-3 4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 16V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></symbol>
+  <symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 12h.1m4.8 0h.1m4.8 0h.1" stroke-width="2.6"/></symbol>
+</svg>
+<div id="stage">
+  <div class="still">
+    <picture>
+      <source id="portrait" media="(max-aspect-ratio: 1.16/1)" srcset="./assets/phone-gold.webp">
+      <img id="poster" src="./assets/poster-gold.webp" alt="" fetchpriority="high">
+    </picture>
+  </div>
+  <canvas id="world" aria-label="다섯 빛이 덕담을 품는 설빛 복주머니. 좌우 방향키로 돌리고 더하기와 빼기 키로 크기를 조절하세요. Enter로 열 수 있습니다." tabindex="0"></canvas>
+  <div class="shade"></div>
+</div>
+<header>
+  <a class="brand" href="./" aria-label="설빛 처음으로">
+    <svg class="crest" aria-hidden="true"><use href="#sky"/></svg>
+    <span>EVERGLOW</span>
+  </a>
+  <nav aria-label="감상 설정">
+    <button id="find" class="find" aria-label="내 복주머니 찾기" title="내 복주머니 찾기"><svg><use href="#mail"/></svg><span>내 복주머니 찾기</span></button>
+    <button id="audio" class="glass" aria-pressed="false" aria-label="음악 켜기"><svg><use href="#sound"/></svg><span>소리 켜기</span></button>
+    <button id="guide" class="glass circle" aria-label="이용 안내" title="이용 안내"><svg><use href="#help"/></svg></button>
+  </nav>
+</header>
+<main id="copy">
+  <div class="eyebrow"><i></i><span id="edition">SEOLLAL 2027</span><i></i></div>
+  <h1 id="title"><span>설빛</span><img src="./assets/seal.svg" alt=""></h1>
+  <p id="intro">친구들의 덕담이 한 올씩 모여<br>빛의 복주머니를 수놓아요.</p>
+  <p id="opening"><span>설날</span> 2월 7일 0시 개봉</p>
+  <div id="actions">
+    <button class="gold" id="create"><svg><use href="#sky"/></svg>내 복주머니 만들기<svg><use href="#chev"/></svg></button>
+    <button class="textlink" id="try"><svg><use href="#spark"/></svg>자수 놓아보기</button>
+  </div>
+</main>
+<div class="view-hint" id="hint"><svg><use href="#orbit"/></svg><span>빛을 끌어 돌려 보세요</span></div>
+<footer>
+  <div id="links"><span>© DEXA</span><i></i><a id="privacy" href="./privacy.html">개인정보처리방침</a><a id="terms" href="./terms.html">이용약관</a></div>
+  <button class="glass circle" id="focus" title="복주머니만 보기" aria-label="복주머니만 보기" aria-pressed="false"><svg><use href="#expand"/></svg></button>
+</footer>
+<dialog id="sheet" aria-labelledby="heading">
+  <button class="circle dismiss" aria-label="닫기"><svg><use href="#close"/></svg></button>
+  <div class="sheet-inner">
+    <div class="eyebrow"><i></i><span id="caption">EVERGLOW</span><i></i></div>
+    <h2 id="heading"></h2><div id="content"></div>
+    <p role="alert" id="error"></p>
+  </div>
+</dialog>
+<div role="status" aria-live="polite" id="status" hidden></div>
+<noscript>복주머니를 만들고 덕담을 보내려면 자바스크립트를 켜주세요.</noscript>
+</body></html>

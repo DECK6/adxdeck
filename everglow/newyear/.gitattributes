@@ -1,0 +1,3 @@
+# Preserve GLSL shader strings and the upstream font and Three.js license text.
+/app.js -whitespace linguist-generated=true
+/licenses.txt -whitespace linguist-vendored=true
