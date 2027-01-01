@@ -1,5 +1,34 @@
 [
   {
+    "slug": "folding-a-color-tile-into-a-threejs-kaleidoscope",
+    "file": "_built/folding-a-color-tile-into-a-threejs-kaleidoscope.md",
+    "title": "한 칸씩 뒤집으면 바람개비가 꽃이 된다, Three.js 만화경",
+    "description": "산호색과 옥색 조각 한 칸으로 바람개비와 꽃무늬를 인화한다. Three.js에서 회전과 반사를 나란히 만들고 AI가 짠 배열 규칙을 노란 점의 위치로 검산한다.",
+    "category": "Article",
+    "track": "media-art",
+    "trackLabel": "Media Art",
+    "tags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ],
+    "date": "2027-01-02",
+    "modified": "2027-01-02",
+    "thumbnail": "images/mirror-rosette-cover.png",
+    "author": "육대근",
+    "mediaArtCategory": "기술·제작",
+    "mediaArtCategorySlug": "technology-making",
+    "mediaArtTags": [
+      "media-art",
+      "generative-art",
+      "creative-coding",
+      "threejs",
+      "AI"
+    ]
+  },
+  {
     "slug": "finding-the-hanging-point-of-a-threejs-mobile",
     "file": "_built/finding-the-hanging-point-of-a-threejs-mobile.md",
     "title": "세 배 무거운 구는 어디에 매달까, Three.js 모빌의 균형점",

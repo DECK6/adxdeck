@@ -292,6 +292,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dexa.art/blog/posts/folding-a-color-tile-into-a-threejs-kaleidoscope/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dexa.art/blog/posts/finding-the-hanging-point-of-a-threejs-mobile/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
