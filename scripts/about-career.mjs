@@ -2,24 +2,22 @@
 // Columns: stable ID, host or project, subject, role and confirmed dates, additional filters.
 export const careerSections = [
   {
-    id: 'community', label: '특강·커뮤니티', records: [
-      ['parent-learning-map', '학부모 재능기부 특강', '우리 아이 공부지도 · AI와 함께 준비하는 새 학년', '강사 · 2026.12.22', 'training'],
-      ['sports-founder-workshop', '대전 스포츠 창업자 워크숍', '고객 문의를 분류하고 답변을 작성하는 AI 에이전트 만들기', '강사 · 2026.12.05', 'training ax'],
-      ['role-career-transfer-conference-speaker', '커리어전환 컨퍼런스', '꿈도 환승이 되나요', '연사 · 2026.06.20', 'training'],
-      ['role-human-intelligence-conference-speaker', 'AI 시대의 인간지능 컨퍼런스', 'AI 시대의 인간지능', '연사 · 2026.01.24', 'training'],
-      ['community-google-snu-parent-ai', 'Google.org AI Opportunity Fund · 서울대 AI연구소 · 서울시교육청', '학부모 AI 교육', '강사 · 2025.10–11', 'training'],
-      ['community-google-career-jump', 'Google.org AI Opportunity Fund', '커리어 점프 · 취업 준비생을 위한 AI 교육', '강사', 'training'],
-      ['role-google-ai-opportunity-fund-apac', 'Google.org AI Opportunity Fund', 'Asia-Pacific', '트레이너'],
-      ['community-gpters-bootcamp-study-10-23', '지피터스', 'AI 부트캠프와 스터디 10–23기', '파트너 · 스터디장 · 운영진', 'training'],
-      ['edu-eventnet-rfp-draft', '이벤트넷', '제안요청서 분석부터 제안서 초안 작성까지', '강사', 'training ax'],
-      ['community-likelion-ai-designer', '멋쟁이사자처럼', 'AI 디자이너 과정', '강사', 'training content'],
-      ['community-crowdworks-ai-designer', '크라우드웍스', 'AI 디자이너 과정', '강사', 'training content'],
-      ['community-aity-ecommerce-intro', 'AITY', '이커머스 입문 과정', '강사', 'training'],
-      ['community-aity-genai-expert', 'AITY', '생성형 AI 전문가 과정', '강사', 'training']
+    id: 'corp', label: '기업', records: [
+      ['lecture-samsung-mulsan', '삼성물산', 'AI 에이전트 응용과정', '주강사 · 2026.08.10–2026.10.20 회차별 참여', 'training ax'],
+      ['lecture-lg-ax-camp', 'LG', '그룹 임원진 AX CAMP', '보조강사 · 2026.03.01, 03.06', 'training ax'],
+      ['lecture-bobsnu-ai-workshop', '밥스누(BOBSNU)', 'AI 업무 실습 — R&D·재무회계·고객상담·영업', '강사 · 2026.11.27', 'training ax'],
+      ['lecture-ecobit-ai-practical', '에코비트', 'AI 활용 실무 교육', '강사 · 2025.12.02', 'training ax'],
+      ['lecture-samsung-smartbizexpo-2025', '삼성전자 · 중소벤처기업부', '스마트비즈엑스포 · AI와 비즈니스 전환', '강연 · 2025.10.22–24', 'training ax'],
+      ['lecture-sk-innovation-genai-camp-2', 'SK이노베이션', '생성 AI 개발캠프 2기', '코치', 'training ax'],
+      ['lecture-skt-genai-camp', 'SK텔레콤', '생성 AI CAMP', '코치', 'training ax'],
+      ['lecture-hyundai-autoever-chatgpt-python', '현대오토에버', 'ChatGPT를 이용한 Python 교육', '강사', 'training ax'],
+      ['lecture-fertiline-corporate-training', '퍼틸레인', '기업 교육', '강사', 'training'],
+      ['lecture-skt-adot-judge', 'SK텔레콤', 'A.dot 얼리어닷터', '심사위원'],
+      ['consulting-expertbrand-association', '엑스퍼트브랜딩협회', '검색 증강 생성(RAG) 시스템 구축과 AX·브랜드 컨설팅', '컨설턴트 · 2026.04', 'ax']
     ]
   },
   {
-    id: 'education', label: '대학·교육기관', records: [
+    id: 'education', label: '학교·교육기관', records: [
       ['university-grow-marketing', '조선대학교', '창업역량 강화 프로그램 GROW · AI로 만드는 마케팅 콘텐츠', '강사 · 2026.12.08', 'training content'],
       ['edu-kocca-nca3-facilitator', '한국콘텐츠진흥원 NCA 3기', '이머시브 공간 실습과 프로젝트 수업, AI 콘텐츠 제작 멘토링', '담임 퍼실리테이터 · 출강 2025.09–2026.11 · 93일 548시간', 'training content'],
       ['edu-kocca-nca2-art-tech', '한국콘텐츠진흥원 NCA 2기', '이머시브 공간 심화 실습과 프로젝트 수업, 전공 특강', '강사 · 출강 2025.01–08 · 37일 216시간', 'training content'],
@@ -34,21 +32,7 @@ export const careerSections = [
     ]
   },
   {
-    id: 'corp', label: '기업', records: [
-      ['lecture-samsung-mulsan', '삼성물산', 'AI 에이전트 응용과정', '주강사 · 2026.08.10–2026.10.20 회차별 참여', 'training ax'],
-      ['lecture-lg-ax-camp', 'LG', '그룹 임원진 AX CAMP', '보조강사 · 2026.03.01, 03.06', 'training ax'],
-      ['lecture-ecobit-ai-practical', '에코비트', 'AI 활용 실무 교육', '강사 · 2025.12.02', 'training ax'],
-      ['lecture-samsung-smartbizexpo-2025', '삼성전자 · 중소벤처기업부', '스마트비즈엑스포 · AI와 비즈니스 전환', '강연 · 2025.10.22–24', 'training ax'],
-      ['lecture-sk-innovation-genai-camp-2', 'SK이노베이션', '생성 AI 개발캠프 2기', '코치', 'training ax'],
-      ['lecture-skt-genai-camp', 'SK텔레콤', '생성 AI CAMP', '코치', 'training ax'],
-      ['lecture-skt-adot-judge', 'SK텔레콤', 'A.dot 얼리어닷터', '심사위원'],
-      ['lecture-hyundai-autoever-chatgpt-python', '현대오토에버', 'ChatGPT를 이용한 Python 교육', '강사', 'training ax'],
-      ['lecture-fertiline-corporate-training', '퍼틸레인', '기업 교육', '강사', 'training'],
-      ['consulting-expertbrand-association', '엑스퍼트브랜딩협회', '검색 증강 생성(RAG) 시스템 구축과 AX·브랜드 컨설팅', '컨설턴트 · 2026.04', 'ax']
-    ]
-  },
-  {
-    id: 'institution', label: '공공·문화기관', records: [
+    id: 'institution', label: '공공기관·문화기관', records: [
       ['edu-sorijeum-media-art-2026', '서울시립청소년음악센터 소리지음', '〈문화예술로〉 청소년 미디어아트 교육과 《소리를 보다》 전시', '강사 · 전시 디렉터 · 2026.08–10', 'training content'],
       ['role-incheon-citizen-professor', '인천광역시', '계양평생학습관 시민교수 특강', '인천 시민교수 · 2026.09.11', 'training'],
       ['public-gwangju-ai-special-committee-advisor', '광주광역시의회', '인공지능 실증도시 특별위원회 정책자문단', '정책자문위원 · 2025.12–2026.05'],
@@ -65,6 +49,23 @@ export const careerSections = [
       ['culture-gwangju-icca-ai-immersive', '광주정보문화산업진흥원', 'AI와 실감 콘텐츠', '강사', 'training content'],
       ['culture-gwangju-film-ai-video', '광주영상진흥원', 'AI 영상 콘텐츠 제작', '강사', 'training content'],
       ['culture-guro-ai-arts', '구로문화재단', 'AI로 만나는 문화예술', '강사', 'training content']
+    ]
+  },
+  {
+    id: 'community', label: '특강·커뮤니티', records: [
+      ['parent-learning-map', '학부모 재능기부 특강', '우리 아이 공부지도 · AI와 함께 준비하는 새 학년', '강사 · 2026.12.22', 'training'],
+      ['sports-founder-workshop', '대전 스포츠 창업자 워크숍', '고객 문의를 분류하고 답변을 작성하는 AI 에이전트 만들기', '강사 · 2026.12.05', 'training ax'],
+      ['role-career-transfer-conference-speaker', '커리어전환 컨퍼런스', '꿈도 환승이 되나요', '연사 · 2026.06.20', 'training'],
+      ['role-human-intelligence-conference-speaker', 'AI 시대의 인간지능 컨퍼런스', 'AI 시대의 인간지능', '연사 · 2026.01.24', 'training'],
+      ['community-google-snu-parent-ai', 'Google.org AI Opportunity Fund · 서울대 AI연구소 · 서울시교육청', '학부모 AI 교육', '강사 · 2025.10–11', 'training'],
+      ['community-google-career-jump', 'Google.org AI Opportunity Fund', '커리어 점프 · 취업 준비생을 위한 AI 교육', '강사', 'training'],
+      ['role-google-ai-opportunity-fund-apac', 'Google.org AI Opportunity Fund', 'Asia-Pacific', '트레이너'],
+      ['community-gpters-bootcamp-study-10-23', '지피터스', 'AI 부트캠프와 스터디 10–23기', '파트너 · 스터디장 · 운영진', 'training'],
+      ['edu-eventnet-rfp-draft', '이벤트넷', '제안요청서 분석부터 제안서 초안 작성까지', '강사', 'training ax'],
+      ['community-likelion-ai-designer', '멋쟁이사자처럼', 'AI 디자이너 과정', '강사', 'training content'],
+      ['community-crowdworks-ai-designer', '크라우드웍스', 'AI 디자이너 과정', '강사', 'training content'],
+      ['community-aity-ecommerce-intro', 'AITY', '이커머스 입문 과정', '강사', 'training'],
+      ['community-aity-genai-expert', 'AITY', '생성형 AI 전문가 과정', '강사', 'training']
     ]
   },
   {

@@ -6,6 +6,7 @@ import vm from 'node:vm';
 const read = file => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const profile = read('about-deck.html');
 const records = [...profile.matchAll(/<article\b([^>]*)data-record-id="([^"]+)"([^>]*)>([\s\S]*?)<\/article>/g)];
+const groupsOf = row => (row[1] + row[3]).match(/data-groups="([^"]+)"/)[1].split(' ');
 const text = html => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 test('desktop, mobile, footer and studio About links open the complete profile at its cover', () => {
@@ -64,10 +65,32 @@ test('the profile distinguishes completed exhibitions from the upcoming Gyeol sc
   }
 });
 
+test('career sections and filters lead with companies, schools, public institutions and special lectures', () => {
+  const order = ['corp', 'education', 'institution', 'community'];
+  const sections = [...profile.matchAll(/<section\b[^>]*data-lane="([^"]+)"/g)].map(m => m[1]);
+  const filters = [...profile.matchAll(/<button\b[^>]*data-filter="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(sections.slice(0, 4), order);
+  assert.deepEqual(filters, ['all', 'training', ...sections]);
+  const description = profile.match(/<meta name="description" content="([^"]+)"/)[1];
+  assert.match(description, /기업.*학교.*공공기관.*특강/);
+  const teaching = records.filter(row => groupsOf(row).includes('training'));
+  const corporateTeaching = teaching.filter(row => groupsOf(row).includes('corp'));
+  assert.ok(corporateTeaching.length > 0);
+  assert.deepEqual(records.slice(0, corporateTeaching.length), corporateTeaching);
+});
+
+test('BOBSNU appears once as a dated corporate AI workshop', () => {
+  const workshops = records.filter(m => /BOBSNU|밥스누/.test(text(m[4])));
+  assert.equal(workshops.length, 1);
+  const [row] = workshops;
+  assert.deepEqual(groupsOf(row), ['corp', 'training', 'ax']);
+  assert.match(text(row[4]), /BOBSNU.*AI.*실습.*강사.*2026\.11\.27/);
+});
+
 test('every filter count matches distinct published items and every card has a reachable category', () => {
   const ids = records.map(m => m[2]);
   assert.equal(new Set(ids).size, ids.length);
-  const groups = records.map(m => (m[1] + m[3]).match(/data-groups="([^"]+)"/)[1].split(' '));
+  const groups = records.map(groupsOf);
   const filters = new Map([...profile.matchAll(/<button[^>]*data-filter="([^"]+)"[^>]*>[^<]+<span>(\d+)<\/span>/g)].map(m => [m[1], Number(m[2])]));
   for (const key of ['all', 'training', 'corp', 'institution', 'community', 'education', 'ax', 'content']) assert.ok(filters.get(key) > 0, key);
   for (const [key, count] of filters) {
