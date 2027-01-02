@@ -29,6 +29,25 @@
     ]
   },
   {
+    "slug": "putting-interview-captions-back-on-the-original-timeline",
+    "file": "_built/putting-interview-captions-back-on-the-original-timeline.md",
+    "title": "인터뷰 10분 뒤의 말이 왜 AI 자막에는 12초에 뜰까?",
+    "description": "겹쳐 자른 구술 인터뷰를 AI로 전사하면 클립마다 0초가 생깁니다. 두 번째 클립의 12.5초를 원본의 10분 2.5초로 옮기고, 같은 말이 두 번 자막에 뜨는 경우까지 작은 예제로 확인합니다.",
+    "category": "Article",
+    "track": "ai-ax",
+    "trackLabel": "AI · AX",
+    "tags": [
+      "AI",
+      "transcription",
+      "accessibility",
+      "workflow"
+    ],
+    "date": "2027-01-02",
+    "modified": "2027-01-02",
+    "thumbnail": "images/putting-interview-captions-back-on-the-original-timeline-cover.png",
+    "author": "육대근"
+  },
+  {
     "slug": "finding-the-hanging-point-of-a-threejs-mobile",
     "file": "_built/finding-the-hanging-point-of-a-threejs-mobile.md",
     "title": "세 배 무거운 구는 어디에 매달까, Three.js 모빌의 균형점",
