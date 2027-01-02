@@ -28,8 +28,9 @@ test('both homepages expose the ordered Works catalog with localized permanent l
 test('the studio opens with the featured film and gives the lab and blog first-level navigation', () => {
   const projects = JSON.parse(read('projects.json'));
   const posts = JSON.parse(read('blog/posts.json'));
-  const expectedNavigation = ['#works', '#portfolio', '#devlab', '/blog/', '#about', '#contact'];
   for (const file of ['index.html', 'en/index.html']) {
+    const about = file.startsWith('en/') ? '/about-deck.html?lang=en' : '/about-deck.html';
+    const expectedNavigation = ['#works', '#portfolio', '#devlab', '/blog/', about, '#contact'];
     const html = read(file);
     const nav = html.match(/<div class="dx-nav-links">([\s\S]*?)<\/div>/)?.[1] || '';
     assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), expectedNavigation, file);

@@ -1,12 +1,18 @@
 // Run with the same ART_SITE_URL and ART_PLAYWRIGHT_MODULE as check-art-video-playback.mjs.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import vm from 'node:vm';
 
 const moduleName = process.env.ART_PLAYWRIGHT_MODULE || 'playwright';
 const { webkit, devices } = await import(path.isAbsolute(moduleName)
   ? pathToFileURL(path.join(moduleName, 'index.mjs')).href : moduleName);
 const base = process.env.ART_SITE_URL || 'https://dexa.art';
+const local = ['localhost', '127.0.0.1', '[::1]'].includes(new URL(base).hostname);
+const catalog = { window: {} };
+vm.runInNewContext(readFileSync(new URL('../works/works.js', import.meta.url), 'utf8'), catalog);
+const publicFilms = Array.from(catalog.window.PORTFOLIO.order);
 const browser = await webkit.launch();
 
 async function checkHome(locale) {
@@ -26,6 +32,10 @@ async function checkHome(locale) {
       return route.fulfill({ json: { success: true }, headers: { 'Access-Control-Allow-Origin': '*' } });
     }
     if (request.url().includes('googletagmanager.com/')) return route.abort();
+    // The optional live feed permits only the production origin. Use the baked-in links locally.
+    if (local && request.url() === 'https://dexa-works-posts.dexa-art.workers.dev/v1/films.json') {
+      return route.fulfill({ json: { youtube: {}, native: {} }, headers: { 'Access-Control-Allow-Origin': new URL(base).origin } });
+    }
     return route.continue();
   });
   const home = new URL(en ? '/en/' : '/', base).href;
@@ -84,7 +94,7 @@ async function checkHome(locale) {
   await page.goBack();
   await page.waitForURL(home + '#works');
   await find('[data-filter="all"]').click();
-  assert.equal(await find('[data-home-film]:visible').count(), 19);
+  assert.deepEqual(await find('[data-home-film]:visible').evaluateAll(nodes => nodes.map(a => a.dataset.homeFilm)), publicFilms);
   console.log('PASS', locale, 'preview, film playback, filter and history traversal');
 
   await nav('#portfolio');
@@ -142,6 +152,24 @@ async function checkHome(locale) {
   await page.goto(home + '#studio');
   await page.waitForFunction(() => location.hash === '#studio');
   assert.equal(await find('[data-page-language]').getAttribute('href'), en ? '/#about' : '/en/#works');
+  const profile = en ? '/about-deck.html?lang=en' : '/about-deck.html';
+  if (await find('#mobile-menu-btn').isVisible()) await find('#mobile-menu-btn').click();
+  await find(`header a[href="${profile}"]:visible`).press('Enter');
+  await page.waitForURL(new URL(profile, base).href);
+  assert.ok(await find('.cover-card img').evaluate(img => img.naturalWidth > 0 && img.getBoundingClientRect().top < innerHeight));
+  assert.equal(await find('.artist-bio:visible').getAttribute('lang'), locale);
+  await find('header a[href="#career-gateway"]:visible').click();
+  for (const filter of await find('.filter-btn').all()) {
+    await filter.press('Enter');
+    assert.equal(await filter.getAttribute('aria-pressed'), 'true');
+    assert.equal(await find('.career-card:visible').count(), Number(await filter.locator('span').innerText()));
+  }
+  for (const type of ['협업 문의', '강의 문의']) {
+    await find(`[data-inquiry-type="${type}"]`).click();
+    assert.equal(await find('#inquiry-type').inputValue(), type);
+  }
+  assert.equal(submissions, 1);
+  console.log('PASS', locale, 'About cover, gallery biography, filters and inquiry selection');
   assert.deepEqual(errors, []);
   console.log('PASS', locale, 'mock inquiry, manual deep link playback, reduced motion, keyboard navigation and scroll position');
   await context.close();

@@ -2,143 +2,140 @@
 <html lang="ko">
 
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QN6DDG3N8X"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-QN6DDG3N8X');
-    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About DECK - 육대근 | DEXA</title>
-    <meta name="description" content="육대근(DECK)은 DEXA의 Founder & Director이자 AX 전문가입니다. AI 도입, 업무 자동화, 기업강의, 콘텐츠 제작 워크플로우를 설계하고 실행합니다.">
-    <link rel="canonical" href="https://dexa.art/about-deck.html" />
-    <meta property="og:url" content="https://dexa.art/about-deck.html" />
-    <meta property="og:title" content="About DECK - 육대근 | DEXA" />
-    <meta property="og:description" content="AX 컨설팅·개발, 기업강의, AI 콘텐츠 제작 이력을 한 화면에서 확인하고 문의할 수 있는 DEXA DECK 프로필입니다." />
-    <meta property="og:image" content="https://dexa.art/deck-avatar.jpg" />
+    <title>육대근 DECK · 작가 소개 및 강의 이력 | DEXA</title>
+    <meta name="description" content="미디어 아티스트이자 AI 교육자 육대근(DECK)의 작품 세계와 전시, 기업·공공기관·대학 강의 이력, AX 컨설팅과 협업 문의를 한곳에서 확인하세요.">
+    <link rel="canonical" href="https://dexa.art/about-deck.html">
+    <meta property="og:url" content="https://dexa.art/about-deck.html">
+    <meta property="og:title" content="육대근 DECK · 작가 소개 및 강의 이력 | DEXA">
+    <meta property="og:description" content="소리와 움직임을 코드로 그리는 미디어 아티스트 육대근의 작품과 전시, AI 교육과 강의 이력.">
+    <meta property="og:image" content="https://dexa.art/deck-avatar.jpg">
+    <script>
+        document.documentElement.dataset.lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko';
+    </script>
+    <script defer src="/en/script.js?v=f2d164bf90"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <link rel="stylesheet" href="/dexa-theme.css">
-    <link rel="stylesheet" href="styles.css">
     <style>
-        html { scroll-behavior: smooth; }
-        body.bio-page { background: var(--paper); color: var(--ink); }
-        .bio-shell { width: min(100% - 2rem, 760px); margin: 0 auto; position: relative; z-index: 2; }
-        .skip-link { position: absolute; left: -999px; top: 1rem; background: var(--orange); color: var(--ink); padding: .75rem 1rem; border-radius: 999px; z-index: 100; font-family: var(--font-mono); font-size: .8rem; font-weight: 700; }
+        html { scroll-padding-top: 5rem; }
+        body.bio-page { background: var(--paper); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+        [hidden], html[data-lang="ko"] [data-bio="en"], html[data-lang="en"] [data-bio="ko"] { display: none !important; }
+        .bio-shell { width: min(100% - 2rem, 760px); margin: 0 auto; }
+        .skip-link { position: absolute; left: -999px; top: 1rem; padding: .75rem 1rem; z-index: 100; background: var(--orange); font-weight: 700; }
         .skip-link:focus { left: 1rem; }
+        .dx-nav { background: var(--paper); }
+        .profile-nav { display: flex; gap: 1.5rem; align-items: center; font-size: .875rem; font-weight: 700; }
+        .profile-nav a, .profile-links a { display: inline-flex; align-items: center; min-height: 44px; }
+        .profile-nav a:hover, .profile-links a:hover { text-decoration: underline; text-underline-offset: .3em; }
+        .profile-nav [aria-label] { font-family: var(--font-mono); font-size: .8rem; }
 
-        .cover-card { min-height: 290px; border: none; border-radius: 0 0 2rem 2rem; overflow: hidden; background: var(--ink); position: relative; }
-        .cover-grid { position:absolute; inset:0; opacity:.16; background-image: linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px); background-size: 42px 42px; }
-        .cover-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 190px; gap: 2rem; align-items: center; padding: 3rem 2rem; }
-        .cover-kicker { font-family: var(--font-mono); color: var(--cyan); font-weight: 700; letter-spacing:.12em; font-size:.78rem; text-transform:uppercase; margin-bottom: 1rem; }
-        .cover-title { color: #F7FAFC; font-size: clamp(2.3rem, 8vw, 4.2rem); line-height: .92; font-weight: 700; letter-spacing: -.04em; text-transform: uppercase; }
-        .cover-sub { color: var(--ink-text); margin-top: 1.3rem; line-height: 1.8; font-weight: 500; }
-        .portrait-wrap { justify-self: end; width: 185px; aspect-ratio: 1; border: 6px solid rgba(247,250,252,.85); border-radius: 2.2rem; padding: 0; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); background:#111; }
-        .portrait-wrap img { width:100%; height:100%; object-fit:cover; }
+        .cover-card { border-radius: 0 0 2rem 2rem; overflow: hidden; background: var(--ink); position: relative; }
+        .cover-grid { position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(#ffffff1a 1px, transparent 1px), linear-gradient(90deg, #ffffff1a 1px, transparent 1px); background-size: 42px 42px; }
+        .cover-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 185px; gap: 2rem; align-items: center; padding: 3rem 2rem; }
+        .cover-kicker { font: 700 .78rem/1.5 var(--font-mono); color: var(--cyan); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1rem; }
+        .cover-title { color: #F7FAFC; font: 700 clamp(2rem, 7.15vw, 3.6rem)/1.01 Arial, sans-serif; letter-spacing: -.035em; text-transform: uppercase; }
+        .cover-sub { color: #C0C2C8; margin: 1.35rem 0 0; line-height: 1.75; }
+        .portrait-wrap { width: 185px; aspect-ratio: 1; border: 6px solid rgba(247,250,252,.85); border-radius: 2.2rem; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); background: #111; }
+        .portrait-wrap img { width: 100%; height: 100%; object-fit: cover; }
 
-        .profile-section { text-align: center; padding: 2.3rem 0 1rem; }
-        .profile-section h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; letter-spacing: -.03em; }
-        .verified-dot { display:inline-flex; width:1.15rem; height:1.15rem; align-items:center; justify-content:center; border-radius:999px; background:var(--orange); color:var(--ink); font-size:.72rem; margin-left:.35rem; transform: translateY(-.15rem); }
-        .role-line { color:var(--ink); font-weight:700; margin-top:.65rem; }
-        .bio-copy { color: var(--muted); line-height: 1.9; margin: 1.2rem auto 0; max-width: 660px; }
-        .bio-copy strong { color: var(--orange); }
+        .profile-section { text-align: center; padding-top: 2.3rem; }
+        .profile-section h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; letter-spacing: -.03em; }
+        .signature { opacity: .7; }
+        .verified-dot { display: inline-flex; width: 1.15rem; height: 1.15rem; align-items: center; justify-content: center; border-radius: 50%; background: var(--orange); font-size: .75rem; margin-left: .4rem; vertical-align: middle; }
+        .role-line { font-weight: 600; line-height: 1.5; margin: .65rem 0; text-wrap: balance; }
+        .role-line span::before { content: ' · '; }
+        .profile-links { display: flex; gap: .4rem 1.5rem; justify-content: center; flex-wrap: wrap; color: var(--muted); font-size: .9rem; font-weight: 700; }
+        #artist { border-top: 1px solid var(--line); margin-top: 1.35rem; padding-top: 2rem; }
+        .artist-bio h2 { font-size: clamp(1.45rem, 4.6vw, 2rem); letter-spacing: -.045em; line-height: 1.35; margin: 0; text-wrap: balance; }
+        .artist-bio p, .teaching-bio { margin: 1rem 0; line-height: 1.85; }
+        .artist-bio a, .highlights a, .contact-copy a { font-weight: 700; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--orange); }
+        .teaching-bio { margin: 1.65rem 0; }
+        .highlights { border-top: 1px solid var(--line); }
+        .highlights p { display: grid; grid-template-columns: 7rem 1fr; gap: .5rem; margin: 0; padding: 1rem 0; border-bottom: 1px solid var(--line); font-size: .94rem; line-height: 1.7; }
+        .highlights strong { color: var(--muted); }
+        .highlights b { white-space: nowrap; }
+        .metric-block { margin: 1.5rem 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+        .metric { text-align: center; }
+        .metric strong { display: block; font: 700 clamp(1.25rem, 4vw, 1.65rem)/1.3 var(--font-mono); }
+        .metric span { color: var(--muted); font: 600 .78rem var(--font-mono); }
+        .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 2.5rem; }
+        .cta-primary, .cta-secondary { display: flex; align-items: center; justify-content: center; min-height: 3.35rem; border-radius: 1rem; font-weight: 700; }
+        .cta-primary { background: var(--orange); }
+        .cta-secondary { background: var(--panel); border: 1px solid var(--line); }
+        .cta-primary:hover { background: var(--orange-hover); }
+        .cta-secondary:hover { background: var(--panel2); }
 
-        .fact-card { margin: 2rem auto 0; text-align:left; border:1px solid var(--line); border-radius:1.1rem; background:var(--line); display:flex; flex-direction:column; gap:1px; overflow:hidden; }
-        .fact-row { display:grid; grid-template-columns: 145px 1fr; gap: 1.2rem; padding: .9rem 1.1rem; background:var(--panel); align-items:center; font-family: var(--font-mono); }
-        .fact-key { font-weight:700; color:var(--muted); font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; }
-        .fact-value { color:var(--ink); line-height:1.65; font-family: var(--font-sans); font-size:.92rem; }
-        .fact-value a { color: var(--orange); font-weight: 700; }
+        .section-card { margin: 2rem 0; border: 1px solid var(--line); border-radius: 1.6rem; padding: 1.4rem; background: var(--panel); }
+        .section-heading h2 { font-size: 1.55rem; letter-spacing: -.03em; margin: 0 0 1.25rem; }
+        #career-gateway { padding: 2rem 0 0; border: none; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .filter-btn { min-height: 44px; border: 1px solid var(--line); color: var(--ink); background: transparent; border-radius: 999px; padding: .5rem .95rem; font: 600 .9rem var(--font-sans); cursor: pointer; }
+        .filter-btn span { font: 500 .77rem var(--font-mono); margin-left: .25rem; }
+        .filter-btn:hover { border-color: var(--orange); }
+        .filter-btn[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); }
+        #career-count { margin: 1.2rem 0 0; color: var(--muted); font-size: .9rem; }
+        .career-lane h3 { margin: 2rem 0 0; padding-bottom: .8rem; letter-spacing: -.03em; border-bottom: 2px solid var(--ink); }
+        .career-card { display: grid; grid-template-columns: 30% 1fr; gap: 1.5rem; border-bottom: 1px solid var(--line); padding: 1rem 0; line-height: 1.55; }
+        .career-card h4, .career-card p { margin: 0; }
+        .career-card h4 { font-size: 1rem; }
+        .career-card .career-role { color: var(--muted); font-size: .875rem; margin-top: .25rem; }
+        .fact-row { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: .9rem 0; line-height: 1.65; font-size: .95rem; }
+        .fact-row + .fact-row { border-top: 1px solid var(--line); }
+        .fact-key { font-weight: 700; }
+        .clients { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .clients span { border: 1px solid var(--line); border-radius: 999px; padding: .42rem .72rem; background: var(--paper); font-size: .83rem; }
 
-        .metric-block { margin: 2rem 0 1.25rem; display:grid; grid-template-columns: repeat(3,1fr); gap:.75rem; }
-        .metric { border:1px solid var(--line); border-radius:1.1rem; padding:1rem .75rem; background:var(--panel); text-align:center; }
-        .metric strong { display:block; font-size:1.55rem; color:var(--ink); font-weight:700; font-family: var(--font-mono); }
-        .metric span { display:block; margin-top:.25rem; color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; font-family: var(--font-mono); }
-
-        .social-row { display:flex; justify-content:center; flex-wrap:wrap; gap:.7rem; margin:1.35rem 0 2rem; }
-        .social-row a { display:inline-flex; align-items:center; gap:.35rem; border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:.72rem 1rem; background:var(--panel); transition:.2s ease; font-weight:700; font-size:.86rem; font-family: var(--font-mono); letter-spacing:.02em; }
-        .social-row a:hover { border-color:var(--orange); color:var(--ink); background:var(--panel2); }
-
-        .cta-row { display:grid; grid-template-columns: 1fr 1fr; gap:.75rem; margin:1rem 0 2.2rem; }
-        .cta-primary, .cta-secondary { display:flex; align-items:center; justify-content:center; gap:.5rem; min-height:3.35rem; border-radius:1rem; font-weight:700; transition:.2s ease; font-size:.92rem; }
-        .cta-primary { background:var(--orange); color:var(--ink); }
-        .cta-secondary { background:var(--panel); color:var(--ink); border:1px solid var(--line); }
-        .cta-primary:hover { background:var(--orange-hover); transform: translateY(-2px); }
-        .cta-secondary:hover { background:var(--panel2); transform: translateY(-2px); }
-
-        .section-card { margin: 2rem 0; border:1px solid var(--line); border-radius:1.6rem; padding:1.35rem; background:var(--panel); }
-        .section-heading { display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
-        .section-heading h2 { font-size:1.35rem; font-weight:700; letter-spacing:-.02em; margin:0; }
-        .section-heading p { color:var(--muted); font-size:.82rem; margin:0; }
-
-        .filter-bar { display:flex; gap:.55rem; overflow-x:auto; padding:.35rem 0 1rem; scrollbar-width: thin; }
-        .filter-btn { white-space:nowrap; border:1px solid var(--line); color:var(--ink); background:var(--paper); border-radius:999px; padding:.72rem .95rem; font-weight:700; font-size:.84rem; font-family: var(--font-mono); transition:.18s ease; }
-        .filter-btn.active, .filter-btn:hover { color:var(--ink); background:var(--orange); border-color:var(--orange); }
-        .filter-note { color:var(--muted); font-size:.85rem; line-height:1.7; margin-bottom:1rem; }
-        .career-list { display:grid; gap:.85rem; }
-
-        .career-lane { display:grid; gap:.9rem; margin-top:1rem; }
-        .career-lane.is-hidden { display:none; }
-        .lane-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.95rem 1rem; border:1px solid var(--line); border-radius:1rem; background:var(--paper); }
-        .lane-eyebrow { display:block; font-family: var(--font-mono); color:var(--orange); font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.25rem; }
-        .lane-heading h3 { color:var(--ink); font-size:1.05rem; font-weight:700; letter-spacing:-.02em; margin:0; }
-        .lane-list { display:grid; gap:.85rem; }
-        .rank-badge { font-family: var(--font-mono); color:var(--ink) !important; background:var(--orange); border-radius:999px; padding:.1rem .42rem; font-weight:700; letter-spacing:.04em; }
-
-        .career-card { display:grid; grid-template-columns: 3.2rem 1fr 1.6rem; gap:1rem; align-items:center; border:1px solid var(--line); background:var(--paper); border-radius:1.2rem; padding:1rem; transition:.22s ease; }
-        .career-card:hover { transform:translateY(-2px); border-color:var(--orange); background:var(--panel); }
-        .career-card.is-hidden { display:none; }
-        .career-icon { width:3.2rem; height:3.2rem; border-radius:1rem; display:flex; align-items:center; justify-content:center; background:var(--panel); color:var(--orange); font-family: var(--font-mono); font-weight:700; font-size:.8rem; letter-spacing:.02em; }
-        .career-topline { display:flex; flex-wrap:wrap; gap:.45rem .8rem; color:var(--muted); font-size:.72rem; font-family: var(--font-mono); letter-spacing:.06em; text-transform:uppercase; margin-bottom:.3rem; }
-        .career-body h3 { font-size:1rem; font-weight:700; color:var(--ink); line-height:1.45; margin:0; }
-        .career-body p { color:var(--muted); line-height:1.75; margin:.35rem 0 .65rem; font-size:.9rem; }
-        .career-chips { display:flex; flex-wrap:wrap; gap:.35rem; }
-        .career-chips span { font-family: var(--font-mono); background:var(--panel); border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:.2rem .48rem; font-size:.68rem; font-weight:700; letter-spacing:.02em; }
-        .career-arrow { color:var(--muted); font-size:.9rem; }
-        .clients { display:flex; flex-wrap:wrap; gap:.55rem; }
-        .clients span { font-family: var(--font-mono); color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:.42rem .72rem; background:var(--paper); font-size:.78rem; }
-
-        .contact-panel { display:grid; grid-template-columns: .85fr 1.15fr; gap:1rem; align-items:start; }
-        .contact-copy { padding:1rem 0; }
-        .contact-copy h2 { font-size:clamp(2rem, 6vw, 3rem); line-height:1; font-weight:700; letter-spacing:-.04em; }
-        .contact-copy p { color:var(--muted); line-height:1.8; margin-top:1rem; }
-        .accent-mark { color: var(--orange); }
-        .contact-location { font-size:.85rem; color:var(--muted); margin-top:1rem; font-family: var(--font-mono); }
-        .contact-form-card { border:1px solid var(--line); border-radius:1.2rem; background:var(--paper); padding:1.1rem; }
-        #contact-form > * + * { margin-top: 1.1rem; }
-        .form-grid-2 { display:grid; grid-template-columns: 1fr; gap:1rem; }
-        .note-head { display:flex; align-items:center; gap:.5rem; }
-        .note-head p { margin:0; font-family: var(--font-mono); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; font-weight:700; }
-        .form-note-ok .note-head p { color: var(--ink); }
-        .form-note-err .note-head p { color: var(--red-text); }
-        .note-sub { color:var(--muted); font-size:.72rem; margin:.5rem 0 0; font-family: var(--font-mono); }
-        .footer-note { padding:3rem 0 2rem; text-align:center; color:var(--muted); font-size:.82rem; font-family: var(--font-mono); }
-        .animate-spin { animation: dexa-spin 1s linear infinite; }
-        @keyframes dexa-spin { to { transform: rotate(360deg); } }
-
+        .contact-panel { display: grid; grid-template-columns: .85fr 1.15fr; gap: 1rem; align-items: start; }
+        .contact-copy h2 { font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.15; letter-spacing: -.04em; margin: .5rem 0; }
+        .contact-copy p { line-height: 1.8; margin: 1rem 0; }
+        .contact-form-card { border: 1px solid var(--line); border-radius: 1.2rem; background: var(--paper); padding: 1.1rem; }
+        #contact-form > div { margin-bottom: 1rem; }
+        .form-grid-2 { display: grid; gap: 1rem; }
+        .field-label { font: 600 .875rem var(--font-sans); color: var(--ink); }
+        .field { font-size: 1rem; }
+        .field::placeholder { color: var(--muted); opacity: 1; }
+        select.field { min-height: 44px; }
+        .field:focus-visible { outline: 2px solid var(--ink); }
+        #submit-btn { width: 100%; justify-content: center; }
+        .form-status:empty { margin: 0; }
+        #error-message { color: var(--red-text); }
+        .footer-note { padding: 1rem 0 2rem; text-align: center; color: var(--muted); font: .82rem var(--font-mono); }
         @media (max-width: 760px) {
-            .cover-inner { grid-template-columns: 1fr; padding:2rem 1.25rem; }
-            .portrait-wrap { justify-self:start; width:142px; border-radius:1.5rem; }
-            .fact-row { grid-template-columns: 1fr; gap:.25rem; }
-            .metric-block, .contact-panel, .cta-row { grid-template-columns:1fr; }
-            .career-card { grid-template-columns:2.6rem 1fr; }
-            .career-arrow { display:none; }
+            .cover-inner { grid-template-columns: minmax(0, 1fr); padding: 2rem 1.25rem; }
+            .cover-title { font-size: clamp(1.85rem, 9.3vw, 3.65rem); }
+            .portrait-wrap { width: 142px; border-radius: 1.5rem; }
+            .profile-nav { gap: 1rem; }
+            .profile-nav .desktop-link { display: none; }
+            .fact-row, .career-card, .highlights p { grid-template-columns: 1fr; gap: .3rem; }
+            .contact-panel { grid-template-columns: 1fr; }
+            .section-card { padding: 1.1rem; }
+            .contact-form-card { padding: .9rem; }
+            .metric span { font-size: .71rem; }
         }
-        @media (min-width: 640px) {
-            .form-grid-2 { grid-template-columns: 1fr 1fr; }
+        @media (max-width: 520px) {
+            .role-line span { display: block; }
+            .role-line span::before { content: none; }
+            .filter-bar { display: grid; grid-template-columns: 1fr 1fr; }
+            .filter-btn { padding: .5rem .2rem; font-size: .84rem; }
+            .filter-btn span { margin-left: .1rem; }
+            .profile-nav { gap: .85rem; }
+            .dx-nav { gap: .4rem; padding: .6rem 1rem; }
         }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
+    <noscript><style>
+        .profile-nav [data-bio="en"], .profile-nav [aria-label], .profile-links[lang="en"], .cover-sub[lang="en"] { display: none; }
+        .artist-bio[lang="en"] { margin-top: 2rem; }
+    </style></noscript>
 </head>
 
 <body class="bio-page">
-    <a class="skip-link" href="#career-gateway">경력 목록으로 이동</a>
-    <div id="canvas-container" style="display:none;"></div>
-
+    <a class="skip-link" href="#career-gateway">강의 이력으로 이동</a>
     <header class="dx-nav" aria-label="DEXA profile navigation">
-        <a href="index.html" class="dx-nav-brand" aria-label="DEXA home">
+        <a href="/" class="dx-nav-brand" aria-label="DEXA home">
             <svg viewBox="4 4 112 98" width="30" height="26" aria-hidden="true">
               <g stroke-linejoin="round">
                 <path d="M60 10 109 95H11Z" fill="none" stroke="#17181B" stroke-width="5.5"></path>
@@ -150,56 +147,74 @@
             </svg>
             <span class="wordmark">DEXA<span class="dot">.</span></span>
         </a>
-        <nav class="dx-nav-links" aria-label="빠른 링크">
-            <a href="index.html">HOME</a>
-            <a href="/blog/">BLOG</a>
+        <nav class="profile-nav" aria-label="프로필 바로가기">
+            <a href="/works/" class="desktop-link">WORKS</a>
+            <a href="/blog/" class="desktop-link">BLOG</a>
+            <a href="#career-gateway" data-bio="ko">강의 이력</a>
+            <a href="#career-gateway" lang="en" data-bio="en">Teaching</a>
+            <a href="#contact" data-bio="ko">문의</a>
+            <a href="#contact" lang="en" data-bio="en">Contact</a>
+            <a href="?lang=en" data-bio="ko" lang="en" aria-label="Artist profile in English">EN</a>
+            <a href="/about-deck.html" data-bio="en" aria-label="한국어 작가 소개">KO</a>
         </nav>
     </header>
 
     <main class="bio-shell">
-        <section class="cover-card" aria-label="DECK cover">
+        <section class="cover-card" aria-label="About DECK">
             <div class="cover-grid"></div>
             <div class="cover-inner">
                 <div>
-                    <div class="cover-kicker">AX · AI Education · Creative Technology</div>
-                    <div class="cover-title">AI ADOPTION<br>WORKFLOW AUTOMATION<br>CREATIVE SYSTEMS</div>
-                    <p class="cover-sub">AI 도입, 업무 자동화, 기업강의, 콘텐츠 제작 워크플로우를 현장에 맞게 설계합니다.</p>
+                    <div class="cover-kicker" lang="en">DEXA · Creative Technology</div>
+                    <div class="cover-title" lang="en">Media Art<br>AI Education<br>AX Consulting</div>
+                    <p class="cover-sub" data-bio="ko">소리를 빛과 움직임으로 옮기는 미디어아트를 만듭니다. 기업과 학교에서 AI로 일하고 창작하는 방법을 가르칩니다.</p>
+                    <p class="cover-sub" data-bio="en" lang="en">I turn sound into light and motion. I teach people in studios, companies and classrooms how to work and create with AI.</p>
                 </div>
                 <div class="portrait-wrap">
-                    <img src="deck-avatar.jpg" alt="육대근 DECK 프로필 사진">
+                    <img src="deck-avatar.jpg" width="1170" height="1166" alt="육대근 DECK 아바타" fetchpriority="high">
                 </div>
             </div>
         </section>
 
         <section class="profile-section" aria-labelledby="profile-title">
-            <h1 id="profile-title">육대근 <span style="opacity:.7;">DECK</span><span class="verified-dot">✓</span></h1>
-            <p class="role-line">Founder & Director, DEXA · AX Consultant · Generative AI Educator</p>
-            <p class="bio-copy">
-                육대근(DECK)은 DEXA의 Founder & Director이자 <strong>AX 전문가</strong>입니다.
-                <strong>300명 규모 조직의 AX를 리드하는 수석 연구원이자 크리에이티브 디렉터</strong>를 지냈으며,
-                기업과 공공기관의 AI 도입, 업무 자동화, 생성형 AI 교육, 콘텐츠 제작 워크플로우를 설계하고 실행합니다.
-                미디어아트와 이머시브 경험은 공간형 콘텐츠와 AI 교육·도구 개발을 연결하는 기반으로 활용합니다.
-            </p>
-
-            <div class="fact-card" aria-label="대표 활동 하이라이트">
-                <div class="fact-row"><div class="fact-key">AX 전문가</div><div class="fact-value">조직의 업무 흐름을 분석해 AI 도입, 자동화, 교육, 프로토타입으로 연결합니다.</div></div>
-                <div class="fact-row"><div class="fact-key">기업강의</div><div class="fact-value">임원·실무자 대상 AX 강의 — AI 전환 전략부터 업무 적용 실습까지 진행합니다.</div></div>
-                <div class="fact-row"><div class="fact-key">콘텐츠</div><div class="fact-value">이미지·영상 생성, OSMU, 아나모픽/공간형 콘텐츠 제작 흐름을 다룹니다.</div></div>
-                <div class="fact-row"><div class="fact-key">Contact</div><div class="fact-value"><a href="mailto:deck@dexa.art">deck@dexa.art</a> · Incheon, South Korea</div></div>
+            <h1 id="profile-title">육대근 <span class="signature">DECK</span><span class="verified-dot" aria-hidden="true">✓</span></h1>
+            <p class="role-line" lang="en">Media Artist · AI Educator <span>Founder &amp; Director, DEXA</span></p>
+            <div class="profile-links" data-bio="ko">
+                <a href="#artist">작가 소개</a>
+                <a href="#career-gateway">강의 이력</a>
+                <a href="#education">학력·자격</a>
             </div>
+            <div class="profile-links" data-bio="en" lang="en">
+                <a href="#artist">Artist bio</a>
+                <a href="#career-gateway">Teaching history (Korean)</a>
+            </div>
+        </section>
 
-            <div class="metric-block" aria-label="공개 신뢰도 지표">
+        <section id="artist" aria-label="작가 소개">
+            <!-- PROFILE_BIO:START -->
+  <div class="artist-bio" data-bio="ko" lang="ko">
+                <h2>디지털 풍경에서도 사람 냄새가 날까?</h2>
+                <p>육대근(DECK)은 AI 시대에 사람의 온기와 자연의 생명력을 디지털 풍경으로 옮기는 미디어 아티스트입니다. 〈만석〉에서는 텅 빈 야구장의 두 좌석이 서로의 박자를 배웁니다. 〈결〉에서는 음악의 낮은 울림에 억새가 기울고, 그제야 바람이 보입니다. 그의 제너러티브 아트는 소리가 빛과 움직임으로 번지는 규칙을 직접 코드로 쓰는 데서 시작합니다. 그는 실시간 시뮬레이션으로 펼쳐지는 이 세계를 「누스피어 레이어」라 부릅니다.</p>
+                <a href="/works/">작품 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="artist-bio" data-bio="en" lang="en">
+                <h2>Can a digital landscape feel human?</h2>
+                <p>Deck is a media artist who brings human warmth and the vitality of nature to digital landscapes in the age of AI. In Full House, two seats in an empty ballpark learn each other’s rhythm. In Gyeol, silver grass bends to the low notes of the music, and the wind comes into view. His generative art begins with the rules he writes in code to turn sound into light and motion. He calls the world that unfolds in these real-time simulations the Noosphere Layer.</p>
+                <a href="/works/?lang=en">View works <span aria-hidden="true">↗</span></a>
+            </div>
+  <!-- PROFILE_BIO:END -->
+            <p class="teaching-bio" data-bio="ko">잔다리페스타에서 세계 각지의 음악가를 무대에 올리고, 부천아트벙커B39에서 전시와 공연을 기획했습니다. 지금은 작업실에서 쓰는 기술을 강의실로 가져갑니다. 학생들과는 소리와 움직임에 반응하는 작품을 만들고, 기업 실무자들과는 반복 업무를 맡길 AI 에이전트를 설계합니다.</p>
+            <p class="teaching-bio" data-bio="en" lang="en">After producing showcases at Zandari Festa and planning exhibitions at Bucheon Art Bunker B39, Deck now brings his studio practice into the classroom. Students build works that respond to sound and movement. Teams design AI agents for their day-to-day work.</p>
+            <div class="highlights">
+                <p><strong>주요 강의</strong><span>삼성물산 AI 에이전트 응용과정 주강사<br>한국콘텐츠진흥원 NCA 2·3기 강의와 멘토링 <b>130일 · 764시간</b></span></p>
+                <p><strong>주요 전시</strong><span>베를린 P61 Gallery와 SEOULCON 2026에서 작품을 선보였습니다. <a href="/works/gyeol/">〈결〉</a>은 2027년 3월부터 서울로미디어캔버스에서 상영될 예정입니다.</span></p>
+                <p><strong>개발 도구</strong><span>직접 개발한 <a href="/works/#development">Anamorphic Sim과 Ringsplat</a>을 KOCCA AI CREATOR SHOWCASE (COEX)와 KAIST CTSCAPE 2026 × G-Artience에서 전시했습니다.</span></p>
+            </div>
+            <div class="metric-block" aria-label="교육 및 협업" lang="en">
                 <div class="metric"><strong>30+</strong><span>Partners</span></div>
                 <div class="metric"><strong>1,000+</strong><span>Trainees</span></div>
                 <div class="metric"><strong>95%</strong><span>Satisfaction</span></div>
             </div>
-
-            <div class="social-row" aria-label="주요 링크">
-                <a href="https://dexa.art">dexa.art</a>
-                <a href="/blog/">DEXA Blog</a>
-            </div>
-
-            <div class="cta-row" aria-label="주요 문의 액션">
+            <div class="cta-row" aria-label="문의하기">
                 <a href="#contact" class="cta-primary" data-inquiry-type="강의 문의">강의 문의</a>
                 <a href="#contact" class="cta-secondary" data-inquiry-type="협업 문의">협업 문의</a>
             </div>
@@ -207,912 +222,367 @@
 
         <section id="career-gateway" class="section-card" aria-labelledby="career-title">
             <div class="section-heading">
-                <div>
-                    <h2 id="career-title">Career Gateway</h2>
-                </div>
+                <h2 id="career-title">강의 이력과 주요 활동</h2>
             </div>
-            <div class="filter-bar" role="group" aria-label="경력 필터">
-                <button class="filter-btn active" type="button" data-filter="all">전체 경력 <span>67</span></button>
-                <button class="filter-btn" type="button" data-filter="corp">기업교육·컨설팅 <span>11</span></button>
-                <button class="filter-btn" type="button" data-filter="institution">기관교육·자문 <span>28</span></button>
-                <button class="filter-btn" type="button" data-filter="ax">AX 컨설팅·개발 <span>36</span></button>
-                <button class="filter-btn" type="button" data-filter="content">콘텐츠 강조 <span>39</span></button>
+            <div class="filter-bar" role="group" aria-label="이력 필터" hidden>
+                <!-- PROFILE_FILTERS:START -->
+  <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">전체 <span>73</span></button>
+                <button class="filter-btn" type="button" data-filter="training" aria-pressed="false">강의·코칭 <span>45</span></button>
+                <button class="filter-btn" type="button" data-filter="community" aria-pressed="false">특강·커뮤니티 <span>13</span></button>
+                <button class="filter-btn" type="button" data-filter="education" aria-pressed="false">대학·교육기관 <span>11</span></button>
+                <button class="filter-btn" type="button" data-filter="corp" aria-pressed="false">기업 <span>10</span></button>
+                <button class="filter-btn" type="button" data-filter="institution" aria-pressed="false">공공·문화기관 <span>16</span></button>
+                <button class="filter-btn" type="button" data-filter="content" aria-pressed="false">전시·콘텐츠 <span>34</span></button>
+                <button class="filter-btn" type="button" data-filter="ax" aria-pressed="false">AX·개발 <span>28</span></button>
+  <!-- PROFILE_FILTERS:END -->
             </div>
+            <p id="career-count" role="status" aria-atomic="true"></p>
             <div class="career-list">
+                <!-- PROFILE_CAREER:START -->
+  <section class="career-lane" data-lane="community">
+                    <h3>특강·커뮤니티</h3>
+                    <article class="career-card" data-record-id="parent-learning-map" data-groups="community training">
+                        <h4>학부모 재능기부 특강</h4>
+                        <div><p>우리 아이 공부지도 · AI와 함께 준비하는 새 학년</p><p class="career-role">강사 · 2026.12.22</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="sports-founder-workshop" data-groups="community training ax">
+                        <h4>대전 스포츠 창업자 워크숍</h4>
+                        <div><p>고객 문의를 분류하고 답변을 작성하는 AI 에이전트 만들기</p><p class="career-role">강사 · 2026.12.05</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="role-career-transfer-conference-speaker" data-groups="community training">
+                        <h4>커리어전환 컨퍼런스</h4>
+                        <div><p>꿈도 환승이 되나요</p><p class="career-role">연사 · 2026.06.20</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="role-human-intelligence-conference-speaker" data-groups="community training">
+                        <h4>AI 시대의 인간지능 컨퍼런스</h4>
+                        <div><p>AI 시대의 인간지능</p><p class="career-role">연사 · 2026.01.24</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="community-google-snu-parent-ai" data-groups="community training">
+                        <h4>Google.org AI Opportunity Fund · 서울대 AI연구소 · 서울시교육청</h4>
+                        <div><p>학부모 AI 교육</p><p class="career-role">강사 · 2025.10–11</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="community-google-career-jump" data-groups="community training">
+                        <h4>Google.org AI Opportunity Fund</h4>
+                        <div><p>커리어 점프 · 취업 준비생을 위한 AI 교육</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="role-google-ai-opportunity-fund-apac" data-groups="community">
+                        <h4>Google.org AI Opportunity Fund</h4>
+                        <div><p>Asia-Pacific</p><p class="career-role">트레이너</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="community-gpters-bootcamp-study-10-23" data-groups="community training">
+                        <h4>지피터스</h4>
+                        <div><p>AI 부트캠프와 스터디 10–23기</p><p class="career-role">파트너 · 스터디장 · 운영진</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="edu-eventnet-rfp-draft" data-groups="community training ax">
+                        <h4>이벤트넷</h4>
+                        <div><p>제안요청서 분석부터 제안서 초안 작성까지</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="community-likelion-ai-designer" data-groups="community training content">
+                        <h4>멋쟁이사자처럼</h4>
+                        <div><p>AI 디자이너 과정</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="community-crowdworks-ai-designer" data-groups="community training content">
+                        <h4>크라우드웍스</h4>
+                        <div><p>AI 디자이너 과정</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="community-aity-ecommerce-intro" data-groups="community training">
+                        <h4>AITY</h4>
+                        <div><p>이커머스 입문 과정</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="community-aity-genai-expert" data-groups="community training">
+                        <h4>AITY</h4>
+                        <div><p>생성형 AI 전문가 과정</p><p class="career-role">강사</p></div>
+                    </article>
+                </section>
+                <section class="career-lane" data-lane="education">
+                    <h3>대학·교육기관</h3>
+                    <article class="career-card" data-record-id="university-grow-marketing" data-groups="education training content">
+                        <h4>조선대학교</h4>
+                        <div><p>창업역량 강화 프로그램 GROW · AI로 만드는 마케팅 콘텐츠</p><p class="career-role">강사 · 2026.12.08</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="edu-kocca-nca3-facilitator" data-groups="education training content">
+                        <h4>한국콘텐츠진흥원 NCA 3기</h4>
+                        <div><p>이머시브 공간 실습과 프로젝트 수업, AI 콘텐츠 제작 멘토링</p><p class="career-role">담임 퍼실리테이터 · 출강 2025.09–2026.11 · 93일 548시간</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="edu-kocca-nca2-art-tech" data-groups="education training content">
+                        <h4>한국콘텐츠진흥원 NCA 2기</h4>
+                        <div><p>이머시브 공간 심화 실습과 프로젝트 수업, 전공 특강</p><p class="career-role">강사 · 출강 2025.01–08 · 37일 216시간</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="edu-hanyang-women-ai-agent" data-groups="education training ax">
+                        <h4>한양여자대학교</h4>
+                        <div><p>AI 에이전트 활용 — 대화에서 실행으로</p><p class="career-role">온라인 강의 6차시 · 2026.10</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="edu-hanyang-women-ai-shortform" data-groups="education training content">
+                        <h4>한양여자대학교</h4>
+                        <div><p>AI 숏폼 제작 비교과 프로그램</p><p class="career-role">강사 · 2026.05</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="edu-hanyang-women-genai" data-groups="education training ax">
+                        <h4>한양여자대학교</h4>
+                        <div><p>생성형 AI 도입과 교과 설계</p><p class="career-role">컨설턴트 · 특강 강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="edu-hanyang-women-ai-design" data-groups="education training content">
+                        <h4>한양여자대학교</h4>
+                        <div><p>AI 디자인 특강</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="edu-jeonghwa-student-ai-design-online" data-groups="education training content">
+                        <h4>정화예술대학교</h4>
+                        <div><p>AI를 이용한 디자인</p><p class="career-role">온라인 강사 · 2025.04</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="edu-jeonghwa-faculty-workshop" data-groups="education training">
+                        <h4>정화예술대학교</h4>
+                        <div><p>교수 포럼 생성형 AI 워크숍</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="edu-daejeon-univ-ai-pr" data-groups="education training content">
+                        <h4>대전대·서울대·연세대 등 5개 대학</h4>
+                        <div><p>AI 마케팅 콘텐츠 특강</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="edu-sbs-ant-media-art" data-groups="education training content">
+                        <h4>SBS A&amp;T</h4>
+                        <div><p>기술융합 미디어아트 과정</p><p class="career-role">AI·Python 강사 · 2024.12</p></div>
+                    </article>
+                </section>
                 <section class="career-lane" data-lane="corp">
-                    <div class="lane-heading">
-                        <div><span class="lane-eyebrow">Rank Group 01</span><h3>기업교육·컨설팅</h3></div>
-                    </div>
-                    <div class="lane-list">
-                        <article class="career-card" data-groups="ax training corp" data-record-id="lecture-samsung-mulsan" data-lane="corp" data-rank="01">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#01</span><span>Corporate / Consulting</span><span>강사 · 2026-08-10 ~ 2026-08-11</span>
-        </div>
-        <h3>삼성물산 · AX 응용과정 — AI 에이전트 응용</h3>
-        <p>삼성물산 AI 에이전트 응용과정 강의 · AX 전환 맥락의 기업 실습 교육</p>
-        <div class="career-chips"><span>Corporate / Consulting</span><span>corporate-training</span><span>기업강의</span><span>기업교육</span><span>삼성물산</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training corp" data-record-id="lecture-lg-ax-camp" data-lane="corp" data-rank="02">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#02</span><span>Corporate / Consulting</span><span>강사진</span>
-        </div>
-        <h3>LG · 그룹 임원진 AX CAMP</h3>
-        <p>LG 그룹 임원진 AX CAMP 강사진 · AI 전환 교육</p>
-        <div class="career-chips"><span>Corporate / Consulting</span><span>corporate-training</span><span>ax-dev</span><span>기업강의</span><span>AX</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training corp" data-record-id="lecture-samsung-smartbizexpo-2025" data-lane="corp" data-rank="03">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#03</span><span>Corporate / Consulting</span><span>강연 · 2025</span>
-        </div>
-        <h3>삼성전자 · 중소벤처기업부 · 2025 스마트비즈엑스포</h3>
-        <p>삼성전자·중소벤처기업부 스마트비즈엑스포 AI/비즈니스 전환 강연</p>
-        <div class="career-chips"><span>Corporate / Consulting</span><span>corporate-training</span><span>public-policy</span><span>기업강의</span><span>AX</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training corp" data-record-id="lecture-sk-innovation-genai-camp-2" data-lane="corp" data-rank="04">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#04</span><span>Corporate / Consulting</span><span>코치</span>
-        </div>
-        <h3>SK Innovation · 생성 AI 개발캠프 2기</h3>
-        <p>SK Innovation 생성 AI 개발캠프 2기 코칭</p>
-        <div class="career-chips"><span>Corporate / Consulting</span><span>corporate-training</span><span>ax-dev</span><span>기업강의</span><span>AI개발</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training corp" data-record-id="lecture-skt-genai-camp" data-lane="corp" data-rank="05">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#05</span><span>Corporate / Consulting</span><span>코치</span>
-        </div>
-        <h3>SKT · 생성 AI CAMP</h3>
-        <p>SKT 생성 AI CAMP 코칭</p>
-        <div class="career-chips"><span>Corporate / Consulting</span><span>corporate-training</span><span>ax-dev</span><span>기업강의</span><span>생성형AI</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training corp" data-record-id="lecture-skt-adot-judge" data-lane="corp" data-rank="06">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#06</span><span>Corporate / Consulting</span><span>심사위원</span>
-        </div>
-        <h3>SKT · A.dot 얼리어닷터</h3>
-        <p>SKT A.dot 얼리어닷터 프로그램 심사</p>
-        <div class="career-chips"><span>Corporate / Consulting</span><span>corporate-training</span><span>ax-dev</span><span>기업강의</span><span>AI서비스</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training corp" data-record-id="lecture-hyundai-autoever-chatgpt-python" data-lane="corp" data-rank="07">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#07</span><span>Corporate / Consulting</span><span>강사</span>
-        </div>
-        <h3>현대오토에버 · ChatGPT를 이용한 Python 교육</h3>
-        <p>현대오토에버 ChatGPT 기반 Python 교육</p>
-        <div class="career-chips"><span>Corporate / Consulting</span><span>corporate-training</span><span>ax-dev</span><span>기업강의</span><span>AI개발</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training corp" data-record-id="lecture-ecobit-ai-practical" data-lane="corp" data-rank="08">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#08</span><span>Corporate / Consulting</span><span>강사</span>
-        </div>
-        <h3>에코비트 · AI 활용 실무 교육</h3>
-        <p>에코비트 임직원 대상 AI 활용 실무 교육</p>
-        <div class="career-chips"><span>Corporate / Consulting</span><span>corporate-training</span><span>ax-dev</span><span>기업강의</span><span>AX</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training content corp" data-record-id="edu-sbs-ant-media-art" data-lane="corp" data-rank="09">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#09</span><span>Education</span><span>AI/Python 강사</span>
-        </div>
-        <h3>SBS A&amp;T · 기술융합 미디어아트 과정</h3>
-        <p>SBS A&amp;T 기술융합 미디어아트 과정 AI·Python 교육</p>
-        <div class="career-chips"><span>Education</span><span>corporate-training</span><span>media-art-immersive</span><span>AI교육</span><span>Python</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training corp" data-record-id="consulting-expertbrand-association" data-lane="corp" data-rank="10">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#10</span><span>Corporate / Consulting</span><span>컨설턴트</span>
-        </div>
-        <h3>엑스퍼트브랜드 협회 · AX/브랜드 컨설팅</h3>
-        <p>엑스퍼트브랜드 협회 AX/브랜드 컨설팅</p>
-        <div class="career-chips"><span>Corporate / Consulting</span><span>ax-dev</span><span>corporate-training</span><span>컨설팅</span><span>AX</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training corp" data-record-id="lecture-fertiline-corporate-training" data-lane="corp" data-rank="11">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#11</span><span>Corporate / Consulting</span><span>강사</span>
-        </div>
-        <h3>퍼틸레인 · 기업 교육</h3>
-        <p>퍼틸레인 기업 교육</p>
-        <div class="career-chips"><span>Corporate / Consulting</span><span>corporate-training</span><span>ax-dev</span><span>기업강의</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-                    </div>
+                    <h3>기업</h3>
+                    <article class="career-card" data-record-id="lecture-samsung-mulsan" data-groups="corp training ax">
+                        <h4>삼성물산</h4>
+                        <div><p>AI 에이전트 응용과정</p><p class="career-role">주강사 · 2026.08.10–2026.10.20 회차별 참여</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="lecture-lg-ax-camp" data-groups="corp training ax">
+                        <h4>LG</h4>
+                        <div><p>그룹 임원진 AX CAMP</p><p class="career-role">보조강사 · 2026.03.01, 03.06</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="lecture-ecobit-ai-practical" data-groups="corp training ax">
+                        <h4>에코비트</h4>
+                        <div><p>AI 활용 실무 교육</p><p class="career-role">강사 · 2025.12.02</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="lecture-samsung-smartbizexpo-2025" data-groups="corp training ax">
+                        <h4>삼성전자 · 중소벤처기업부</h4>
+                        <div><p>스마트비즈엑스포 · AI와 비즈니스 전환</p><p class="career-role">강연 · 2025.10.22–24</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="lecture-sk-innovation-genai-camp-2" data-groups="corp training ax">
+                        <h4>SK이노베이션</h4>
+                        <div><p>생성 AI 개발캠프 2기</p><p class="career-role">코치</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="lecture-skt-genai-camp" data-groups="corp training ax">
+                        <h4>SK텔레콤</h4>
+                        <div><p>생성 AI CAMP</p><p class="career-role">코치</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="lecture-skt-adot-judge" data-groups="corp">
+                        <h4>SK텔레콤</h4>
+                        <div><p>A.dot 얼리어닷터</p><p class="career-role">심사위원</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="lecture-hyundai-autoever-chatgpt-python" data-groups="corp training ax">
+                        <h4>현대오토에버</h4>
+                        <div><p>ChatGPT를 이용한 Python 교육</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="lecture-fertiline-corporate-training" data-groups="corp training">
+                        <h4>퍼틸레인</h4>
+                        <div><p>기업 교육</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="consulting-expertbrand-association" data-groups="corp ax">
+                        <h4>엑스퍼트브랜딩협회</h4>
+                        <div><p>검색 증강 생성(RAG) 시스템 구축과 AX·브랜드 컨설팅</p><p class="career-role">컨설턴트 · 2026.04</p></div>
+                    </article>
                 </section>
-
                 <section class="career-lane" data-lane="institution">
-                    <div class="lane-heading">
-                        <div><span class="lane-eyebrow">Rank Group 02</span><h3>기관·공공·대학 교육</h3></div>
-                    </div>
-                    <div class="lane-list">
-                        <article class="career-card" data-groups="training institution" data-record-id="role-google-ai-opportunity-fund-apac" data-lane="institution" data-rank="12">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#12</span><span>Role</span><span>Trainer</span>
-        </div>
-        <h3>Google.org AI Opportunity Fund: Asia-Pacific · Trainer</h3>
-        <p>Google.org AI Opportunity Fund: Asia-Pacific Trainer · AI 교육 확산 프로그램</p>
-        <div class="career-chips"><span>Role</span><span>corporate-training</span><span>public-policy</span><span>AI교육</span><span>기업강의</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training institution" data-record-id="public-supreme-prosecutors-chatgpt-python" data-lane="institution" data-rank="13">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#13</span><span>Public Sector</span><span>강사</span>
-        </div>
-        <h3>대검찰청 · ChatGPT를 이용한 Python 교육</h3>
-        <p>대검찰청 ChatGPT 기반 Python 교육</p>
-        <div class="career-chips"><span>Public Sector</span><span>public-policy</span><span>corporate-training</span><span>공공기관</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training institution" data-record-id="public-incheon-customs-chatgpt-python" data-lane="institution" data-rank="14">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#14</span><span>Public Sector</span><span>강사</span>
-        </div>
-        <h3>인천세관 · ChatGPT를 이용한 Python 교육</h3>
-        <p>인천세관 ChatGPT 기반 Python 교육</p>
-        <div class="career-chips"><span>Public Sector</span><span>public-policy</span><span>corporate-training</span><span>공공기관</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training institution" data-record-id="public-gyeonggi-hrd-ai-avengers" data-lane="institution" data-rank="15">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#15</span><span>Public Sector</span><span>강사</span>
-        </div>
-        <h3>경기도인재개발원 · AI 어벤저스 캠프 1, 2기</h3>
-        <p>경기도인재개발원 AI 어벤저스 캠프 1·2기 강의</p>
-        <div class="career-chips"><span>Public Sector</span><span>public-policy</span><span>corporate-training</span><span>공공기관</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training institution" data-record-id="public-gangwon-ai-avengers" data-lane="institution" data-rank="16">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#16</span><span>Public Sector</span><span>특강 강사</span>
-        </div>
-        <h3>강원도청 · AI 어벤저스 발대식 특강</h3>
-        <p>강원도청 AI 어벤저스 발대식 특강</p>
-        <div class="career-chips"><span>Public Sector</span><span>public-policy</span><span>corporate-training</span><span>공공기관</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training institution" data-record-id="public-hoengseong-chatgpt" data-lane="institution" data-rank="17">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#17</span><span>Public Sector</span><span>강사</span>
-        </div>
-        <h3>횡성군청 · 전 직원 대상 ChatGPT 활용 강의</h3>
-        <p>횡성군청 전 직원 대상 ChatGPT 활용 강의</p>
-        <div class="career-chips"><span>Public Sector</span><span>public-policy</span><span>corporate-training</span><span>공공기관</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training institution" data-record-id="public-gyeonggi-agritech-chatbot" data-lane="institution" data-rank="18">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#18</span><span>Public Sector</span><span>강사</span>
-        </div>
-        <h3>경기도 농업기술원 · 나만의 업무비서 챗봇 만들기</h3>
-        <p>경기도 농업기술원 업무비서 챗봇 만들기 강의</p>
-        <div class="career-chips"><span>Public Sector</span><span>public-policy</span><span>ax-dev</span><span>공공기관</span><span>AI개발</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training content institution" data-record-id="public-korea-post-sns-ai" data-lane="institution" data-rank="19">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#19</span><span>Public Sector</span><span>강사</span>
-        </div>
-        <h3>우정사업본부 · SNS 콘텐츠 제작 AI 활용 교육</h3>
-        <p>우정사업본부 SNS 콘텐츠 제작 AI 활용 교육</p>
-        <div class="career-chips"><span>Public Sector</span><span>public-policy</span><span>ai-content-media</span><span>공공기관</span><span>콘텐츠자동화</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training institution" data-record-id="public-komir-ai-special-lecture" data-lane="institution" data-rank="20">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#20</span><span>Public Sector</span><span>특강 강사</span>
-        </div>
-        <h3>한국광해광업공단 · 원주시 공공기관 감사 회의 AI 활용 특강</h3>
-        <p>한국광해광업공단·원주시 공공기관 감사 회의 AI 활용 특강</p>
-        <div class="career-chips"><span>Public Sector</span><span>public-policy</span><span>corporate-training</span><span>공공기관</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax institution" data-record-id="public-gwangju-ai-special-committee-advisor" data-lane="institution" data-rank="21">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#21</span><span>Public Sector</span><span>전문자문위원</span>
-        </div>
-        <h3>광주광역시의회 인공지능실증도시 특별위원회 · 인공지능실증도시 전문자문위원</h3>
-        <p>광주광역시의회 인공지능실증도시 전문자문 · AI 정책/실증도시 맥락</p>
-        <div class="career-chips"><span>Public Sector</span><span>public-policy</span><span>ax-dev</span><span>공공기관</span><span>정책자문</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="content institution" data-record-id="public-ministry-environment-sns-advisor" data-lane="institution" data-rank="22">
-    <div class="career-icon" aria-hidden="true">CT</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#22</span><span>Public Sector</span><span>자문위원</span>
-        </div>
-        <h3>환경부 · SNS 운영 자문</h3>
-        <p>환경부 SNS 운영 자문 · 공공 커뮤니케이션 운영 자문</p>
-        <div class="career-chips"><span>Public Sector</span><span>public-policy</span><span>ai-content-media</span><span>공공기관</span><span>정책자문</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content institution" data-record-id="career-kocca-nca3-2025-current" data-lane="institution" data-rank="23">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#23</span><span>Career</span><span>이머시브 공간/공연 모듈 담임 퍼실리테이터 · 2025-09 ~ 현재</span>
-        </div>
-        <h3>한국콘텐츠진흥원 NCA 장기과정 3기 · 이머시브 공간/공연 모듈 담임 퍼실리테이터</h3>
-        <p>한국콘텐츠진흥원 NCA 3기 이머시브 공간/공연 모듈 담임 퍼실리테이션 · 프로젝트 멘토링</p>
-        <div class="career-chips"><span>Career</span><span>media-art-immersive</span><span>corporate-training</span><span>미디어아트</span><span>이머시브</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content institution" data-record-id="edu-kocca-nca3-facilitator" data-lane="institution" data-rank="24">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#24</span><span>Education</span><span>담임 퍼실리테이터 · 2025-09 ~ 현재</span>
-        </div>
-        <h3>한국콘텐츠진흥원 NCA 3기 · 이머시브 공간/공연 모듈</h3>
-        <p>NCA 3기 이머시브 공간/공연 모듈 실습형 프로젝트 교육 · 팀 멘토링</p>
-        <div class="career-chips"><span>Education</span><span>media-art-immersive</span><span>corporate-training</span><span>AI교육</span><span>미디어아트</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content institution" data-record-id="edu-kocca-nca2-art-tech" data-lane="institution" data-rank="25">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#25</span><span>Education</span><span>강사</span>
-        </div>
-        <h3>한국콘텐츠진흥원 NCA 2기 · 아트&amp;테크 과정</h3>
-        <p>NCA 2기 아트&amp;테크 과정 강의</p>
-        <div class="career-chips"><span>Education</span><span>media-art-immersive</span><span>corporate-training</span><span>AI교육</span><span>미디어아트</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content institution" data-record-id="culture-gwangju-icca-ai-immersive" data-lane="institution" data-rank="26">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#26</span><span>Culture / Content</span><span>강사</span>
-        </div>
-        <h3>광주정보문화산업진흥원 · AI x 실감콘텐츠 강의</h3>
-        <p>광주정보문화산업진흥원 AI x 실감콘텐츠 강의</p>
-        <div class="career-chips"><span>Culture / Content</span><span>media-art-immersive</span><span>ai-content-media</span><span>미디어아트</span><span>실감콘텐츠</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content institution" data-record-id="culture-gwangju-film-ai-video" data-lane="institution" data-rank="27">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#27</span><span>Culture / Content</span><span>강사</span>
-        </div>
-        <h3>광주영상진흥원 · AI 영상콘텐츠 제작 강의</h3>
-        <p>광주영상진흥원 AI 영상콘텐츠 제작 강의</p>
-        <div class="career-chips"><span>Culture / Content</span><span>ai-content-media</span><span>media-art-immersive</span><span>이미지영상</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content institution" data-record-id="culture-bifan-univ" data-lane="institution" data-rank="28">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#28</span><span>Culture / Content</span><span>강사/멘토</span>
-        </div>
-        <h3>부천국제판타스틱영화제 BIFAN · 환상영화학교 UNIV 과정</h3>
-        <p>부천국제판타스틱영화제 BIFAN 환상영화학교 UNIV 강사/멘토</p>
-        <div class="career-chips"><span>Culture / Content</span><span>ai-content-media</span><span>media-art-immersive</span><span>영화</span><span>콘텐츠</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content institution" data-record-id="culture-guro-ai-arts" data-lane="institution" data-rank="29">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#29</span><span>Culture / Content</span><span>강사</span>
-        </div>
-        <h3>구로문화재단 · AI로 만나는 문화예술</h3>
-        <p>구로문화재단 ‘AI로 만나는 문화예술’ 강의</p>
-        <div class="career-chips"><span>Culture / Content</span><span>public-policy</span><span>corporate-training</span><span>문화예술교육</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training institution" data-record-id="edu-hanyang-women-genai" data-lane="institution" data-rank="30">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#30</span><span>Education</span><span>컨설턴트/특강 강사</span>
-        </div>
-        <h3>한양여대 · 생성형 AI 도입 컨설팅 및 특강</h3>
-        <p>한양여대 생성형 AI 도입 컨설팅 및 특강</p>
-        <div class="career-chips"><span>Education</span><span>corporate-training</span><span>public-policy</span><span>교육기관</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content institution" data-record-id="edu-hanyang-women-ai-design" data-lane="institution" data-rank="31">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#31</span><span>Education</span><span>특강 강사</span>
-        </div>
-        <h3>한양여대 · AI 디자인 특강</h3>
-        <p>한양여대 AI 디자인 특강</p>
-        <div class="career-chips"><span>Education</span><span>ai-content-media</span><span>corporate-training</span><span>교육기관</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content institution" data-record-id="edu-hanyang-women-ai-shortform" data-lane="institution" data-rank="32">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#32</span><span>Education</span><span>특강 강사</span>
-        </div>
-        <h3>한양여대 · AI 숏폼 제작 특강</h3>
-        <p>한양여대 AI 숏폼 제작 특강</p>
-        <div class="career-chips"><span>Education</span><span>ai-content-media</span><span>corporate-training</span><span>교육기관</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training institution" data-record-id="edu-jeonghwa-faculty-workshop" data-lane="institution" data-rank="33">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#33</span><span>Education</span><span>워크숍 강사</span>
-        </div>
-        <h3>정화예대 · 교수 포럼 생성 AI 워크숍</h3>
-        <p>정화예대 교수 포럼 생성 AI 워크숍</p>
-        <div class="career-chips"><span>Education</span><span>corporate-training</span><span>public-policy</span><span>교육기관</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content institution" data-record-id="edu-jeonghwa-student-ai-design-online" data-lane="institution" data-rank="34">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#34</span><span>Education</span><span>온라인 강의 강사</span>
-        </div>
-        <h3>정화예대 · AI를 이용한 디자인 온라인 강의</h3>
-        <p>정화예대 학생 대상 AI 디자인 온라인 강의</p>
-        <div class="career-chips"><span>Education</span><span>ai-content-media</span><span>corporate-training</span><span>교육기관</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training content institution" data-record-id="edu-daejeon-univ-ai-pr" data-lane="institution" data-rank="35">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#35</span><span>Education</span><span>특강 강사</span>
-        </div>
-        <h3>대전대·서울대·연세대 등 5개 대학 · AI 마케팅 콘텐츠 강의</h3>
-        <p>대전대·서울대·연세대 등 5개 대학 대상 AI 마케팅 콘텐츠 강의</p>
-        <div class="career-chips"><span>Education</span><span>ai-content-media</span><span>corporate-training</span><span>교육기관</span><span>콘텐츠자동화</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training institution" data-record-id="role-incheon-citizen-professor" data-lane="institution" data-rank="36">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#36</span><span>Role</span><span>인천 시민교수</span>
-        </div>
-        <h3>인천광역시 · 인천 시민교수</h3>
-        <p>인천 시민교수 · 지역 시민 대상 문화예술/AI 교육</p>
-        <div class="career-chips"><span>Role</span><span>public-policy</span><span>corporate-training</span><span>공공기관</span><span>문화예술교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax institution" data-record-id="role-gwangju-ai-special-committee" data-lane="institution" data-rank="37">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#37</span><span>Role</span><span>전문자문위원</span>
-        </div>
-        <h3>광주광역시의회 인공지능실증도시 특별위원회 · 전문자문위원</h3>
-        <p>광주광역시의회 인공지능실증도시 전문자문 · AI 정책/실증도시 맥락</p>
-        <div class="career-chips"><span>Role</span><span>public-policy</span><span>ax-dev</span><span>정책자문</span><span>공공기관</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training institution" data-record-id="community-google-snu-parent-ai" data-lane="institution" data-rank="38">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#38</span><span>Community</span><span>강사</span>
-        </div>
-        <h3>Google.org AI Opportunity Fund / 서울대AI연구소 / 서울시교육청 · 학부모 AI 교육</h3>
-        <p>Google.org AI Opportunity Fund 연계 학부모 AI 교육 강사</p>
-        <div class="career-chips"><span>Community</span><span>corporate-training</span><span>public-policy</span><span>AI교육</span><span>공공교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training institution" data-record-id="community-google-career-jump" data-lane="institution" data-rank="39">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#39</span><span>Community</span><span>강사</span>
-        </div>
-        <h3>Google.org AI Opportunity Fund · 커리어 점프 취준생 AI 교육</h3>
-        <p>Google.org AI Opportunity Fund 커리어 점프 취준생 AI 교육 강사</p>
-        <div class="career-chips"><span>Community</span><span>corporate-training</span><span>public-policy</span><span>AI교육</span><span>커리어교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-                    </div>
+                    <h3>공공·문화기관</h3>
+                    <article class="career-card" data-record-id="edu-sorijeum-media-art-2026" data-groups="institution training content">
+                        <h4>서울시립청소년음악센터 소리지음</h4>
+                        <div><p>〈문화예술로〉 청소년 미디어아트 교육과 《소리를 보다》 전시</p><p class="career-role">강사 · 전시 디렉터 · 2026.08–10</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="role-incheon-citizen-professor" data-groups="institution training">
+                        <h4>인천광역시</h4>
+                        <div><p>계양평생학습관 시민교수 특강</p><p class="career-role">인천 시민교수 · 2026.09.11</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="public-gwangju-ai-special-committee-advisor" data-groups="institution">
+                        <h4>광주광역시의회</h4>
+                        <div><p>인공지능 실증도시 특별위원회 정책자문단</p><p class="career-role">정책자문위원 · 2025.12–2026.05</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="public-hoengseong-chatgpt" data-groups="institution training ax">
+                        <h4>횡성군청</h4>
+                        <div><p>전 직원 대상 ChatGPT 활용 교육</p><p class="career-role">강사 · 2025.10–11</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="public-ministry-environment-sns-advisor" data-groups="institution content">
+                        <h4>환경부</h4>
+                        <div><p>SNS 운영 자문</p><p class="career-role">자문위원</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="public-gangwon-ai-avengers" data-groups="institution training">
+                        <h4>강원도청</h4>
+                        <div><p>AI 어벤저스 발대식 특강</p><p class="career-role">강사 · 2025.05.27</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="public-komir-ai-special-lecture" data-groups="institution training ax">
+                        <h4>한국광해광업공단</h4>
+                        <div><p>원주시 공공기관 감사 회의 AI 활용 특강</p><p class="career-role">강사 · 2025.05.12</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="public-supreme-prosecutors-chatgpt-python" data-groups="institution training ax">
+                        <h4>대검찰청</h4>
+                        <div><p>ChatGPT를 이용한 Python 교육</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="public-incheon-customs-chatgpt-python" data-groups="institution training ax">
+                        <h4>인천세관</h4>
+                        <div><p>ChatGPT를 이용한 Python 교육</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="public-gyeonggi-hrd-ai-avengers" data-groups="institution training">
+                        <h4>경기도인재개발원</h4>
+                        <div><p>AI 어벤저스 캠프 1·2기</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="public-gyeonggi-agritech-chatbot" data-groups="institution training ax">
+                        <h4>경기도농업기술원</h4>
+                        <div><p>나만의 업무비서 챗봇 만들기</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="public-korea-post-sns-ai" data-groups="institution training content">
+                        <h4>우정사업본부</h4>
+                        <div><p>SNS 콘텐츠 제작을 위한 AI 활용 교육</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="culture-bifan-univ" data-groups="institution training content">
+                        <h4>부천국제판타스틱영화제 BIFAN</h4>
+                        <div><p>환상영화학교 UNIV 과정</p><p class="career-role">강사 · 멘토</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="culture-gwangju-icca-ai-immersive" data-groups="institution training content">
+                        <h4>광주정보문화산업진흥원</h4>
+                        <div><p>AI와 실감 콘텐츠</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="culture-gwangju-film-ai-video" data-groups="institution training content">
+                        <h4>광주영상진흥원</h4>
+                        <div><p>AI 영상 콘텐츠 제작</p><p class="career-role">강사</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="culture-guro-ai-arts" data-groups="institution training content">
+                        <h4>구로문화재단</h4>
+                        <div><p>AI로 만나는 문화예술</p><p class="career-role">강사</p></div>
+                    </article>
                 </section>
-
-                <section class="career-lane" data-lane="ax">
-                    <div class="lane-heading">
-                        <div><span class="lane-eyebrow">Rank Group 03</span><h3>AX 개발·자동화</h3></div>
-                    </div>
-                    <div class="lane-list">
-                        <article class="career-card" data-groups="ax training content" data-record-id="career-dexa-founder-director-current" data-lane="ax" data-rank="40">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#40</span><span>Career</span><span>Founder &amp; Director · 현재</span>
-        </div>
-        <h3>DEXA · Founder &amp; Director</h3>
-        <p>DEXA Founder &amp; Director · AI 교육, AX 컨설팅, 미디어아트, 콘텐츠 자동화 통합 운영</p>
-        <div class="career-chips"><span>Career</span><span>ax-dev</span><span>ai-content-media</span><span>AX</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training content" data-record-id="career-dinomad-dx-lab-2022-2024" data-lane="ax" data-rank="41">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#41</span><span>Career</span><span>크리에이티브 디렉터 · 2022-10 ~ 2024-11</span>
-        </div>
-        <h3>디노마드 DX 연구소 · 크리에이티브 디렉터</h3>
-        <p>DX 연구소 크리에이티브 디렉션 · 생성형 AI 교육, 자동화 솔루션, 콘텐츠 제작 워크플로우 기획/운영</p>
-        <div class="career-chips"><span>Career</span><span>ax-dev</span><span>corporate-training</span><span>AX</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training" data-record-id="project-akm-agent-knowledge-management" data-lane="ax" data-rank="42">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#42</span><span>Project</span><span>기획·설계·개발 · 2026</span>
-        </div>
-        <h3>AKM Agent Knowledge Management</h3>
-        <p>AI 에이전트 지식 운영체계 AKM 기획/설계 · 원본, 맥락, 절차, 실행 기록, 평가 분리</p>
-        <div class="career-chips"><span>Project</span><span>ax-dev</span><span>corporate-training</span><span>AX</span><span>AI개발</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training content" data-record-id="project-rfp-proposal-ai-solution" data-lane="ax" data-rank="43">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#43</span><span>Project</span><span>기획·개발</span>
-        </div>
-        <h3>RFP 기반 제안서 초안 제작 AI 솔루션</h3>
-        <p>RFP 분석과 제안서 초안 생성을 지원하는 AI 솔루션 기획/개발</p>
-        <div class="career-chips"><span>Project</span><span>ax-dev</span><span>corporate-training</span><span>AX</span><span>AI개발</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training content" data-record-id="project-press-release-aar-automation" data-lane="ax" data-rank="44">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#44</span><span>Project</span><span>기획·개발</span>
-        </div>
-        <h3>보도자료 및 사후 보고서 자동화 솔루션</h3>
-        <p>보도자료·사후 보고서 작성 흐름 자동화 · AI 기반 업무 효율화 솔루션 기획</p>
-        <div class="career-chips"><span>Project</span><span>ax-dev</span><span>ai-content-media</span><span>AX</span><span>콘텐츠자동화</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax content" data-record-id="project-cv-crowd-monitoring" data-lane="ax" data-rank="45">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#45</span><span>Project</span><span>기획·개발</span>
-        </div>
-        <h3>컴퓨터 비전 기반 군중 모니터링 솔루션</h3>
-        <p>컴퓨터 비전 기반 군중 모니터링 · 현장 안전/운영 효율 AI 적용 사례</p>
-        <div class="career-chips"><span>Project</span><span>ax-dev</span><span>media-art-immersive</span><span>AI개발</span><span>컴퓨터비전</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training content" data-record-id="project-ai-experience-programs" data-lane="ax" data-rank="46">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#46</span><span>Project</span><span>기획·운영</span>
-        </div>
-        <h3>AI 체험 프로그램 개발 및 운영</h3>
-        <p>AI 체험 프로그램 개발/운영 · 교육과 체험형 콘텐츠 연결</p>
-        <div class="career-chips"><span>Project</span><span>ai-content-media</span><span>corporate-training</span><span>AI교육</span><span>콘텐츠자동화</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training content" data-record-id="project-osmu-ai-news-content-automation" data-lane="ax" data-rank="47">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#47</span><span>Project</span><span>기획·교안·자동화 워크플로우 설계 · 2026-06 ~ 2026-07</span>
-        </div>
-        <h3>AI 뉴스 원소스멀티유즈 콘텐츠 자동화 강의/시연</h3>
-        <p>리서치 요약본을 블로그, 카드뉴스, 숏폼, 영상 생성 흐름으로 확장하는 OSMU 콘텐츠 자동화 워크플로우</p>
-        <div class="career-chips"><span>Project</span><span>ai-content-media</span><span>corporate-training</span><span>콘텐츠자동화</span><span>이미지영상</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax content" data-record-id="project-curved-projection-tool" data-lane="ax" data-rank="48">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#48</span><span>Project</span><span>기획·개발 · 2026</span>
-        </div>
-        <h3>곡면 프로젝션 도구</h3>
-        <p>멀티프로젝터 곡면·돔 와핑 도구 기획/개발 · 엣지 블렌딩, 마스킹, 색 보정, 프리셋 운영</p>
-        <div class="career-chips"><span>Project</span><span>media-art-immersive</span><span>ax-dev</span><span>프로젝션매핑</span><span>곡면투사</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax content" data-record-id="project-anamorphic-sim" data-lane="ax" data-rank="49">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#49</span><span>Project</span><span>기획·개발 · 2026</span>
-        </div>
-        <h3>Anamorphic Sim</h3>
-        <p>평면/ㄱ자 LED 아나모픽 콘텐츠 변환 엔진 · sweet spot 재투영, 픽셀맵, 영상 export, AI 원본 가이드</p>
-        <div class="career-chips"><span>Project</span><span>media-art-immersive</span><span>ai-content-media</span><span>아나모픽</span><span>LED</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax content" data-record-id="project-ringsplat-360-gaussian-splat" data-lane="ax" data-rank="50">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#50</span><span>Project</span><span>기획·개발 · 2026</span>
-        </div>
-        <h3>ringsplat</h3>
-        <p>Apple Silicon 기반 360 파노라마 → 3D Gaussian Splat 변환 파이프라인</p>
-        <div class="career-chips"><span>Project</span><span>ax-dev</span><span>media-art-immersive</span><span>AI개발</span><span>3DGS</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-                    </div>
-                </section>
-
-                <section class="career-lane" data-lane="community">
-                    <div class="lane-heading">
-                        <div><span class="lane-eyebrow">Rank Group 04</span><h3>민간교육·커뮤니티</h3></div>
-                    </div>
-                    <div class="lane-list">
-                        <article class="career-card" data-groups="training content community" data-record-id="role-gpters-partner-operator" data-lane="community" data-rank="51">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#51</span><span>Role</span><span>파트너 및 운영진 · 2024 ~ 현재</span>
-        </div>
-        <h3>GPTers · 파트너 및 운영진</h3>
-        <p>GPTers 10기~23기 AI 부트캠프/스터디 파트너 및 운영진</p>
-        <div class="career-chips"><span>Role</span><span>corporate-training</span><span>ai-content-media</span><span>커뮤니티</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content community" data-record-id="community-gpters-bootcamp-study-10-23" data-lane="community" data-rank="52">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#52</span><span>Community</span><span>파트너/스터디장/운영진 · 2024 ~ 현재</span>
-        </div>
-        <h3>GPTers · AI 부트캠프/스터디 10기~23기</h3>
-        <p>GPTers 10기~23기 AI 부트캠프/스터디 운영</p>
-        <div class="career-chips"><span>Community</span><span>corporate-training</span><span>ai-content-media</span><span>커뮤니티</span><span>AI교육</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content community" data-record-id="community-likelion-ai-designer" data-lane="community" data-rank="53">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#53</span><span>Community</span><span>강사</span>
-        </div>
-        <h3>멋쟁이사자처럼 · AI 디자이너 과정</h3>
-        <p>멋쟁이사자처럼 AI 디자이너 과정 강의</p>
-        <div class="career-chips"><span>Community</span><span>ai-content-media</span><span>corporate-training</span><span>AI교육</span><span>콘텐츠제작</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content community" data-record-id="community-crowdworks-ai-designer" data-lane="community" data-rank="54">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#54</span><span>Community</span><span>강사</span>
-        </div>
-        <h3>크라우드웍스 · AI 디자이너 과정</h3>
-        <p>크라우드웍스 AI 디자이너 과정 강의</p>
-        <div class="career-chips"><span>Community</span><span>ai-content-media</span><span>corporate-training</span><span>AI교육</span><span>콘텐츠제작</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training content community" data-record-id="community-aity-ecommerce-intro" data-lane="community" data-rank="55">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#55</span><span>Community</span><span>강사</span>
-        </div>
-        <h3>AITY · 이커머스 입문과정</h3>
-        <p>AITY 이커머스 입문과정 강의</p>
-        <div class="career-chips"><span>Community</span><span>ai-content-media</span><span>corporate-training</span><span>AI교육</span><span>이커머스</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="ax training content community" data-record-id="community-aity-genai-expert" data-lane="community" data-rank="56">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#56</span><span>Community</span><span>강사</span>
-        </div>
-        <h3>AITY · 생성형 AI 전문가과정</h3>
-        <p>AITY 생성형 AI 전문가과정 강의</p>
-        <div class="career-chips"><span>Community</span><span>ai-content-media</span><span>corporate-training</span><span>AI교육</span><span>생성형AI</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training community" data-record-id="role-human-intelligence-conference-speaker" data-lane="community" data-rank="57">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#57</span><span>Role</span><span>연사</span>
-        </div>
-        <h3>AI시대의 인간지능 컨퍼런스 · 연사</h3>
-        <p>AI시대의 인간지능 컨퍼런스 연사</p>
-        <div class="career-chips"><span>Role</span><span>corporate-training</span><span>one-page-core</span><span>AI교육</span><span>컨퍼런스</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training community" data-record-id="role-career-transfer-conference-speaker" data-lane="community" data-rank="58">
-    <div class="career-icon" aria-hidden="true">ED</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#58</span><span>Role</span><span>연사</span>
-        </div>
-        <h3>커리어전 컨퍼런스 꿈도 환승이 되나요 · 연사</h3>
-        <p>커리어전 컨퍼런스 ‘꿈도 환승이 되나요’ 연사</p>
-        <div class="career-chips"><span>Role</span><span>corporate-training</span><span>one-page-core</span><span>AI교육</span><span>커리어</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-                    </div>
-                </section>
-
                 <section class="career-lane" data-lane="content">
-                    <div class="lane-heading">
-                        <div><span class="lane-eyebrow">Rank Group 05</span><h3>콘텐츠·미디어아트</h3></div>
-                    </div>
-                    <div class="lane-list">
-                        <article class="career-card" data-groups="training content" data-record-id="project-ai-media-art-experience" data-lane="content" data-rank="59">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#59</span><span>Project</span><span>기획·제작</span>
-        </div>
-        <h3>AI x 미디어아트 기반 체험형 콘텐츠</h3>
-        <p>AI x 미디어아트 체험형 콘텐츠 기획 · 기술을 감각적 경험으로 전환</p>
-        <div class="career-chips"><span>Project</span><span>media-art-immersive</span><span>ai-content-media</span><span>미디어아트</span><span>이미지영상</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="training content" data-record-id="project-immersive-module-facilitation" data-lane="content" data-rank="60">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#60</span><span>Project</span><span>담임 퍼실리테이터 / 멘토 · 2025-09 ~ 현재</span>
-        </div>
-        <h3>이머시브 공간/공연 모듈 퍼실리테이션</h3>
-        <p>이머시브 공간/공연 프로젝트 기획·제작·발표 퍼실리테이션 · 팀별 프로젝트 멘토링</p>
-        <div class="career-chips"><span>Project</span><span>media-art-immersive</span><span>corporate-training</span><span>이머시브</span><span>미디어아트</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="content" data-record-id="career-prectxe-2019-2020" data-lane="content" data-rank="61">
-    <div class="career-icon" aria-hidden="true">CT</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#61</span><span>Career</span><span>런칭 / 총괄 제작 · 2019 ~ 2020</span>
-        </div>
-        <h3>PRECTXE · 런칭 / 총괄 제작</h3>
-        <p>미디어아트 종합 페스티벌 PRECTXE 런칭 및 총괄 제작</p>
-        <div class="career-chips"><span>Career</span><span>media-art-immersive</span><span>culture-planning</span><span>미디어아트</span><span>문화기획</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="content" data-record-id="career-jandari-festa-2012-2018" data-lane="content" data-rank="62">
-    <div class="career-icon" aria-hidden="true">CT</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#62</span><span>Project</span><span>글로벌 쇼케이스 운영 · 2012-10 ~ 2018-10</span>
-        </div>
-        <h3>잔다리페스타 · 글로벌 쇼케이스 운영</h3>
-        <p>국내 최초 글로벌 쇼케이스 음악 페스티벌 기획실장/디렉터 · SXSW, Milano Expo, Liverpool Sound City, V-ROX 교류 기반 글로벌 쇼케이스 운영</p>
-        <div class="career-chips"><span>Project</span><span>culture-planning</span><span>media-art-immersive</span><span>문화기획</span><span>글로벌교류</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="content" data-record-id="project-louis-vuitton-bts-2021fw" data-lane="content" data-rank="63">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#63</span><span>Project</span><span>공간/로케이션 운영</span>
-        </div>
-        <h3>Louis Vuitton x BTS 2021 F/W Collection 온라인 패션쇼</h3>
-        <p>Louis Vuitton x BTS 2021 F/W 온라인 패션쇼 공간/로케이션 운영</p>
-        <div class="career-chips"><span>Project</span><span>culture-planning</span><span>media-art-immersive</span><span>공간운영</span><span>브랜드프로젝트</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="content" data-record-id="project-kill-boksoon-location" data-lane="content" data-rank="64">
-    <div class="career-icon" aria-hidden="true">AX</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#64</span><span>Project</span><span>공간/로케이션 운영</span>
-        </div>
-        <h3>Netflix 영화 길복순</h3>
-        <p>Netflix 영화 길복순 제작 현장 공간/로케이션 운영</p>
-        <div class="career-chips"><span>Project</span><span>culture-planning</span><span>media-art-immersive</span><span>공간운영</span><span>영상제작지원</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="content" data-record-id="culture-gimpo-pyeongtaek-video-production" data-lane="content" data-rank="65">
-    <div class="career-icon" aria-hidden="true">CT</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#65</span><span>Culture / Content</span><span>제작/기획 역할 보강 필요</span>
-        </div>
-        <h3>김포시 / 평택시 · 영상 제작 프로젝트</h3>
-        <p>김포시·평택시 영상 제작 클라이언트 프로젝트</p>
-        <div class="career-chips"><span>Culture / Content</span><span>ai-content-media</span><span>public-policy</span><span>영상제작</span><span>공공기관</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="content" data-record-id="project-acc-xmusic-festival-2026" data-lane="content" data-rank="66">
-    <div class="career-icon" aria-hidden="true">CT</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#66</span><span>Project</span><span>기획·제작 · 2026</span>
-        </div>
-        <h3>국립아시아문화전당 ACC XMusic Festival 2026 · ACCXMF DOOH 미디어월 송출 영상 제작</h3>
-        <p>국립아시아문화전당 ACC XMusic Festival 2026 공식 영상 및 ACCXMF DOOH 미디어월 송출 영상 제작 · 4096×2304 대형 LED 라인업 영상 및 아파트/지하철 DOOH 세로형 광고 영상</p>
-        <div class="career-chips"><span>Project</span><span>ai-content-media</span><span>media-art-immersive</span><span>DOOH</span><span>미디어월</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-<article class="career-card" data-groups="content" data-record-id="project-healthcare-brand-ces-brand-film" data-lane="content" data-rank="67">
-    <div class="career-icon" aria-hidden="true">CT</div>
-    <div class="career-body">
-        <div class="career-topline">
-            <span class="rank-badge">#67</span><span>Project</span><span>제작</span>
-        </div>
-        <h3>헬스케어 브랜드 · CES 브랜드 필름 제작</h3>
-        <p>헬스케어 브랜드 CES 브랜드 필름 제작</p>
-        <div class="career-chips"><span>Project</span><span>ai-content-media</span><span>브랜드필름</span><span>CES</span><span>헬스케어</span></div>
-    </div>
-    <span class="career-arrow" aria-hidden="true">&rarr;</span>
-</article>
-                    </div>
+                    <h3>전시·콘텐츠</h3>
+                    <article class="career-card" data-record-id="exhibition-seoulcon-2026" data-groups="content">
+                        <h4>SEOULCON 2026 (AICon at DDP)</h4>
+                        <div><p>〈만석〉, 〈그늘의 해상도〉, 〈길의 버릇〉</p><p class="career-role">작가 · 2026.12.31</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-acc-xmusic-festival-2026" data-groups="content">
+                        <h4>국립아시아문화전당</h4>
+                        <div><p>ACC XMusic Festival 2026 공식 영상과 옥외 미디어월 광고</p><p class="career-role">기획·제작 · 2026.09</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="exhibition-p61-berlin" data-groups="content">
+                        <h4>P61 Gallery · 베를린</h4>
+                        <div><p>오픈콜 참여작 〈손의 잔향〉과 〈혼돈의 호흡〉</p><p class="career-role">작가 · 2026.04 개막</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-sangsang-yurang" data-groups="content">
+                        <h4>스페이스458 · 서울</h4>
+                        <div><p>그룹전 《깔,깔,깔》 출품작 〈상상유랑〉</p><p class="career-role">작가 · 2025.08.27–09.02</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-b39-space-operation" data-groups="content">
+                        <h4>부천아트벙커B39</h4>
+                        <div><p>공간 운영과 전시·공연 프로그램 기획</p><p class="career-role">노리단 2019–2020 · 부천문화재단 2021–2022</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="career-prectxe-2019-2020" data-groups="content">
+                        <h4>PRECTXE</h4>
+                        <div><p>부천아트벙커B39 미디어아트 쇼케이스</p><p class="career-role">기획·총괄 제작 · 2019–2020</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="career-jandari-festa-2012-2018" data-groups="content">
+                        <h4>잔다리페스타</h4>
+                        <div><p>글로벌 쇼케이스 기획과 운영</p><p class="career-role">기획실장 · 디렉터 · 2012.10–2018.10</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-louis-vuitton-bts-2021fw" data-groups="content">
+                        <h4>Louis Vuitton × BTS</h4>
+                        <div><p>2021 F/W 컬렉션 온라인 패션쇼</p><p class="career-role">공간·로케이션 운영</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-kill-boksoon-location" data-groups="content">
+                        <h4>Netflix</h4>
+                        <div><p>영화 〈길복순〉</p><p class="career-role">공간·로케이션 운영</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-ai-media-art-experience" data-groups="content">
+                        <h4>체험형 콘텐츠</h4>
+                        <div><p>AI와 미디어아트를 결합한 관객 참여 프로그램</p><p class="career-role">기획·제작</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="culture-gimpo-pyeongtaek-video-production" data-groups="content">
+                        <h4>김포시 · 평택시</h4>
+                        <div><p>지역 영상 제작 프로젝트</p><p class="career-role">제작 참여</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-healthcare-brand-ces-brand-film" data-groups="content">
+                        <h4>헬스케어 브랜드</h4>
+                        <div><p>CES 브랜드 필름</p><p class="career-role">제작</p></div>
+                    </article>
                 </section>
+                <section class="career-lane" data-lane="ax">
+                    <h3>AX·개발</h3>
+                    <article class="career-card" data-record-id="career-dexa-founder-director-current" data-groups="ax content">
+                        <h4>DEXA</h4>
+                        <div><p>미디어아트 제작, AI 교육과 업무 자동화</p><p class="career-role">Founder &amp; Director · 2025.01–현재</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-anamorphic-sim" data-groups="ax content">
+                        <h4>Anamorphic Sim</h4>
+                        <div><p>아나모픽 미디어아트 시뮬레이터</p><p class="career-role">기획·개발 · 2026</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-ringsplat-360-gaussian-splat" data-groups="ax content">
+                        <h4>Ringsplat</h4>
+                        <div><p>360도 공간을 다루는 가우시안 스플래팅 도구</p><p class="career-role">기획·개발 · 2026</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-curved-projection-tool" data-groups="ax content">
+                        <h4>곡면 프로젝션 도구</h4>
+                        <div><p>곡면에 맞춰 영상을 투사하는 도구</p><p class="career-role">기획·개발 · 2026</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-akm-agent-knowledge-management" data-groups="ax">
+                        <h4>AKM</h4>
+                        <div><p>AI 에이전트를 위한 지식 관리 시스템</p><p class="career-role">기획·설계·개발 · 2026</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-osmu-ai-news-content-automation" data-groups="ax content">
+                        <h4>AI 뉴스 콘텐츠 제작</h4>
+                        <div><p>기사 하나를 여러 형식의 콘텐츠로 만드는 자동화 실습</p><p class="career-role">강의 기획·교안 제작 · 2026.06–07</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="career-dinomad-dx-lab-2022-2024" data-groups="ax">
+                        <h4>디노마드</h4>
+                        <div><p>AI 공간디자인실과 기업부설 DX연구소</p><p class="career-role">실장 · 수석연구원 · 2022.10–2024.10</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-rfp-proposal-ai-solution" data-groups="ax">
+                        <h4>제안서 작성 도구</h4>
+                        <div><p>제안요청서를 분석해 제안서 초안을 만드는 AI 도구</p><p class="career-role">기획·개발</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-press-release-aar-automation" data-groups="ax">
+                        <h4>문서 자동화</h4>
+                        <div><p>보도자료와 행사 결과 보고서 작성 자동화</p><p class="career-role">기획·개발</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-cv-crowd-monitoring" data-groups="ax">
+                        <h4>컴퓨터 비전</h4>
+                        <div><p>군중 모니터링 시스템</p><p class="career-role">기획·개발</p></div>
+                    </article>
+                    <article class="career-card" data-record-id="project-ai-experience-programs" data-groups="ax">
+                        <h4>AI 체험 프로그램</h4>
+                        <div><p>참가자가 직접 AI를 사용하는 현장 프로그램</p><p class="career-role">기획·운영</p></div>
+                    </article>
+                </section>
+  <!-- PROFILE_CAREER:END -->
             </div>
-        </section>
-
-        <section class="section-card" aria-labelledby="clients-title">
-            <div class="section-heading">
-                <div>
-                    <h2 id="clients-title">Selected Clients / Partners</h2>
-                    <p>Career Master DB에서 공개 가능한 후보를 추린 목록입니다.</p>
-                </div>
-            </div>
-            <div class="clients"><span>Google.org</span><span>LG</span><span>Samsung Electronics</span><span>SK Telecom</span><span>SK Innovation</span><span>Hyundai AutoEver</span><span>Ecobit</span><span>ExpertBrand Association</span><span>Fertiline</span><span>KOCCA</span><span>SBS A&amp;T</span><span>BIFAN</span><span>Gwangju City Council</span><span>Supreme Prosecutors&#x27; Office</span><span>Incheon Customs</span><span>Gyeonggi HRD</span><span>Gangwon Province</span><span>Hoengseong-gun Office</span><span>GPTers</span><span>AITY</span><span>Hanyang Women&#x27;s University</span><span>Jeonghwa Arts University</span><span>Gwangju ICCA</span><span>Gwangju Film</span></div>
         </section>
 
         <section id="education" class="section-card" aria-labelledby="education-title">
-            <div class="section-heading">
-                <div>
-                    <h2 id="education-title">Education &amp; Credentials</h2>
-                    <p>학위와 비학위 전문과정을 구분해 표기합니다.</p>
-                </div>
-            </div>
-            <div class="fact-card" aria-label="학력 및 전문과정">
-                <div class="fact-row"><div class="fact-key">재학 중</div><div class="fact-value">KAIST 문화기술대학원 · CTxAI 콘텐츠 마이크로디그리 과정 (비학위, 2026 ~ 현재)</div></div>
-                <div class="fact-row"><div class="fact-key">전문과정</div><div class="fact-value">서강대학교 경영전문대학원 · 디지털 콘텐츠 mini MBA 수료 (2024.02) · 최우수상</div></div>
-                <div class="fact-row"><div class="fact-key">전문과정</div><div class="fact-value">서강대학교 경영전문대학원 · 기술융합 MICE mini MBA 수료 (2023.07) · 테크놀로지 리더상</div></div>
-                <div class="fact-row"><div class="fact-key">학위</div><div class="fact-value">서울사이버대학교 · 문화예술경영 학사</div></div>
-            </div>
+            <div class="section-heading"><h2 id="education-title">학력·교육 이수 및 자격</h2></div>
+            <div class="fact-row"><div class="fact-key">전문과정</div><div>KAIST 문화기술대학원 · CT×AI 콘텐츠 마이크로디그리 과정 수료 (2026.11)</div></div>
+            <div class="fact-row"><div class="fact-key">전문과정</div><div>서강대학교 경영전문대학원 · 디지털 콘텐츠 mini MBA 수료 (2024.02) · 최우수상</div></div>
+            <div class="fact-row"><div class="fact-key">전문과정</div><div>서강대학교 경영전문대학원 · 기술융합 MICE mini MBA 수료 (2023.07) · 테크놀로지 리더상</div></div>
+            <div class="fact-row"><div class="fact-key">학위</div><div>서울사이버대학교 문화예술경영학과 · 예술경영학사</div></div>
+            <div class="fact-row"><div class="fact-key">강사 승인</div><div>NCS 확인강사 · 디자인 직종 (2024.10)</div></div>
+            <div class="fact-row"><div class="fact-key">자격</div><div>프롬프트 디자이너(AIPD) 1급 · DX 전문 컨설턴트 2급 · 공연 프로듀서 3급</div></div>
+        </section>
+
+        <section class="section-card" aria-labelledby="clients-title">
+            <div class="section-heading"><h2 id="clients-title">함께한 기업과 기관</h2></div>
+            <div class="clients"><span>Google.org</span><span>LG</span><span>삼성물산</span><span>Samsung Electronics</span><span>SK Telecom</span><span>SK Innovation</span><span>Hyundai AutoEver</span><span>Ecobit</span><span>엑스퍼트브랜딩협회</span><span>Fertiline</span><span>KOCCA</span><span>SBS A&amp;T</span><span>BIFAN</span><span>Gwangju City Council</span><span>Supreme Prosecutors&#x27; Office</span><span>Incheon Customs</span><span>Gyeonggi HRD</span><span>Gangwon Province</span><span>Hoengseong-gun Office</span><span>GPTers</span><span>AITY</span><span>Hanyang Women&#x27;s University</span><span>Jeonghwa Arts University</span><span>Gwangju ICCA</span><span>Gwangju Film</span></div>
         </section>
 
         <section id="contact" class="section-card" aria-labelledby="contact-title">
             <div class="contact-panel">
                 <div class="contact-copy">
-                    <h2 id="contact-title">강의와 협업을<br><span class="accent-mark">문의하세요.</span></h2>
-                    <p>AI 도입 컨설팅, 기업강의, 콘텐츠 제작, 공간형 미디어 프로젝트까지 필요한 맥락을 남겨주시면 확인 후 회신드립니다.</p>
-                    <p class="contact-location">Incheon & Seoul · Republic of Korea</p>
+                    <h2 id="contact-title">강의와 협업을<br>문의하세요.</h2>
+                    <p>강의 대상과 일정, 전시할 공간이나 함께 만들고 싶은 작업을 알려주세요.</p>
+                    <a href="mailto:deck@dexa.art">deck@dexa.art</a>
                 </div>
                 <div class="contact-form-card">
-                    <div id="success-message" class="hidden form-note-ok" style="margin-bottom:1.5rem;">
-                        <div class="note-head"><span aria-hidden="true" style="color:var(--cyan);">✓</span><p>Message Sent Successfully</p></div>
-                        <p class="note-sub">We will respond within 24 hours.</p>
-                    </div>
-                    <div id="error-message" class="hidden form-note-err" style="margin-bottom:1.5rem;">
-                        <div class="note-head"><span aria-hidden="true" style="color:var(--red-text);">!</span><p>Transmission Failed</p></div>
-                        <p class="note-sub">Please try again later.</p>
-                    </div>
-                    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="return submitContactForm(event)">
+                    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
                         <input type="hidden" name="access_key" value="583f79fe-49c9-4234-8a2e-473f73c020b9">
                         <input type="hidden" name="subject" value="DEXA About DECK Inquiry">
                         <input type="hidden" name="from_name" value="DEXA Website">
                         <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
                         <div>
-                            <label for="inquiry-type" class="field-label">Inquiry Type</label>
+                            <label for="inquiry-type" class="field-label">문의 유형</label>
                             <select id="inquiry-type" name="inquiry_type" class="field">
                                 <option value="강의 문의">강의 문의</option>
                                 <option value="협업 문의">협업 문의</option>
@@ -1122,29 +592,25 @@
                         </div>
                         <div class="form-grid-2">
                             <div>
-                                <label for="name" class="field-label">Name</label>
+                                <label for="name" class="field-label">이름</label>
                                 <input id="name" name="name" required class="field" type="text" autocomplete="name" />
                             </div>
                             <div>
-                                <label for="email" class="field-label">Email</label>
+                                <label for="email" class="field-label">이메일</label>
                                 <input id="email" name="email" required class="field" type="email" autocomplete="email" />
                             </div>
                         </div>
                         <div>
-                            <label for="organization" class="field-label">Organization</label>
+                            <label for="organization" class="field-label">소속 (선택)</label>
                             <input id="organization" name="organization" class="field" type="text" autocomplete="organization" />
                         </div>
                         <div>
-                            <label for="message" class="field-label">Message</label>
+                            <label for="message" class="field-label">문의 내용</label>
                             <textarea id="message" name="message" required class="field" rows="5" placeholder="문의 목적, 일정, 대상, 필요한 산출물이나 협업 범위를 적어주세요."></textarea>
                         </div>
-                        <button id="submit-btn" class="btn-primary" style="width:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;" type="submit">
-                            <span id="submit-text">메시지 전송</span>
-                            <svg id="loading-spinner" class="hidden animate-spin" style="width:1rem;height:1rem;color:var(--ink);" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle style="opacity:.25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path style="opacity:.75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
-                        </button>
+                        <button id="submit-btn" class="btn-primary" type="submit">문의 보내기 ↗</button>
+                        <p id="success-message" class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+                        <p id="error-message" class="form-status" role="alert" aria-atomic="true"></p>
                     </form>
                 </div>
             </div>
@@ -1152,55 +618,52 @@
     </main>
 
     <footer class="bio-shell footer-note">
-        <p>© 2026 DEXA · Where AI Meets Art · Last updated: 2026-07-05</p>
+        <a href="/">© 2027 DEXA</a> · <a href="/works/">Works</a> · <a href="/blog/">Blog</a>
     </footer>
-
-    <script src="script.js"></script>
     <script>
-        (function () {
-            const cards = Array.from(document.querySelectorAll('.career-card'));
-            const lanes = Array.from(document.querySelectorAll('.career-lane'));
-            const buttons = Array.from(document.querySelectorAll('.filter-btn'));
-            const countEl = document.getElementById('career-count');
-            const labels = { all: '전체', corp: '기업교육·컨설팅', institution: '기관교육·자문', ax: 'AX 컨설팅·개발', content: '콘텐츠 강조' };
+        const filters = document.querySelector('.filter-bar');
+        const buttons = filters.querySelectorAll('[data-filter]');
+        const cards = document.querySelectorAll('.career-card');
+        const lanes = document.querySelectorAll('.career-lane');
+        const count = document.getElementById('career-count');
 
-            function applyCareerFilter(filter) {
-                let visible = 0;
-                cards.forEach(card => {
-                    const groups = (card.dataset.groups || '').split(/\s+/);
-                    const show = filter === 'all' || groups.includes(filter);
-                    card.classList.toggle('is-hidden', !show);
-                    if (show) visible += 1;
-                });
-                lanes.forEach(lane => {
-                    const visibleInLane = Array.from(lane.querySelectorAll('.career-card')).filter(card => !card.classList.contains('is-hidden')).length;
-                    lane.classList.toggle('is-hidden', visibleInLane === 0);
-                    const laneCount = lane.querySelector('.lane-visible-count');
-                    if (laneCount) laneCount.textContent = `${visibleInLane}개 표시`;
-                });
-                buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === filter));
-                if (countEl) countEl.textContent = `${labels[filter] || '선택한'} 이력 ${visible}개를 표시 중입니다.`;
-            }
-
-            buttons.forEach(btn => btn.addEventListener('click', () => applyCareerFilter(btn.dataset.filter)));
-            applyCareerFilter('all');
-
-            window.setInquiryType = function (type) {
-                const select = document.getElementById('inquiry-type');
-                const message = document.getElementById('message');
-                if (select) select.value = type;
-                if (message && !message.value) {
-                    message.placeholder = type === '강의 문의'
-                        ? '강의 대상, 인원, 일정, 원하는 주제와 실습 수준을 적어주세요.'
-                        : '협업 목적, 일정, 예산 범위, 필요한 역할과 산출물을 적어주세요.';
-                }
-            };
-
-            document.querySelectorAll('[data-inquiry-type]').forEach(link => {
-                link.addEventListener('click', () => window.setInquiryType(link.dataset.inquiryType));
+        function showRecords(selected) {
+            const filter = selected.dataset.filter;
+            let visible = 0;
+            cards.forEach(card => {
+                card.hidden = filter !== 'all' && !card.dataset.groups.split(' ').includes(filter);
+                if (!card.hidden) visible++;
             });
-        })();
+            lanes.forEach(lane => {
+                lane.hidden = !lane.querySelector('.career-card:not([hidden])');
+            });
+            buttons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+            count.textContent = selected.firstChild.textContent.trim() + ' · 이력 ' + visible + '개';
+        }
+
+        buttons.forEach(button => button.addEventListener('click', () => showRecords(button)));
+        filters.hidden = false;
+        showRecords(buttons[0]);
+
+        const inquiry = document.getElementById('inquiry-type');
+        const message = document.getElementById('message');
+        const generalHint = message.placeholder;
+        function updateHint() {
+            const hints = {
+                '강의 문의': '강의 대상, 인원, 일정, 원하는 주제와 실습 수준을 적어주세요.',
+                '협업 문의': '전시나 프로젝트의 내용, 장소와 일정을 알려주세요.'
+            };
+            message.placeholder = hints[inquiry.value] || generalHint;
+        }
+        document.querySelectorAll('[data-inquiry-type]').forEach(link => {
+            link.addEventListener('click', () => {
+                inquiry.value = link.dataset.inquiryType;
+                updateHint();
+            });
+        });
+        inquiry.addEventListener('change', updateHint);
+        inquiry.form.addEventListener('reset', () => queueMicrotask(updateHint));
+        updateHint();
     </script>
 </body>
-
 </html>

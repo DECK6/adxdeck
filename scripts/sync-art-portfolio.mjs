@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { networks } from './work-posts/catalog.mjs';
 import { renderWork, workPath } from './work-pages.mjs';
 import { renderSumgyeol } from './sumgyeol.mjs';
+import { careerSections } from './about-career.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'works/works.js'), 'utf8'), context);
@@ -342,6 +343,47 @@ function homePage(html, en) {
   return html;
 }
 
+function profilePage(html) {
+  html = html.replace(/(src="\/en\/script\.js\?v=)[^"]+/, (_, prefix) => prefix + assetHash('en/script.js'));
+  const artist = catalog.artist;
+  const bio = ['ko', 'en'].map(lang => {
+    const en = lang === 'en';
+    return `<div class="artist-bio" data-bio="${lang}" lang="${lang}">
+                <h2>${esc(en ? artist.introEn : artist.intro)}</h2>
+                <p>${esc(en ? artist.bioEn : artist.bio)}</p>
+                <a href="${en ? '/works/?lang=en' : '/works/'}">${en ? 'View works' : '작품 보기'} <span aria-hidden="true">↗</span></a>
+            </div>`;
+  }).join('\n            ');
+  html = replaceBlock(html, 'PROFILE_BIO', bio);
+
+  const filters = new Map([['all', '전체'], ['training', '강의·코칭'], ...careerSections.map(s => [s.id, s.label])]);
+  const counts = new Map([...filters.keys()].map(key => [key, 0]));
+  const seen = new Set();
+  const sections = careerSections.map(section => {
+    const rows = section.records.map(([id, host, title, role, tags = '']) => {
+      const groups = [section.id, ...tags.split(' ').filter(Boolean)];
+      if (seen.has(id) || !/^[\w-]+$/.test(id) || !host || !title || !role) throw new Error(`Invalid career record: ${id}`);
+      seen.add(id);
+      for (const key of new Set(['all', ...groups])) {
+        if (!filters.has(key)) throw new Error(`Unknown profile filter: ${key}`);
+        counts.set(key, counts.get(key) + 1);
+      }
+      return `<article class="career-card" data-record-id="${esc(id)}" data-groups="${esc(groups.join(' '))}">
+                        <h4>${esc(host)}</h4>
+                        <div><p>${esc(title)}</p><p class="career-role">${esc(role)}</p></div>
+                    </article>`;
+    });
+    return `<section class="career-lane" data-lane="${esc(section.id)}">
+                    <h3>${esc(section.label)}</h3>
+                    ${rows.join('\n                    ')}
+                </section>`;
+  });
+  const buttons = Array.from(filters, ([key, label]) =>
+    `<button class="filter-btn" type="button" data-filter="${esc(key)}" aria-pressed="${key === 'all'}">${esc(label)} <span>${counts.get(key)}</span></button>`);
+  html = replaceBlock(html, 'PROFILE_FILTERS', buttons.join('\n                '));
+  return replaceBlock(html, 'PROFILE_CAREER', sections.join('\n                '));
+}
+
 let stale = false;
 function sync(file, updated) {
   const target = path.join(root, file);
@@ -370,6 +412,7 @@ for (const items of [collection, projects]) {
   }
 }
 sync('works/index.html', galleryPage(fs.readFileSync(path.join(root, 'works/index.html'), 'utf8')));
+sync('about-deck.html', profilePage(fs.readFileSync(path.join(root, 'about-deck.html'), 'utf8')));
 for (const [file, en] of [['index.html', false], ['en/index.html', true]]) {
   sync(file, homePage(fs.readFileSync(path.join(root, file), 'utf8'), en));
 }

@@ -16,7 +16,7 @@
       collectionHint: '장면을 선택해 전체 영상을 감상하세요.', filters: '작품 분류',
       all: '전체', confluence: '합류', individual: '개별 작품',
       collectionContext: '표기된 재생 시간은 현재 감상용 파일 기준입니다. 작품은 전시·상영 환경에 맞춰 조정하거나 확장할 수 있습니다.',
-      alternateBio: 'Artist bio in English', visit: 'DEXA 방문 <span aria-hidden="true">↗</span>',
+      alternateBio: 'Artist bio in English', profile: '작가 소개 및 강의 이력 <span aria-hidden="true">↗</span>',
       contactTitle: '작품과 공간이 만날 때.', contactBody: '전시·제작 협업, 미디어월 시연 및 작가 워크숍 문의',
       materials: '전시·상영 자료 문의 <span aria-hidden="true">↗</span>',
       view: title => `${title} 전체 영상 보기`,
@@ -33,7 +33,7 @@
       collectionHint: 'Select a scene to watch the full film.', filters: 'Filter films',
       all: 'All', confluence: 'Confluence', individual: 'Individual films',
       collectionContext: 'Durations describe the current preview files. Works can be adapted or extended for exhibition and screening environments.',
-      alternateBio: 'Artist bio in Korean', visit: 'Visit DEXA <span aria-hidden="true">↗</span>',
+      alternateBio: 'Artist bio in Korean', profile: 'Artist profile and teaching history <span aria-hidden="true">↗</span>',
       contactTitle: 'When works meet spaces.', contactBody: 'Exhibitions, production, media wall demos and artist workshops',
       materials: 'Request exhibition and screening materials <span aria-hidden="true">↗</span>',
       view: title => `Watch ${title} in full`,
@@ -147,6 +147,7 @@
     $('#artist-bio-en').textContent = data.artist.bio;
     $('#artist-bio-en').lang = 'ko';
     $('#artist-picture').alt = 'Portrait of ' + data.artist.nameEn;
+    $('[data-copy="profile"]').href = '/about-deck.html?lang=en';
   }
 
   const filters = document.querySelectorAll('[data-filter]');
